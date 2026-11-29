@@ -16,9 +16,9 @@
     "cargo-binstall": {
       "descriptor": {
         "url": "cargo-binstall/manifest.json",
-        "size_bytes": 74032,
+        "size_bytes": 74040,
         "media_type": "application/vnd.manifest.v1+json",
-        "sha256": "735eebd36e2adb03497858b5ae0dbc3ceb26ead8cf1b952769b8f682033964e6"
+        "sha256": "66e551f661d42169a6a45ba48e5c026c6852d82001ec5b182c647de8106a002d"
       },
       "summary": "cargo-bins/cargo-binstall",
       "kind_hint": "tool"
@@ -126,9 +126,9 @@
     "zccache": {
       "descriptor": {
         "url": "zccache/manifest.json",
-        "size_bytes": 355202,
+        "size_bytes": 355228,
         "media_type": "application/vnd.manifest.v1+json",
-        "sha256": "4bb188b8cabe86c82b85719f1dbfd378bd92e89d863b13d37d21042df63145d5"
+        "sha256": "2502c197f2ff0bcd9d476d13ad06e4925bba42ed08c9819d0a0658ad840064b8"
       },
       "summary": "zackees/zccache",
       "kind_hint": "tool"
