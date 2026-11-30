@@ -126,9 +126,9 @@
     "zccache": {
       "descriptor": {
         "url": "zccache/manifest.json",
-        "size_bytes": 355228,
+        "size_bytes": 355280,
         "media_type": "application/vnd.manifest.v1+json",
-        "sha256": "2502c197f2ff0bcd9d476d13ad06e4925bba42ed08c9819d0a0658ad840064b8"
+        "sha256": "e034973d93682ae876af6d7e4b4809c825bca18dd1738e61ab17c8cab809bcfe"
       },
       "summary": "zackees/zccache",
       "kind_hint": "tool"

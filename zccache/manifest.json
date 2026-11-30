@@ -5,10 +5,214 @@
   "tool": "zccache",
   "online_url": "https://zackees.github.io/soldr-toolchain/zccache/manifest.json",
   "channels": {
-    "latest-stable": "1.15.23",
-    "stable": "1.15.23"
+    "latest-stable": "1.15.25",
+    "stable": "1.15.25"
   },
   "releases": [
+    {
+      "schema_version": 1,
+      "version": "1.15.25",
+      "published_at": "2026-11-29T19:33:39Z",
+      "min_client_version": 1,
+      "platforms": [
+        {
+          "platform": {
+            "os": "darwin",
+            "arch": "aarch64"
+          },
+          "asset": {
+            "filename": "zccache-v1.15.25-aarch64-apple-darwin.tar.gz",
+            "size_bytes": 11887231,
+            "urls": [
+              "https://github.com/forge-ci/zccache/releases/download/1.15.25/zccache-v1.15.25-aarch64-apple-darwin.tar.gz"
+            ],
+            "sha256": "a01d14fb1437bf011138ed90b1b1eacc7c9c77895de87e25ce7847b3aa793f63"
+          }
+        },
+        {
+          "platform": {
+            "os": "darwin",
+            "arch": "x86_64"
+          },
+          "asset": {
+            "filename": "zccache-v1.15.25-x86_64-apple-darwin.tar.gz",
+            "size_bytes": 12429373,
+            "urls": [
+              "https://github.com/forge-ci/zccache/releases/download/1.15.25/zccache-v1.15.25-x86_64-apple-darwin.tar.gz"
+            ],
+            "sha256": "272c385d178a0817a86fb7d16111e3e43bb91c700822814fd783b9972bdb0a5f"
+          }
+        },
+        {
+          "platform": {
+            "os": "linux",
+            "arch": "aarch64",
+            "libc": "musl"
+          },
+          "asset": {
+            "filename": "zccache-v1.15.25-aarch64-unknown-linux-musl.tar.gz",
+            "size_bytes": 12564722,
+            "urls": [
+              "https://github.com/forge-ci/zccache/releases/download/1.15.25/zccache-v1.15.25-aarch64-unknown-linux-musl.tar.gz"
+            ],
+            "sha256": "16318490095a0eb0084ac7a9f1d00c65040e736130120bcbc59306bd65d588b6"
+          }
+        },
+        {
+          "platform": {
+            "os": "linux",
+            "arch": "x86_64",
+            "libc": "musl"
+          },
+          "asset": {
+            "filename": "zccache-v1.15.25-x86_64-unknown-linux-musl.tar.gz",
+            "size_bytes": 12950159,
+            "urls": [
+              "https://github.com/forge-ci/zccache/releases/download/1.15.25/zccache-v1.15.25-x86_64-unknown-linux-musl.tar.gz"
+            ],
+            "sha256": "88f65c09230f75441fcff6d3f777aaafe1d1279551ee145f7d902b08502d8a00"
+          }
+        },
+        {
+          "platform": {
+            "os": "windows",
+            "arch": "aarch64",
+            "abi": "msvc"
+          },
+          "asset": {
+            "filename": "zccache-v1.15.25-aarch64-pc-windows-msvc.zip",
+            "size_bytes": 10303791,
+            "urls": [
+              "https://github.com/forge-ci/zccache/releases/download/1.15.25/zccache-v1.15.25-aarch64-pc-windows-msvc.zip"
+            ],
+            "sha256": "94947a608ab72f998b23f0b716a23d7067a1709733e2ac7492577173213daaef"
+          }
+        },
+        {
+          "platform": {
+            "os": "windows",
+            "arch": "x86_64",
+            "abi": "msvc"
+          },
+          "asset": {
+            "filename": "zccache-v1.15.25-x86_64-pc-windows-msvc.zip",
+            "size_bytes": 11025452,
+            "urls": [
+              "https://github.com/forge-ci/zccache/releases/download/1.15.25/zccache-v1.15.25-x86_64-pc-windows-msvc.zip"
+            ],
+            "sha256": "723259c0caa98de6b46bb440dd65d1a2854929ccac010ee4fb030f6af499426b"
+          }
+        }
+      ],
+      "source": {
+        "vcs": "git",
+        "repo_url": "https://github.com/zackees/zccache",
+        "ref": "1.15.25",
+        "archive_url": "https://github.com/zackees/zccache/archive/refs/tags/1.15.25.tar.gz"
+      }
+    },
+    {
+      "schema_version": 1,
+      "version": "1.15.24",
+      "published_at": "2026-11-29T10:13:26Z",
+      "min_client_version": 1,
+      "platforms": [
+        {
+          "platform": {
+            "os": "darwin",
+            "arch": "aarch64"
+          },
+          "asset": {
+            "filename": "zccache-v1.15.24-aarch64-apple-darwin.tar.gz",
+            "size_bytes": 11883024,
+            "urls": [
+              "https://github.com/forge-ci/zccache/releases/download/1.15.24/zccache-v1.15.24-aarch64-apple-darwin.tar.gz"
+            ],
+            "sha256": "1cb3dbe76af651e1f12e8a92207aa1030676c7291669a653035e16732364949e"
+          }
+        },
+        {
+          "platform": {
+            "os": "darwin",
+            "arch": "x86_64"
+          },
+          "asset": {
+            "filename": "zccache-v1.15.24-x86_64-apple-darwin.tar.gz",
+            "size_bytes": 12415489,
+            "urls": [
+              "https://github.com/forge-ci/zccache/releases/download/1.15.24/zccache-v1.15.24-x86_64-apple-darwin.tar.gz"
+            ],
+            "sha256": "1f20dc3748c45d35a914be7a2febbedb55a56acacd24bdc5785dec38cbba03d1"
+          }
+        },
+        {
+          "platform": {
+            "os": "linux",
+            "arch": "aarch64",
+            "libc": "musl"
+          },
+          "asset": {
+            "filename": "zccache-v1.15.24-aarch64-unknown-linux-musl.tar.gz",
+            "size_bytes": 12527759,
+            "urls": [
+              "https://github.com/forge-ci/zccache/releases/download/1.15.24/zccache-v1.15.24-aarch64-unknown-linux-musl.tar.gz"
+            ],
+            "sha256": "867110b378c6e5692e3396adf721189f54d825e8b44c42211bd9ba50ef861542"
+          }
+        },
+        {
+          "platform": {
+            "os": "linux",
+            "arch": "x86_64",
+            "libc": "musl"
+          },
+          "asset": {
+            "filename": "zccache-v1.15.24-x86_64-unknown-linux-musl.tar.gz",
+            "size_bytes": 12929013,
+            "urls": [
+              "https://github.com/forge-ci/zccache/releases/download/1.15.24/zccache-v1.15.24-x86_64-unknown-linux-musl.tar.gz"
+            ],
+            "sha256": "952305c0b8a2d618f5852c720f12eabb7ddb0a29df3219cdc15d9e4ef3556368"
+          }
+        },
+        {
+          "platform": {
+            "os": "windows",
+            "arch": "aarch64",
+            "abi": "msvc"
+          },
+          "asset": {
+            "filename": "zccache-v1.15.24-aarch64-pc-windows-msvc.zip",
+            "size_bytes": 10296040,
+            "urls": [
+              "https://github.com/forge-ci/zccache/releases/download/1.15.24/zccache-v1.15.24-aarch64-pc-windows-msvc.zip"
+            ],
+            "sha256": "acfd1b6a88fce3b091c9b4443d5b6c2c970b25aee8b6e637050f5d4a613851f1"
+          }
+        },
+        {
+          "platform": {
+            "os": "windows",
+            "arch": "x86_64",
+            "abi": "msvc"
+          },
+          "asset": {
+            "filename": "zccache-v1.15.24-x86_64-pc-windows-msvc.zip",
+            "size_bytes": 11003563,
+            "urls": [
+              "https://github.com/forge-ci/zccache/releases/download/1.15.24/zccache-v1.15.24-x86_64-pc-windows-msvc.zip"
+            ],
+            "sha256": "f0154f6c6d1704b0a36616fe51368365287d2d0698bdd8eacb6cc7d66b211c06"
+          }
+        }
+      ],
+      "source": {
+        "vcs": "git",
+        "repo_url": "https://github.com/zackees/zccache",
+        "ref": "1.15.24",
+        "archive_url": "https://github.com/zackees/zccache/archive/refs/tags/1.15.24.tar.gz"
+      }
+    },
     {
       "schema_version": 1,
       "version": "1.15.23",
@@ -10003,210 +10207,6 @@
         "repo_url": "https://github.com/zackees/zccache",
         "ref": "1.11.9",
         "archive_url": "https://github.com/zackees/zccache/archive/refs/tags/1.11.9.tar.gz"
-      }
-    },
-    {
-      "schema_version": 1,
-      "version": "1.11.8",
-      "published_at": "2026-05-30T23:28:46Z",
-      "min_client_version": 1,
-      "platforms": [
-        {
-          "platform": {
-            "os": "darwin",
-            "arch": "aarch64"
-          },
-          "asset": {
-            "filename": "zccache-v1.11.8-aarch64-apple-darwin.tar.gz",
-            "size_bytes": 7802482,
-            "urls": [
-              "https://github.com/forge-ci/zccache/releases/download/1.11.8/zccache-v1.11.8-aarch64-apple-darwin.tar.gz"
-            ],
-            "sha256": "787be42a17980ea977ac82562f5d4242cc7eb6190a20bca4658773d9958f7ea7"
-          }
-        },
-        {
-          "platform": {
-            "os": "darwin",
-            "arch": "x86_64"
-          },
-          "asset": {
-            "filename": "zccache-v1.11.8-x86_64-apple-darwin.tar.gz",
-            "size_bytes": 8111227,
-            "urls": [
-              "https://github.com/forge-ci/zccache/releases/download/1.11.8/zccache-v1.11.8-x86_64-apple-darwin.tar.gz"
-            ],
-            "sha256": "48e1daa900afe86ad7ed4125672263fbafaf1fbdcf09b9f4ae0d887e50c70ce5"
-          }
-        },
-        {
-          "platform": {
-            "os": "linux",
-            "arch": "aarch64",
-            "libc": "musl"
-          },
-          "asset": {
-            "filename": "zccache-v1.11.8-aarch64-unknown-linux-musl.tar.gz",
-            "size_bytes": 9921913,
-            "urls": [
-              "https://github.com/forge-ci/zccache/releases/download/1.11.8/zccache-v1.11.8-aarch64-unknown-linux-musl.tar.gz"
-            ],
-            "sha256": "e53cd8641b02f9b7c64e9fa6f61059c2cc6a21ac6b3f6a4dcb8fdd8e26fcb2d4"
-          }
-        },
-        {
-          "platform": {
-            "os": "linux",
-            "arch": "x86_64",
-            "libc": "musl"
-          },
-          "asset": {
-            "filename": "zccache-v1.11.8-x86_64-unknown-linux-musl.tar.gz",
-            "size_bytes": 10378683,
-            "urls": [
-              "https://github.com/forge-ci/zccache/releases/download/1.11.8/zccache-v1.11.8-x86_64-unknown-linux-musl.tar.gz"
-            ],
-            "sha256": "5950013c5e497a7ab24bfbc58cb05c37c25accff5e47905595f52e947f01fb1a"
-          }
-        },
-        {
-          "platform": {
-            "os": "windows",
-            "arch": "aarch64",
-            "abi": "msvc"
-          },
-          "asset": {
-            "filename": "zccache-v1.11.8-aarch64-pc-windows-msvc.zip",
-            "size_bytes": 7773047,
-            "urls": [
-              "https://github.com/forge-ci/zccache/releases/download/1.11.8/zccache-v1.11.8-aarch64-pc-windows-msvc.zip"
-            ],
-            "sha256": "5604c7e88ac673f5f14a4b366a358f436b89c1452ba4ec83f475920d0355e94d"
-          }
-        },
-        {
-          "platform": {
-            "os": "windows",
-            "arch": "x86_64",
-            "abi": "msvc"
-          },
-          "asset": {
-            "filename": "zccache-v1.11.8-x86_64-pc-windows-msvc.zip",
-            "size_bytes": 8700621,
-            "urls": [
-              "https://github.com/forge-ci/zccache/releases/download/1.11.8/zccache-v1.11.8-x86_64-pc-windows-msvc.zip"
-            ],
-            "sha256": "b6fff929217c29a1966549706043ef1b7b7b99bbebde418c269f7fba76741e70"
-          }
-        }
-      ],
-      "source": {
-        "vcs": "git",
-        "repo_url": "https://github.com/zackees/zccache",
-        "ref": "1.11.8",
-        "archive_url": "https://github.com/zackees/zccache/archive/refs/tags/1.11.8.tar.gz"
-      }
-    },
-    {
-      "schema_version": 1,
-      "version": "1.11.7",
-      "published_at": "2026-05-30T00:01:15Z",
-      "min_client_version": 1,
-      "platforms": [
-        {
-          "platform": {
-            "os": "darwin",
-            "arch": "aarch64"
-          },
-          "asset": {
-            "filename": "zccache-v1.11.7-aarch64-apple-darwin.tar.gz",
-            "size_bytes": 7805060,
-            "urls": [
-              "https://github.com/forge-ci/zccache/releases/download/1.11.7/zccache-v1.11.7-aarch64-apple-darwin.tar.gz"
-            ],
-            "sha256": "10324235f5225adf1758d2e9038c60875508dc866ded237a04c54f5ccb502eb8"
-          }
-        },
-        {
-          "platform": {
-            "os": "darwin",
-            "arch": "x86_64"
-          },
-          "asset": {
-            "filename": "zccache-v1.11.7-x86_64-apple-darwin.tar.gz",
-            "size_bytes": 8105549,
-            "urls": [
-              "https://github.com/forge-ci/zccache/releases/download/1.11.7/zccache-v1.11.7-x86_64-apple-darwin.tar.gz"
-            ],
-            "sha256": "2289975a65f3e060804045d2ff914ef52411b1f72a56f8bd0b1db112060b27c7"
-          }
-        },
-        {
-          "platform": {
-            "os": "linux",
-            "arch": "aarch64",
-            "libc": "musl"
-          },
-          "asset": {
-            "filename": "zccache-v1.11.7-aarch64-unknown-linux-musl.tar.gz",
-            "size_bytes": 9917802,
-            "urls": [
-              "https://github.com/forge-ci/zccache/releases/download/1.11.7/zccache-v1.11.7-aarch64-unknown-linux-musl.tar.gz"
-            ],
-            "sha256": "623b48f3b2926036b612e79cc1a53647854a0e1b87c2356ea71d1ef66f186cba"
-          }
-        },
-        {
-          "platform": {
-            "os": "linux",
-            "arch": "x86_64",
-            "libc": "musl"
-          },
-          "asset": {
-            "filename": "zccache-v1.11.7-x86_64-unknown-linux-musl.tar.gz",
-            "size_bytes": 10375261,
-            "urls": [
-              "https://github.com/forge-ci/zccache/releases/download/1.11.7/zccache-v1.11.7-x86_64-unknown-linux-musl.tar.gz"
-            ],
-            "sha256": "99261c2d02ec8083989eb1122eb165a59ae0d5573c890d6d8bf284ccab3b76d0"
-          }
-        },
-        {
-          "platform": {
-            "os": "windows",
-            "arch": "aarch64",
-            "abi": "msvc"
-          },
-          "asset": {
-            "filename": "zccache-v1.11.7-aarch64-pc-windows-msvc.zip",
-            "size_bytes": 7775927,
-            "urls": [
-              "https://github.com/forge-ci/zccache/releases/download/1.11.7/zccache-v1.11.7-aarch64-pc-windows-msvc.zip"
-            ],
-            "sha256": "4cb77a3776c2938e806cb63016c3be1e5870c2fd5630c8d734d6ab7231788c6c"
-          }
-        },
-        {
-          "platform": {
-            "os": "windows",
-            "arch": "x86_64",
-            "abi": "msvc"
-          },
-          "asset": {
-            "filename": "zccache-v1.11.7-x86_64-pc-windows-msvc.zip",
-            "size_bytes": 8697866,
-            "urls": [
-              "https://github.com/forge-ci/zccache/releases/download/1.11.7/zccache-v1.11.7-x86_64-pc-windows-msvc.zip"
-            ],
-            "sha256": "bebc4c267ddfa824271554cd7f471f8059b388eba15a6da5065496da304f47e6"
-          }
-        }
-      ],
-      "source": {
-        "vcs": "git",
-        "repo_url": "https://github.com/zackees/zccache",
-        "ref": "1.11.7",
-        "archive_url": "https://github.com/zackees/zccache/archive/refs/tags/1.11.7.tar.gz"
       }
     }
   ]
