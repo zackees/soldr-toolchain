@@ -5,11 +5,157 @@
   "tool": "cargo-binstall",
   "online_url": "https://zackees.github.io/soldr-toolchain/cargo-binstall/manifest.json",
   "channels": {
-    "latest-stable": "1.29.0",
-    "stable": "1.29.0",
+    "latest-stable": "1.30.0",
+    "stable": "1.30.0",
     "pinned": "v1.20.1"
   },
   "releases": [
+    {
+      "schema_version": 1,
+      "version": "1.30.0",
+      "published_at": "2026-12-12T16:20:34Z",
+      "min_client_version": 1,
+      "platforms": [
+        {
+          "platform": {
+            "os": "darwin",
+            "arch": "aarch64"
+          },
+          "asset": {
+            "filename": "cargo-binstall-aarch64-apple-darwin.full.zip",
+            "size_bytes": 18970972,
+            "urls": [
+              "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.30.0/cargo-binstall-aarch64-apple-darwin.full.zip"
+            ],
+            "sha256": "73a34ccb8b10d1803e23c55c95d7d4e2716d110f31bb53d1c30fecd25c45a950"
+          }
+        },
+        {
+          "platform": {
+            "os": "darwin",
+            "arch": "universal2"
+          },
+          "asset": {
+            "filename": "cargo-binstall-universal-apple-darwin.full.zip",
+            "size_bytes": 38757531,
+            "urls": [
+              "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.30.0/cargo-binstall-universal-apple-darwin.full.zip"
+            ],
+            "sha256": "cbcf40bb807380bb8dea7e903183491545957aa94809782e04ce70fd21c83da1"
+          }
+        },
+        {
+          "platform": {
+            "os": "darwin",
+            "arch": "x86_64"
+          },
+          "asset": {
+            "filename": "cargo-binstall-x86_64-apple-darwin.full.zip",
+            "size_bytes": 19810325,
+            "urls": [
+              "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.30.0/cargo-binstall-x86_64-apple-darwin.full.zip"
+            ],
+            "sha256": "57be25a49f88fc8d63b84905a9e2a67cb0cfa4d4077841b6ce8077c7bb01097f"
+          }
+        },
+        {
+          "platform": {
+            "os": "linux",
+            "arch": "aarch64",
+            "libc": "glibc"
+          },
+          "asset": {
+            "filename": "cargo-binstall-aarch64-unknown-linux-gnu.full.tgz",
+            "size_bytes": 19145999,
+            "urls": [
+              "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.30.0/cargo-binstall-aarch64-unknown-linux-gnu.full.tgz"
+            ],
+            "sha256": "2be9b6c379c6e3bc84ed18261efd95c7896acbc9c9b163ec9b1fac44c7c03abf"
+          }
+        },
+        {
+          "platform": {
+            "os": "linux",
+            "arch": "aarch64",
+            "libc": "musl"
+          },
+          "asset": {
+            "filename": "cargo-binstall-aarch64-unknown-linux-musl.full.tgz",
+            "size_bytes": 20617759,
+            "urls": [
+              "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.30.0/cargo-binstall-aarch64-unknown-linux-musl.full.tgz"
+            ],
+            "sha256": "4403618bf49adcb300b9ba5207270de7cb3a0bd0ce89099dbd6f932caa8c9b04"
+          }
+        },
+        {
+          "platform": {
+            "os": "linux",
+            "arch": "x86_64",
+            "libc": "glibc"
+          },
+          "asset": {
+            "filename": "cargo-binstall-x86_64-unknown-linux-gnu.full.tgz",
+            "size_bytes": 19521745,
+            "urls": [
+              "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.30.0/cargo-binstall-x86_64-unknown-linux-gnu.full.tgz"
+            ],
+            "sha256": "a400592fc7f47d05bf1a7f48d7d545e8ed00980666cf4611b90761873d2ea431"
+          }
+        },
+        {
+          "platform": {
+            "os": "linux",
+            "arch": "x86_64",
+            "libc": "musl"
+          },
+          "asset": {
+            "filename": "cargo-binstall-x86_64-unknown-linux-musl.full.tgz",
+            "size_bytes": 20980829,
+            "urls": [
+              "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.30.0/cargo-binstall-x86_64-unknown-linux-musl.full.tgz"
+            ],
+            "sha256": "16fbfc71a063959b61a3eedeed1b700829580e7abf91775808381dce2e668d59"
+          }
+        },
+        {
+          "platform": {
+            "os": "windows",
+            "arch": "aarch64",
+            "abi": "msvc"
+          },
+          "asset": {
+            "filename": "cargo-binstall-aarch64-pc-windows-msvc.full.zip",
+            "size_bytes": 14929229,
+            "urls": [
+              "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.30.0/cargo-binstall-aarch64-pc-windows-msvc.full.zip"
+            ],
+            "sha256": "560a382947b91e3b968723d0ff048a219ad82cb530e034b40ff1834b9e11f335"
+          }
+        },
+        {
+          "platform": {
+            "os": "windows",
+            "arch": "x86_64",
+            "abi": "msvc"
+          },
+          "asset": {
+            "filename": "cargo-binstall-x86_64-pc-windows-msvc.full.zip",
+            "size_bytes": 15492499,
+            "urls": [
+              "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.30.0/cargo-binstall-x86_64-pc-windows-msvc.full.zip"
+            ],
+            "sha256": "b4a464bcb9c6ba8ff67380526a8c7094c527fdf02c2d71678d3672016b9f2cbd"
+          }
+        }
+      ],
+      "source": {
+        "vcs": "git",
+        "repo_url": "https://github.com/cargo-bins/cargo-binstall",
+        "ref": "v1.30.0",
+        "archive_url": "https://github.com/cargo-bins/cargo-binstall/archive/refs/tags/v1.30.0.tar.gz"
+      }
+    },
     {
       "schema_version": 1,
       "version": "1.29.0",
@@ -1760,298 +1906,6 @@
         "repo_url": "https://github.com/cargo-bins/cargo-binstall",
         "ref": "v1.23.0",
         "archive_url": "https://github.com/cargo-bins/cargo-binstall/archive/refs/tags/v1.23.0.tar.gz"
-      }
-    },
-    {
-      "schema_version": 1,
-      "version": "1.22.0",
-      "published_at": "2026-08-22T15:24:58Z",
-      "min_client_version": 1,
-      "platforms": [
-        {
-          "platform": {
-            "os": "darwin",
-            "arch": "aarch64"
-          },
-          "asset": {
-            "filename": "cargo-binstall-aarch64-apple-darwin.full.zip",
-            "size_bytes": 7589211,
-            "urls": [
-              "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.22.0/cargo-binstall-aarch64-apple-darwin.full.zip"
-            ],
-            "sha256": "cff63b5f07806348ea098f3e6e531d549133656bb2f5b5ddcca0bd82c0201d68"
-          }
-        },
-        {
-          "platform": {
-            "os": "darwin",
-            "arch": "universal2"
-          },
-          "asset": {
-            "filename": "cargo-binstall-universal-apple-darwin.full.zip",
-            "size_bytes": 15880942,
-            "urls": [
-              "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.22.0/cargo-binstall-universal-apple-darwin.full.zip"
-            ],
-            "sha256": "a50dafbae212d1a74c9d0ece31b31691dfdb10ee9c6f1cbaa7ed727849ccba56"
-          }
-        },
-        {
-          "platform": {
-            "os": "darwin",
-            "arch": "x86_64"
-          },
-          "asset": {
-            "filename": "cargo-binstall-x86_64-apple-darwin.full.zip",
-            "size_bytes": 8309552,
-            "urls": [
-              "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.22.0/cargo-binstall-x86_64-apple-darwin.full.zip"
-            ],
-            "sha256": "53e6e1b16bd002ab81b6bdabcf41da360678972d1c67dfb3ed323f933e82a320"
-          }
-        },
-        {
-          "platform": {
-            "os": "linux",
-            "arch": "aarch64",
-            "libc": "glibc"
-          },
-          "asset": {
-            "filename": "cargo-binstall-aarch64-unknown-linux-gnu.full.tgz",
-            "size_bytes": 8186067,
-            "urls": [
-              "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.22.0/cargo-binstall-aarch64-unknown-linux-gnu.full.tgz"
-            ],
-            "sha256": "2ff877ff844321c8b2e41aca2bd50a436ee659708321715b16f758525cf4cacc"
-          }
-        },
-        {
-          "platform": {
-            "os": "linux",
-            "arch": "aarch64",
-            "libc": "musl"
-          },
-          "asset": {
-            "filename": "cargo-binstall-aarch64-unknown-linux-musl.full.tgz",
-            "size_bytes": 8225050,
-            "urls": [
-              "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.22.0/cargo-binstall-aarch64-unknown-linux-musl.full.tgz"
-            ],
-            "sha256": "1f977af555fd842c0f2bc42bcad2e1950e7629cf96bd624392cbc8fb5d926b84"
-          }
-        },
-        {
-          "platform": {
-            "os": "linux",
-            "arch": "x86_64",
-            "libc": "glibc"
-          },
-          "asset": {
-            "filename": "cargo-binstall-x86_64-unknown-linux-gnu.full.tgz",
-            "size_bytes": 8705139,
-            "urls": [
-              "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.22.0/cargo-binstall-x86_64-unknown-linux-gnu.full.tgz"
-            ],
-            "sha256": "8bccc061f2798e6f944c24978353b94c76ade7fb722331730a9b090697b21684"
-          }
-        },
-        {
-          "platform": {
-            "os": "linux",
-            "arch": "x86_64",
-            "libc": "musl"
-          },
-          "asset": {
-            "filename": "cargo-binstall-x86_64-unknown-linux-musl.full.tgz",
-            "size_bytes": 8726446,
-            "urls": [
-              "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.22.0/cargo-binstall-x86_64-unknown-linux-musl.full.tgz"
-            ],
-            "sha256": "e036312fa1ecdaac92441c4ef9ebaaaff415e5e73edb83223510645d7dfc66f3"
-          }
-        },
-        {
-          "platform": {
-            "os": "windows",
-            "arch": "aarch64",
-            "abi": "msvc"
-          },
-          "asset": {
-            "filename": "cargo-binstall-aarch64-pc-windows-msvc.full.zip",
-            "size_bytes": 8567804,
-            "urls": [
-              "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.22.0/cargo-binstall-aarch64-pc-windows-msvc.full.zip"
-            ],
-            "sha256": "e1f48ffce41197e14f7fb3bae0c32c81da1f5af748f956d4cf829211c140c284"
-          }
-        },
-        {
-          "platform": {
-            "os": "windows",
-            "arch": "x86_64",
-            "abi": "msvc"
-          },
-          "asset": {
-            "filename": "cargo-binstall-x86_64-pc-windows-msvc.full.zip",
-            "size_bytes": 8859088,
-            "urls": [
-              "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.22.0/cargo-binstall-x86_64-pc-windows-msvc.full.zip"
-            ],
-            "sha256": "052f4060528509444970a57f08122caefaa5002888d6c3261891b52f64dcb4d0"
-          }
-        }
-      ],
-      "source": {
-        "vcs": "git",
-        "repo_url": "https://github.com/cargo-bins/cargo-binstall",
-        "ref": "v1.22.0",
-        "archive_url": "https://github.com/cargo-bins/cargo-binstall/archive/refs/tags/v1.22.0.tar.gz"
-      }
-    },
-    {
-      "schema_version": 1,
-      "version": "1.21.1",
-      "published_at": "2026-07-25T12:21:43Z",
-      "min_client_version": 1,
-      "platforms": [
-        {
-          "platform": {
-            "os": "darwin",
-            "arch": "aarch64"
-          },
-          "asset": {
-            "filename": "cargo-binstall-aarch64-apple-darwin.full.zip",
-            "size_bytes": 7550459,
-            "urls": [
-              "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.21.1/cargo-binstall-aarch64-apple-darwin.full.zip"
-            ],
-            "sha256": "4e0ed7b3f0fee8686d847ddfb02e48cd44b3df4fbb97522f20ab1ba33ce674db"
-          }
-        },
-        {
-          "platform": {
-            "os": "darwin",
-            "arch": "universal2"
-          },
-          "asset": {
-            "filename": "cargo-binstall-universal-apple-darwin.full.zip",
-            "size_bytes": 15810506,
-            "urls": [
-              "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.21.1/cargo-binstall-universal-apple-darwin.full.zip"
-            ],
-            "sha256": "b9c32aeada1688de8741b310e038467c70d4e278e58a920f0980a122b94c6af9"
-          }
-        },
-        {
-          "platform": {
-            "os": "darwin",
-            "arch": "x86_64"
-          },
-          "asset": {
-            "filename": "cargo-binstall-x86_64-apple-darwin.full.zip",
-            "size_bytes": 8281287,
-            "urls": [
-              "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.21.1/cargo-binstall-x86_64-apple-darwin.full.zip"
-            ],
-            "sha256": "7d5f0e3b4e9d1ff7bdc5d357216956251cfdeab4c0bd3e1524ed53bd0b381344"
-          }
-        },
-        {
-          "platform": {
-            "os": "linux",
-            "arch": "aarch64",
-            "libc": "glibc"
-          },
-          "asset": {
-            "filename": "cargo-binstall-aarch64-unknown-linux-gnu.full.tgz",
-            "size_bytes": 8150029,
-            "urls": [
-              "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.21.1/cargo-binstall-aarch64-unknown-linux-gnu.full.tgz"
-            ],
-            "sha256": "2eb7eb670aa3359b3cb0a0f60940fd9ef403c213e272d4bb006d3de628b63524"
-          }
-        },
-        {
-          "platform": {
-            "os": "linux",
-            "arch": "aarch64",
-            "libc": "musl"
-          },
-          "asset": {
-            "filename": "cargo-binstall-aarch64-unknown-linux-musl.full.tgz",
-            "size_bytes": 8189278,
-            "urls": [
-              "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.21.1/cargo-binstall-aarch64-unknown-linux-musl.full.tgz"
-            ],
-            "sha256": "1dcc18f75bfc51d96b65206a0eedaee322c65316d4b1de15f2173a579747f090"
-          }
-        },
-        {
-          "platform": {
-            "os": "linux",
-            "arch": "x86_64",
-            "libc": "glibc"
-          },
-          "asset": {
-            "filename": "cargo-binstall-x86_64-unknown-linux-gnu.full.tgz",
-            "size_bytes": 8693480,
-            "urls": [
-              "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.21.1/cargo-binstall-x86_64-unknown-linux-gnu.full.tgz"
-            ],
-            "sha256": "979444bf8916c7c87e101272ba5d19c6f379bd9a38687e78e229e026e00ba9a5"
-          }
-        },
-        {
-          "platform": {
-            "os": "linux",
-            "arch": "x86_64",
-            "libc": "musl"
-          },
-          "asset": {
-            "filename": "cargo-binstall-x86_64-unknown-linux-musl.full.tgz",
-            "size_bytes": 8717816,
-            "urls": [
-              "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.21.1/cargo-binstall-x86_64-unknown-linux-musl.full.tgz"
-            ],
-            "sha256": "bdb1ba8e48946e13788156bfe8ac2d58f6abfbe393d1fb298c3875fcd8dea3dc"
-          }
-        },
-        {
-          "platform": {
-            "os": "windows",
-            "arch": "aarch64",
-            "abi": "msvc"
-          },
-          "asset": {
-            "filename": "cargo-binstall-aarch64-pc-windows-msvc.full.zip",
-            "size_bytes": 8540532,
-            "urls": [
-              "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.21.1/cargo-binstall-aarch64-pc-windows-msvc.full.zip"
-            ],
-            "sha256": "a8536a7fcbe4665946709ac242608b2a9d9d9e434bea0f530c762a3fbe4e8c51"
-          }
-        },
-        {
-          "platform": {
-            "os": "windows",
-            "arch": "x86_64",
-            "abi": "msvc"
-          },
-          "asset": {
-            "filename": "cargo-binstall-x86_64-pc-windows-msvc.full.zip",
-            "size_bytes": 8835379,
-            "urls": [
-              "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.21.1/cargo-binstall-x86_64-pc-windows-msvc.full.zip"
-            ],
-            "sha256": "a9e1a0fb72a07edcad9ea86ab1c64ea54a30c20eb84f506808fa2454b40ebfaa"
-          }
-        }
-      ],
-      "source": {
-        "vcs": "git",
-        "repo_url": "https://github.com/cargo-bins/cargo-binstall",
-        "ref": "v1.21.1",
-        "archive_url": "https://github.com/cargo-bins/cargo-binstall/archive/refs/tags/v1.21.1.tar.gz"
       }
     }
   ]

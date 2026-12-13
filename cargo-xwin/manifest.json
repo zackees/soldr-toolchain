@@ -5,10 +5,83 @@
   "tool": "cargo-xwin",
   "online_url": "https://zackees.github.io/soldr-toolchain/cargo-xwin/manifest.json",
   "channels": {
-    "latest-stable": "v0.24.2",
-    "stable": "v0.24.2"
+    "latest-stable": "v0.25.0",
+    "stable": "v0.25.0"
   },
   "releases": [
+    {
+      "schema_version": 1,
+      "version": "v0.25.0",
+      "published_at": "2026-12-13T05:32:57Z",
+      "min_client_version": 1,
+      "platforms": [
+        {
+          "platform": {
+            "os": "darwin",
+            "arch": "universal2"
+          },
+          "asset": {
+            "filename": "cargo-xwin-v0.25.0.universal2-apple-darwin.tar.gz",
+            "size_bytes": 6852747,
+            "urls": [
+              "https://github.com/rust-cross/cargo-xwin/releases/download/v0.25.0/cargo-xwin-v0.25.0.universal2-apple-darwin.tar.gz"
+            ],
+            "sha256": "55daad8f5c26263a94a08202784bc959d6001f361fc6a9a915ffaf2be44572cb"
+          }
+        },
+        {
+          "platform": {
+            "os": "linux",
+            "arch": "aarch64",
+            "libc": "musl"
+          },
+          "asset": {
+            "filename": "cargo-xwin-v0.25.0.aarch64-unknown-linux-musl.tar.gz",
+            "size_bytes": 3520370,
+            "urls": [
+              "https://github.com/rust-cross/cargo-xwin/releases/download/v0.25.0/cargo-xwin-v0.25.0.aarch64-unknown-linux-musl.tar.gz"
+            ],
+            "sha256": "879a31f9ca6b6384a2ceb5f041265487d1e26bf73beb482e9b756ff52a8fe706"
+          }
+        },
+        {
+          "platform": {
+            "os": "linux",
+            "arch": "x86_64",
+            "libc": "musl"
+          },
+          "asset": {
+            "filename": "cargo-xwin-v0.25.0.x86_64-unknown-linux-musl.tar.gz",
+            "size_bytes": 3766961,
+            "urls": [
+              "https://github.com/rust-cross/cargo-xwin/releases/download/v0.25.0/cargo-xwin-v0.25.0.x86_64-unknown-linux-musl.tar.gz"
+            ],
+            "sha256": "0f09f9df77889309550cf868f38172b3adc103f6509078c1130c145fc3016a85"
+          }
+        },
+        {
+          "platform": {
+            "os": "windows",
+            "arch": "x86_64",
+            "abi": "msvc"
+          },
+          "asset": {
+            "filename": "cargo-xwin-v0.25.0.windows-x64.zip",
+            "size_bytes": 3118402,
+            "urls": [
+              "https://github.com/rust-cross/cargo-xwin/releases/download/v0.25.0/cargo-xwin-v0.25.0.windows-x64.zip"
+            ],
+            "sha256": "3e449f97253bbb17f5436a6d565f7c73ca4e08d42a9b9168724605b6a521fe81"
+          }
+        }
+      ],
+      "source": {
+        "vcs": "git",
+        "repo_url": "https://github.com/rust-cross/cargo-xwin",
+        "ref": "v0.25.0",
+        "archive_url": "https://github.com/rust-cross/cargo-xwin/archive/refs/tags/v0.25.0.tar.gz"
+      }
+    },
     {
       "schema_version": 1,
       "version": "v0.24.2",

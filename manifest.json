@@ -16,9 +16,9 @@
     "cargo-binstall": {
       "descriptor": {
         "url": "cargo-binstall/manifest.json",
-        "size_bytes": 74040,
+        "size_bytes": 68786,
         "media_type": "application/vnd.manifest.v1+json",
-        "sha256": "66e551f661d42169a6a45ba48e5c026c6852d82001ec5b182c647de8106a002d"
+        "sha256": "5c23f6097b677d44d3a9f668509542d04f6c4fd3eda2470f442fa568c2900083"
       },
       "summary": "cargo-bins/cargo-binstall",
       "kind_hint": "tool"
@@ -56,9 +56,9 @@
     "cargo-xwin": {
       "descriptor": {
         "url": "cargo-xwin/manifest.json",
-        "size_bytes": 183020,
+        "size_bytes": 185574,
         "media_type": "application/vnd.manifest.v1+json",
-        "sha256": "7748bb601299fed23300baaf2bcb1cd4625dc6503a95fa17d57e7ecf13d54643"
+        "sha256": "9bfe5255134955a71ba67b9950155b84ae73844bad372ef685315ef31839b873"
       },
       "summary": "rust-cross/cargo-xwin",
       "kind_hint": "tool"
@@ -66,9 +66,9 @@
     "cargo-zigbuild": {
       "descriptor": {
         "url": "cargo-zigbuild/manifest.json",
-        "size_bytes": 253392,
+        "size_bytes": 255310,
         "media_type": "application/vnd.manifest.v1+json",
-        "sha256": "08985b8c448f76a54666ac2b756f7061343914e4f6273f431d9696e0d839b582"
+        "sha256": "aa3ffac1d568950845526db587d4ecba7f9b24a6029d1d98e77884e4fee1af7b"
       },
       "summary": "rust-cross/cargo-zigbuild",
       "kind_hint": "tool"
