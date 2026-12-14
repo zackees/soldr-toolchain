@@ -469,3 +469,14 @@ def test_main_never_writes_a_catalogue_row_for_an_undeployed_url(
     assert rows == [old_entry]
     # The new immutable copy is still staged so the next Pages deploy serves it.
     assert len(list((tmp_path / "sha256").iterdir())) == 1
+
+    # Tomorrow's map has a new digest again. Promote today's live map
+    # instead of keeping the original catalogue row forever.
+    staged_bytes = output.read_bytes()
+    staged = brnv.catalogue_entry(staged_bytes)
+    monkeypatch.setattr(
+        brnv, "fetch_bytes", _live({old_entry["url"]: old_bytes, staged["url"]: staged_bytes})
+    )
+    assert brnv.main([*argv, "--seed", "2026-06-02"]) == 0
+    assert output.read_bytes() != staged_bytes
+    assert __import__("json").loads(catalogue.read_text())["entries"] == [staged]
