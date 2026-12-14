@@ -735,6 +735,16 @@ def build_publication(
             _EXTERNAL_INVENTORY,
         }:
             continue
+        # An unlisted map is staged one deployment before its catalogue
+        # promotion. Reserializing it would invalidate the URL digest.
+        if rel.parts[:1] == ("sha256",) and rel.name == "rust-nightly-versions.v1.json":
+            payload = source.read_bytes()
+            if len(rel.parts) != 3 or hashlib.sha256(payload).hexdigest() != rel.parts[1]:
+                raise ValueError(f"nightly map digest mismatch: {relative}")
+            target = generation_root / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(payload)
+            continue
         document = _load(source)
         _rewrite_assets(document, published, data_ref)
         # A multipart release requires capability 2.

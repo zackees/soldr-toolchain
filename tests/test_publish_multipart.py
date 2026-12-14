@@ -635,7 +635,7 @@ def test_refresh_never_materializes_the_assets_lfs_checkout() -> None:
 
 def test_publisher_generation_includes_wire_format_version() -> None:
     workflow = (Path(__file__).parents[1] / ".github/workflows/publish-multipart.yml").read_text()
-    assert 'generation="source-${source_commit:0:12}-p5"' in workflow
+    assert 'generation="source-${source_commit:0:12}-p6"' in workflow
 
 
 def test_retarget_refreshes_stable_and_generation_descriptor_hashes(
@@ -1002,3 +1002,21 @@ def test_asset_rewrite_handles_deep_manifests_without_recursion() -> None:
         "size_bytes": 3,
         "urls": ["https://raw.githubusercontent.com/zackees/soldr-toolchain/generations/g-data/sha256/a/0001.part"],
     }]
+
+
+def test_unlisted_nightly_map_stages_exact_bytes_for_next_refresh(tmp_path: Path) -> None:
+    assets = tmp_path / "assets"
+    _write_source_controls(assets)
+    (assets / "catalogue.v1.json").write_text('{"entries":[]}')
+    (assets / "manifest.json").write_text('{"kind":"Index","schema_version":1,"tools":{}}')
+    data = b'{\n  "schema_version": 1, "nightlies": {}\n}\n'
+    relative = Path("sha256") / _sha(data) / "rust-nightly-versions.v1.json"
+    (assets / relative).parent.mkdir(parents=True)
+    (assets / relative).write_bytes(data)
+    www = tmp_path / "www"
+    build_publication(
+        assets, tmp_path / "public", www,
+        source_commit="a" * 40, source_tree="b" * 40,
+        active_slot="public-a", generation="pending",
+    )
+    assert (www / relative).read_bytes() == data

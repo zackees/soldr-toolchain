@@ -484,6 +484,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     try:
+        prior_bytes = args.output.read_bytes() if args.output.is_file() else None
         payload = load_map(args.output)
         for seed_date in args.seed:
             ensure_nightly(payload, seed_date)
@@ -514,6 +515,10 @@ def main(argv: list[str] | None = None) -> int:
             if args.previous_catalogue and args.previous_catalogue.is_file()
             else None
         )
+        # Every daily update can produce a new digest before the previous
+        # one is promoted. Try the last staged map before the older pin.
+        if prior_bytes is not None and prior_bytes != map_bytes:
+            catalogue["entries"].insert(0, catalogue_entry(prior_bytes))
         update_catalogue(
             catalogue,
             select_live_entry(
