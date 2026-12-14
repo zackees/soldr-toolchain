@@ -16,9 +16,9 @@
     "cargo-binstall": {
       "descriptor": {
         "url": "cargo-binstall/manifest.json",
-        "size_bytes": 68786,
+        "size_bytes": 74047,
         "media_type": "application/vnd.manifest.v1+json",
-        "sha256": "5c23f6097b677d44d3a9f668509542d04f6c4fd3eda2470f442fa568c2900083"
+        "sha256": "0750edd246529d89b8a07eae8c93417337e9ef1083607205c7633d6cf3ab74f5"
       },
       "summary": "cargo-bins/cargo-binstall",
       "kind_hint": "tool"
