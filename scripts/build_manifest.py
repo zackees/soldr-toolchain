@@ -42,6 +42,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from urllib.parse import quote
 from pathlib import Path
 from typing import Any
 
@@ -312,6 +313,15 @@ def build_merged_tool_releases(
             prior.setdefault("owner", owner)
             prior.setdefault("repo", repo)
             by_tag[prior_tag] = prior
+    # The managed pin may have aged out of the first page, especially in
+    # monorepos. A scratch refresh has no previous catalogue to recover it from.
+    if (release_tag_prefix and pinned_tag and pinned_tag not in by_tag
+            and not any(r.get("tag_name") == pinned_tag for r in fetched)):
+        url = f"https://api.github.com/repos/{owner}/{repo}/releases/tags/{quote(pinned_tag, safe='')}"
+        pinned = gh_request(url, token)
+        if pinned.get("tag_name") != pinned_tag:
+            raise ValueError(f"wrong release for {name} pin {pinned_tag}")
+        fetched = [*fetched, pinned]
     for release in fetched:
         if release_tag_prefix is not None and not str(
             release.get("tag_name", "")
