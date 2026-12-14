@@ -231,3 +231,18 @@ def test_v2_checksum_mismatch_is_fatal_without_mirror_fallback(
     with pytest.raises(RuntimeError, match="digest/size"):
         published._download_verified_entry(entry)
     assert calls == ["https://example.test/bad"]
+
+
+def test_public_lookup_matches_pair_and_driver_inventory_keys():
+    from unittest.mock import Mock
+
+    generation = Mock()
+    generation.find.return_value.is_multipart = False
+    for asset in expected_assets():
+        published._catalogue_entry(generation, asset)
+        key = (
+            ("zackees", "soldr-toolchain", "assets")
+            if asset.tool == "dylint-driver"
+            else ("trailofbits", "dylint", f"v{DYLINT_VERSION}")
+        )
+        generation.find.assert_called_with(*key, asset.filename)

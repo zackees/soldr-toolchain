@@ -254,7 +254,11 @@ def _catalogue_entry(
     generation: VerifiedGeneration, expected: ExpectedAsset
 ) -> PublishedEntry:
     try:
-        row = generation.find("zackees", "soldr-toolchain", "assets", expected.filename)
+        if expected.tool in DYLINT_TOOLS:
+            owner, repo = DYLINT_REPOSITORY.split("/")
+            row = generation.find(owner, repo, DYLINT_TAG, expected.filename)
+        else:
+            row = generation.find("zackees", "soldr-toolchain", "assets", expected.filename)
     except ValueError as exc:
         raise RuntimeError(f"published v2 catalogue lacks {expected.filename}: {exc}") from exc
     if row.is_multipart and row.min_client_version != 2:
