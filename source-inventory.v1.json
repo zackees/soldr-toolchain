@@ -354,6 +354,134 @@
       "sha256": "1dce472faadbe0fb66b05554611e0ccf77e7d5614910691e0c90943fb93a2d70"
     },
     {
+      "owner": "trailofbits",
+      "repo": "dylint",
+      "tag": "v6.6.0",
+      "asset": "cargo-dylint-6.6.0-aarch64-apple-darwin.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/cargo-dylint/v6.6.0/darwin-aarch64/cargo-dylint-6.6.0-aarch64-apple-darwin.tar.gz",
+      "sha256": "b7ae5ee5bb4e6912b1e28de2e3b0f0a2cd3cf0113d126e4fb2d4d385b365688e"
+    },
+    {
+      "owner": "trailofbits",
+      "repo": "dylint",
+      "tag": "v6.6.0",
+      "asset": "cargo-dylint-6.6.0-aarch64-pc-windows-msvc.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/cargo-dylint/v6.6.0/windows-aarch64-msvc/cargo-dylint-6.6.0-aarch64-pc-windows-msvc.tar.gz",
+      "sha256": "3c9d670610233dac9f07f21d86fa4661e048f405d56fc8b5a8a05bac728fe203"
+    },
+    {
+      "owner": "trailofbits",
+      "repo": "dylint",
+      "tag": "v6.6.0",
+      "asset": "cargo-dylint-6.6.0-aarch64-unknown-linux-gnu.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/cargo-dylint/v6.6.0/linux-aarch64-glibc/cargo-dylint-6.6.0-aarch64-unknown-linux-gnu.tar.gz",
+      "sha256": "b0d5b983767ba69a06cbb43b000545d6658762300bcfca906c1ae3dab6fc4327"
+    },
+    {
+      "owner": "trailofbits",
+      "repo": "dylint",
+      "tag": "v6.6.0",
+      "asset": "cargo-dylint-6.6.0-aarch64-unknown-linux-musl.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/cargo-dylint/v6.6.0/linux-aarch64-musl/cargo-dylint-6.6.0-aarch64-unknown-linux-musl.tar.gz",
+      "sha256": "62df87ec6dc96b382d26fa0dc97e2be2d5b3d64d468964caba91afa9a2e28463"
+    },
+    {
+      "owner": "trailofbits",
+      "repo": "dylint",
+      "tag": "v6.6.0",
+      "asset": "cargo-dylint-6.6.0-x86_64-apple-darwin.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/cargo-dylint/v6.6.0/darwin-x86_64/cargo-dylint-6.6.0-x86_64-apple-darwin.tar.gz",
+      "sha256": "9b0a98e03700b5e11ecf9944e79b3f671f9a07ddaa44805cd8131d050ecf54f9"
+    },
+    {
+      "owner": "trailofbits",
+      "repo": "dylint",
+      "tag": "v6.6.0",
+      "asset": "cargo-dylint-6.6.0-x86_64-pc-windows-msvc.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/cargo-dylint/v6.6.0/windows-x86_64-msvc/cargo-dylint-6.6.0-x86_64-pc-windows-msvc.tar.gz",
+      "sha256": "3ac6e8f8e2c28fdb835784905da2ef01958014d75e4aaea650f4e58cbf2b5bba"
+    },
+    {
+      "owner": "trailofbits",
+      "repo": "dylint",
+      "tag": "v6.6.0",
+      "asset": "cargo-dylint-6.6.0-x86_64-unknown-linux-gnu.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/cargo-dylint/v6.6.0/linux-x86_64-glibc/cargo-dylint-6.6.0-x86_64-unknown-linux-gnu.tar.gz",
+      "sha256": "21e3d61af5d5e30dc84227bf1fb8c6ca9857c228eaec645ab9588f5005c54c74"
+    },
+    {
+      "owner": "trailofbits",
+      "repo": "dylint",
+      "tag": "v6.6.0",
+      "asset": "cargo-dylint-6.6.0-x86_64-unknown-linux-musl.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/cargo-dylint/v6.6.0/linux-x86_64-musl/cargo-dylint-6.6.0-x86_64-unknown-linux-musl.tar.gz",
+      "sha256": "408c174999efb812fc321f58af911e1d83d3eb890b458e5dc0f749c5dfa575af"
+    },
+    {
+      "owner": "trailofbits",
+      "repo": "dylint",
+      "tag": "v6.6.0",
+      "asset": "dylint-link-6.6.0-aarch64-apple-darwin.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/dylint-link/v6.6.0/darwin-aarch64/dylint-link-6.6.0-aarch64-apple-darwin.tar.gz",
+      "sha256": "041c4507823cf351f1a01fc7e1b7b4181b385201c3eb39c0be620d23387784af"
+    },
+    {
+      "owner": "trailofbits",
+      "repo": "dylint",
+      "tag": "v6.6.0",
+      "asset": "dylint-link-6.6.0-aarch64-pc-windows-msvc.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/dylint-link/v6.6.0/windows-aarch64-msvc/dylint-link-6.6.0-aarch64-pc-windows-msvc.tar.gz",
+      "sha256": "949c4d3fcc28edf76b94ecd1563a1ccdde84c00971fd2ba611b86e3a89d37f24"
+    },
+    {
+      "owner": "trailofbits",
+      "repo": "dylint",
+      "tag": "v6.6.0",
+      "asset": "dylint-link-6.6.0-aarch64-unknown-linux-gnu.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/dylint-link/v6.6.0/linux-aarch64-glibc/dylint-link-6.6.0-aarch64-unknown-linux-gnu.tar.gz",
+      "sha256": "4df817c23f7a226d9474bcec3cc291c79239f404a6b05cdadcdbcc5a745ec422"
+    },
+    {
+      "owner": "trailofbits",
+      "repo": "dylint",
+      "tag": "v6.6.0",
+      "asset": "dylint-link-6.6.0-aarch64-unknown-linux-musl.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/dylint-link/v6.6.0/linux-aarch64-musl/dylint-link-6.6.0-aarch64-unknown-linux-musl.tar.gz",
+      "sha256": "6a2f9e71b81f304dc5086801fc4013f60ccc3738fc3e263833722b8d82a47324"
+    },
+    {
+      "owner": "trailofbits",
+      "repo": "dylint",
+      "tag": "v6.6.0",
+      "asset": "dylint-link-6.6.0-x86_64-apple-darwin.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/dylint-link/v6.6.0/darwin-x86_64/dylint-link-6.6.0-x86_64-apple-darwin.tar.gz",
+      "sha256": "cb7581b82b9162bcc40c3f38850a36f5949318d44ebedea2ecef87cfd5b69576"
+    },
+    {
+      "owner": "trailofbits",
+      "repo": "dylint",
+      "tag": "v6.6.0",
+      "asset": "dylint-link-6.6.0-x86_64-pc-windows-msvc.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/dylint-link/v6.6.0/windows-x86_64-msvc/dylint-link-6.6.0-x86_64-pc-windows-msvc.tar.gz",
+      "sha256": "dfb728a9e18b370a43d6c3e79f31e70154a532ef44b7b5a51b4f4245875fd74f"
+    },
+    {
+      "owner": "trailofbits",
+      "repo": "dylint",
+      "tag": "v6.6.0",
+      "asset": "dylint-link-6.6.0-x86_64-unknown-linux-gnu.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/dylint-link/v6.6.0/linux-x86_64-glibc/dylint-link-6.6.0-x86_64-unknown-linux-gnu.tar.gz",
+      "sha256": "6aa51637bc2922e7723a044cba9aeb8c12761f38f504e4d20d9edf34303f29fc"
+    },
+    {
+      "owner": "trailofbits",
+      "repo": "dylint",
+      "tag": "v6.6.0",
+      "asset": "dylint-link-6.6.0-x86_64-unknown-linux-musl.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/dylint-link/v6.6.0/linux-x86_64-musl/dylint-link-6.6.0-x86_64-unknown-linux-musl.tar.gz",
+      "sha256": "2da10c944114e019ed1cd4aaf7383c187d5ea4556e8e8e294917304ac1c53150"
+    },
+    {
       "owner": "yfedoseev",
       "repo": "crgx",
       "tag": "v0.1.0",
@@ -1549,6 +1677,70 @@
       "owner": "zackees",
       "repo": "soldr-toolchain",
       "tag": "assets",
+      "asset": "dylint-driver-6.6.0-nightly-2026-11-13-aarch64-apple-darwin.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/dylint-driver/v6.6.0-nightly-2026-11-13/darwin-aarch64/dylint-driver-6.6.0-nightly-2026-11-13-aarch64-apple-darwin.tar.gz",
+      "sha256": "60199978572eebe478ae45368a7a1597bb7e556abc9b6ab788bad0d55b2dd778"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "dylint-driver-6.6.0-nightly-2026-11-13-aarch64-pc-windows-msvc.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/dylint-driver/v6.6.0-nightly-2026-11-13/windows-aarch64-msvc/dylint-driver-6.6.0-nightly-2026-11-13-aarch64-pc-windows-msvc.tar.gz",
+      "sha256": "f0f725ff66b909d7b48e65f4492604a54330c4745543624375bc0059c4eb15e5"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "dylint-driver-6.6.0-nightly-2026-11-13-aarch64-unknown-linux-gnu.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/dylint-driver/v6.6.0-nightly-2026-11-13/linux-aarch64-glibc/dylint-driver-6.6.0-nightly-2026-11-13-aarch64-unknown-linux-gnu.tar.gz",
+      "sha256": "858c06782059b544707d5a0f07d89a9616d2e41f82a90f4ce53c3595808b030e"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "dylint-driver-6.6.0-nightly-2026-11-13-aarch64-unknown-linux-musl.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/dylint-driver/v6.6.0-nightly-2026-11-13/linux-aarch64-musl/dylint-driver-6.6.0-nightly-2026-11-13-aarch64-unknown-linux-musl.tar.gz",
+      "sha256": "c40c32c2c104a970efd7d448a0a10d49a53fc46dbfabb92fc2d0dc6837a0f3fb"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "dylint-driver-6.6.0-nightly-2026-11-13-x86_64-apple-darwin.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/dylint-driver/v6.6.0-nightly-2026-11-13/darwin-x86_64/dylint-driver-6.6.0-nightly-2026-11-13-x86_64-apple-darwin.tar.gz",
+      "sha256": "c884deaf8caf3ef6b29e889f171e77ee15639d02dd7082dd2d71739276ab965b"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "dylint-driver-6.6.0-nightly-2026-11-13-x86_64-pc-windows-msvc.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/dylint-driver/v6.6.0-nightly-2026-11-13/windows-x86_64-msvc/dylint-driver-6.6.0-nightly-2026-11-13-x86_64-pc-windows-msvc.tar.gz",
+      "sha256": "51105461fb01db67d3e978ca90ff470dd45bc0165db16c3a5dcd898ed8be60f7"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "dylint-driver-6.6.0-nightly-2026-11-13-x86_64-unknown-linux-gnu.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/dylint-driver/v6.6.0-nightly-2026-11-13/linux-x86_64-glibc/dylint-driver-6.6.0-nightly-2026-11-13-x86_64-unknown-linux-gnu.tar.gz",
+      "sha256": "213fdd53cf271ad5a402018cd593a200d7dde43ae1415e23766f0cd71493d060"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "dylint-driver-6.6.0-nightly-2026-11-13-x86_64-unknown-linux-musl.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/dylint-driver/v6.6.0-nightly-2026-11-13/linux-x86_64-musl/dylint-driver-6.6.0-nightly-2026-11-13-x86_64-unknown-linux-musl.tar.gz",
+      "sha256": "71cb8a83fc16369ddb8028e2de8d40b6b1833979cccb2b7a3f7ba22d463f3909"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
       "asset": "dylint-link-6.0.3-aarch64-apple-darwin.tar.gz",
       "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/dylint-link/v6.0.3/darwin-aarch64/dylint-link-6.0.3-aarch64-apple-darwin.tar.gz",
       "sha256": "e3082425a3430649e169a4f5a03860b1fa160038a7f34a2f833e8f8816096f83"
@@ -1608,6 +1800,54 @@
       "asset": "dylint-link-6.0.3-x86_64-unknown-linux-musl.tar.gz",
       "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/dylint-link/v6.0.3/linux-x86_64-musl/dylint-link-6.0.3-x86_64-unknown-linux-musl.tar.gz",
       "sha256": "874f85c1cab31218d8062a13665ec36da51d5aa62466f466761802c955d47a27"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "rustc-codegen-forge-v0.2.0-20ddd01716a87c0fcf06ae4752d85a4abc15bcdf-aarch64-unknown-linux-gnu.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rustc-codegen-forge/v0.2.0/aarch64-unknown-linux-gnu/rustc-codegen-forge-v0.2.0-20ddd01716a87c0fcf06ae4752d85a4abc15bcdf-aarch64-unknown-linux-gnu.tar.gz",
+      "sha256": "3ac9959790d7b987fedeceb0118a8fdd2e1ddbb2288e372b226900df3de91c91"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "rustc-codegen-forge-v0.2.0-20ddd01716a87c0fcf06ae4752d85a4abc15bcdf-x86_64-unknown-linux-gnu.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rustc-codegen-forge/v0.2.0/x86_64-unknown-linux-gnu/rustc-codegen-forge-v0.2.0-20ddd01716a87c0fcf06ae4752d85a4abc15bcdf-x86_64-unknown-linux-gnu.tar.gz",
+      "sha256": "92ac99826e7f02d88900b482678d4feac0c83cb05c8cc1737d29c2f12bc3864e"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "rustc-codegen-forge-v0.2.0-58cf8f9c35b355199727627d07ae34a4e2846d67-aarch64-unknown-linux-gnu.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rustc-codegen-forge/v0.2.0/aarch64-unknown-linux-gnu/rustc-codegen-forge-v0.2.0-58cf8f9c35b355199727627d07ae34a4e2846d67-aarch64-unknown-linux-gnu.tar.gz",
+      "sha256": "de29592abd821808dd2e6797e5e964173264a000948a52265597f7c881d5badd"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "rustc-codegen-forge-v0.2.0-58cf8f9c35b355199727627d07ae34a4e2846d67-x86_64-unknown-linux-gnu.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rustc-codegen-forge/v0.2.0/x86_64-unknown-linux-gnu/rustc-codegen-forge-v0.2.0-58cf8f9c35b355199727627d07ae34a4e2846d67-x86_64-unknown-linux-gnu.tar.gz",
+      "sha256": "560aa0c394ad771d1b2833b85fbf430437c262fb8a89d68fe6f4a4fc90585aa7"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "rustc-codegen-forge-v0.2.0-8eb778d04094d3af4b26580cab327e0413eb1e02-aarch64-unknown-linux-gnu.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rustc-codegen-forge/v0.2.0/aarch64-unknown-linux-gnu/rustc-codegen-forge-v0.2.0-8eb778d04094d3af4b26580cab327e0413eb1e02-aarch64-unknown-linux-gnu.tar.gz",
+      "sha256": "1c05d4abb2420421b4f454610bdde3733d4ad1d1c9272a3c5555d221d2042c00"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "rustc-codegen-forge-v0.2.0-8eb778d04094d3af4b26580cab327e0413eb1e02-x86_64-unknown-linux-gnu.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rustc-codegen-forge/v0.2.0/x86_64-unknown-linux-gnu/rustc-codegen-forge-v0.2.0-8eb778d04094d3af4b26580cab327e0413eb1e02-x86_64-unknown-linux-gnu.tar.gz",
+      "sha256": "907a4d77fb4dae4f6c83b6b2ba39f69db41f70668807dd41e752b2a9f73265bc"
     },
     {
       "owner": "zackees",
