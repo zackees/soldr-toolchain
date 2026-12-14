@@ -263,7 +263,31 @@ checkout in this order:
 If none of those resolves to a directory containing `manifest.json`,
 the parity tests skip — the pure-function tests still run.
 
-### Producing the Dylint 6.2.0 triplet
+### Forge codegen plugins
+
+Download the [v0.2.0 release](https://github.com/0xtlt/forge/releases/tag/v0.2.0)
+for each GNU Linux compiler host. Run the producer for both `x86_64` and
+`aarch64` against a clean assets checkout.
+
+```sh
+host=x86_64-unknown-linux-gnu
+uv run --frozen python -m scripts.forge_codegen "forge-v0.2.0-$host.tar.gz" \
+    --host "$host" --assets-root ../soldr-toolchain-assets
+```
+
+The producer verifies the pinned upstream archive digest and manifest,
+then writes one immutable bundle per compiler commit and host. Each contains
+the library, both licenses and a provenance manifest with the plugin digest.
+The root backend in the upstream archive belongs to 1.100.1. The other two
+plugins match 1.99.1 and nightly-2026-11-13. Use the host running rustc for
+selection even when the compilation target differs.
+
+Regenerate `source-inventory.v1.json` with `scripts.build_asset_index`
+and `--include-legacy-local` as in the refresh workflow. Update the admission
+count in both publication policy copies when admitting new files. Verify
+each hosted plugin with a matching compiler before enabling it in Soldr.
+
+### Producing the Dylint 6.6.0 triplet
 
 The `build and validate native Dylint release` workflow produces
 `cargo-dylint`, `dylint-link`, and the exact-nightly `dylint-driver` together on
@@ -272,9 +296,9 @@ hosted runners; GNU binaries use digest-pinned manylinux2014 containers; musl
 binaries and drivers use digest-pinned Alpine containers on matching CPU
 architectures.
 
-The driver identity is immutable and includes Dylint `6.2.0`,
-`nightly-2026-08-15`, rustc release `1.99.0-nightly`, full rustc commit
-`d453bdd8f092d099bc336f0bda4163f809ad18e0`, and the host triple. Every lane
+The driver identity is immutable and includes Dylint `6.6.0`,
+`nightly-2026-11-13`, rustc release `1.102.0-nightly`, full rustc commit
+`8eb778d04094d3af4b26580cab327e0413eb1e02`, and the host triple. Every lane
 relocates all three binaries, runs a clean custom-lint case, observes the known
 `release_fixture_forbidden_io` violation, and repeats the violation with Cargo
 offline. The warm run must leave the driver hash and timestamp unchanged.
@@ -282,7 +306,7 @@ offline. The warm run must leave the driver hash and timestamp unchanged.
 The driver bundle intentionally contains only `dylint-driver`; rustc-private
 libraries remain owned by the exact installed nightly. Consumers must place the
 driver at
-`$DYLINT_DRIVER_PATH/nightly-2026-08-15-<host>/dylint-driver` and expose that
+`$DYLINT_DRIVER_PATH/nightly-2026-11-13-<host>/dylint-driver` and expose that
 nightly's private libraries while invoking Dylint: prepend the toolchain's
 `bin` directory to `PATH` on Windows, its `lib` directory to `LD_LIBRARY_PATH`
 on Linux, or its `lib` directory to `DYLD_LIBRARY_PATH` on macOS. Soldr owns
@@ -324,26 +348,21 @@ cannot fall back to a nightly from another bucket. Instead it:
   nightly whose driver asset does not exist (soldr-toolchain#191). The
   `nightlies` identity rows are unchanged, so explicit pins still resolve.
 
-Two driver identities are published: Dylint 6.0.3 on `nightly-2026-05-28`
-(Rust 1.98 nightly) and Dylint 6.2.0 on `nightly-2026-08-15` (the newest Rust
-1.99 nightly, forge-ci/ci.yml#106). Soldr's pinned Dylint version decides which
-one it fetches, so after soldr moves to 6.2.0 only `nightly-2026-08-15` has a
-driver for it. Dylint 6.0.3's source does not compile on older nightlies such as
-`nightly-2026-02-28` (`rustc_errors::DiagDecorator` is missing), so older
-buckets remain `dylint_unavailable`.
+Keep existing driver identities available for older clients when publishing
+the 6.6.0 triplet. The driver version and nightly must both match the consumer.
 
 **Supported workaround for any `dylint_unavailable` version:** pin the Dylint
 toolchain explicitly to a published driver's nightly that matches soldr's
-pinned Dylint version (`nightly-2026-08-15` for Dylint 6.2.0). With
+pinned Dylint version (`nightly-2026-11-13` for Dylint 6.6.0). With
 `zackees/setup-soldr`:
 
 ```yaml
 with:
   dylint: true
-  dylint-toolchain: nightly-2026-08-15
+  dylint-toolchain: nightly-2026-11-13
 ```
 
-or set `SOLDR_DYLINT_TOOLCHAIN=nightly-2026-08-15` (or pin the lint libraries'
+or set `SOLDR_DYLINT_TOOLCHAIN=nightly-2026-11-13` (or pin the lint libraries'
 `rust-toolchain.toml` to that nightly). The pin goes through soldr's explicit
 map lookup, which uses the `nightlies` identity rows, not the `versions`
 buckets. Keep the pin until a newer Dylint release is produced and ingested

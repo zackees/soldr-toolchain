@@ -26,20 +26,20 @@ from scripts import forge_to_catalogue
 from scripts.build_asset_index import build_asset_index
 
 DYLINT_REPOSITORY = "trailofbits/dylint"
-DYLINT_TAG = "v6.2.0"
-DYLINT_COMMIT = "f4e28c951ed53f565e1400f374f4321100de2765"
-DYLINT_VERSION = "6.2.0"
-DRIVER_ASSET_VERSION = "6.2.0-nightly-2026-08-15"
+DYLINT_TAG = "v6.6.0"
+DYLINT_COMMIT = "181d810680137a1831802e78f7c89adde408de36"
+DYLINT_VERSION = "6.6.0"
+DRIVER_ASSET_VERSION = "6.6.0-nightly-2026-11-13"
 DRIVER_IDENTITY = {
     "dylint_version": DYLINT_VERSION,
-    "toolchain": "nightly-2026-08-15",
-    "rustc_release": "1.99.0-nightly",
-    "rustc_commit": "d453bdd8f092d099bc336f0bda4163f809ad18e0",
+    "toolchain": "nightly-2026-11-13",
+    "rustc_release": "1.102.0-nightly",
+    "rustc_commit": "8eb778d04094d3af4b26580cab327e0413eb1e02",
 }
 # Stable toolchain that compiles the relocatable cargo-dylint / dylint-link
 # pair. Tracks zackees/soldr's rust-toolchain.toml. The driver is built by
 # DRIVER_TOOLCHAIN (the lint libraries' nightly) and is unaffected.
-PAIR_TOOLCHAIN = "1.98.1"
+PAIR_TOOLCHAIN = "1.100.1"
 DRIVER_TOOLCHAIN = str(DRIVER_IDENTITY["toolchain"])
 DYLINT_TOOLS = ("cargo-dylint", "dylint-link")
 GLIBC_CEILING = "2.17"

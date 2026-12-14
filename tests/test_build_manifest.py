@@ -608,3 +608,21 @@ class LoadManagedRustToolsTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+
+def test_managed_pin_outside_latest_releases(monkeypatch):
+    """cargo-binstall v1.20.1 fell off the first GitHub API page."""
+    def fetch(url, token):
+        assert url == "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/tags/v1.20.1"
+        return {"tag_name": "v1.20.1", "published_at": "2026-06-01", "assets": []}
+
+    monkeypatch.setattr(bm, "gh_request", fetch)
+    entries, latest = bm.build_merged_tool_releases(
+        "cargo-binstall", "cargo-bins", "cargo-binstall", "v1.20.1", None, [],
+        release_tag_prefix="v",
+        list_releases_fn=lambda *_: [
+            {"tag_name": "v1.30.0", "published_at": "2026-12-13", "assets": []}
+        ],
+    )
+    assert latest == "v1.30.0"
+    assert [r["catalog_version"] for r in entries if r["is_pinned"]] == ["1.20.1"]

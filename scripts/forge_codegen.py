@@ -1,0 +1,106 @@
+"""Publish one immutable Forge backend per (rustc commit, compiler host).
+
+Read only named regular files from the pinned upstream distribution. The
+existing source-inventory generator discovers these bundles under assets/.
+"""
+from __future__ import annotations
+
+import argparse
+import gzip
+import hashlib
+import io
+import json
+from pathlib import Path
+import tarfile
+
+TAG = "v0.2.0"
+SOURCE = "3d67651fed3d7c99d6664f549d66b2c7a3504063"
+LIB = "librustc_codegen_forge.so"
+# Full commit hashes from the channel-rust-*.toml distribution manifests.
+COMPILERS = {
+    "1.100.1": "20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+    "1.99.1": "58cf8f9c35b355199727627d07ae34a4e2846d67",
+    "nightly-2026-11-13": "8eb778d04094d3af4b26580cab327e0413eb1e02",
+}
+ARCHIVES = {
+    "x86_64-unknown-linux-gnu": "d7393143ce863f1f8987c6c6735146918d42846a2f5b22df7fa3643b02dabcd1",
+    "aarch64-unknown-linux-gnu": "f70bd7211f37cbd4bb38960b0fa789ee45fe9c6cf03247ea7138eb18e6de3fee",
+}
+
+
+def member(channel: str) -> str:
+    return f"backend/{LIB}" if channel == "1.100.1" else f"backend/{channel}/{LIB}"
+
+
+def read_file(archive: tarfile.TarFile, path: str) -> bytes:
+    try:
+        info = archive.getmember("./" + path)
+    except KeyError as exc:
+        raise ValueError(f"missing {path}") from exc
+    if not info.isfile():
+        raise ValueError(f"expected regular file {path}")
+    with archive.extractfile(info) as stream:
+        return stream.read()
+
+
+def bundle(files: dict[str, bytes]) -> bytes:
+    output = io.BytesIO()
+    with gzip.GzipFile(fileobj=output, mode="wb", mtime=0) as compressed:
+        with tarfile.open(fileobj=compressed, mode="w") as writer:
+            for name, data in sorted(files.items()):
+                info = tarfile.TarInfo(name)
+                info.size = len(data)
+                writer.addfile(info, io.BytesIO(data))
+    return output.getvalue()
+
+
+def publish(path: Path, host: str, assets: Path) -> None:
+    raw = path.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    if digest != ARCHIVES[host]:
+        raise ValueError(f"unexpected archive digest for {host}: {digest}")
+    with tarfile.open(fileobj=io.BytesIO(raw), mode="r:gz") as archive:
+        meta = json.loads(read_file(archive, "manifest.json"))
+        expected = {
+            "name": "forge", "version": TAG, "git_sha": SOURCE, "target": host,
+            "rustc_toolchain": "1.100.1", "rustc_toolchains": list(COMPILERS),
+        }
+        for key, value in expected.items():
+            if meta.get(key) != value:
+                raise ValueError(f"incompatible Forge release {key}: {meta.get(key)!r}")
+        licenses = {name: read_file(archive, name) for name in ("LICENSE-MIT", "LICENSE-APACHE")}
+        plugins = {channel: read_file(archive, member(channel)) for channel in COMPILERS}
+
+    pending = {}
+    for channel, plugin in plugins.items():
+        commit = COMPILERS[channel]
+        manifest = {
+            "schema_version": 1, "source_repo": "0xtlt/forge", "source_ref": SOURCE,
+            "version": TAG, "archive_sha256": digest, "host": host,
+            "rustc_toolchain": channel, "rustc_commit": commit,
+            "payload_sha256": hashlib.sha256(plugin).hexdigest(),
+        }
+        name = f"rustc-codegen-forge-{TAG}-{commit}-{host}.tar.gz"
+        output = assets / "rustc-codegen-forge" / TAG / host / name
+        data = bundle({**licenses, LIB: plugin, "manifest.json": json.dumps(
+            manifest, sort_keys=True, indent=2
+        ).encode()})
+        if output.exists():
+            if output.read_bytes() != data:
+                raise ValueError(f"immutable asset changed: {output}")
+        else:
+            pending[output] = data
+    for output, data in pending.items():
+        output.parent.mkdir(parents=True, exist_ok=True)
+        with output.open("xb") as stream:
+            stream.write(data)
+        print(hashlib.sha256(data).hexdigest(), output)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("archive", type=Path)
+    parser.add_argument("--host", choices=ARCHIVES, required=True)
+    parser.add_argument("--assets-root", type=Path, required=True)
+    args = parser.parse_args()
+    publish(args.archive, args.host, args.assets_root)
