@@ -45,3 +45,14 @@ jobs:
           python -m scripts.run_dylint_published_container
           --repo-root . --work-dir '${{ runner.temp }}/dylint-published'
           --shape '${{ matrix.shape }}'
+      - name: Set up Soldr for the native Forge probe
+        if: matrix.environment == 'manylinux2014'
+        uses: forge-ci/setup-soldr@77d2e8cf4712f3191eec44130e6d1e484980ea07
+        with:
+          cache: 'false'
+          toolchain: '1.100.1'
+      - name: Compile and run with each published Forge backend
+        if: matrix.environment == 'manylinux2014'
+        run: |
+          soldr rustup toolchain install 1.99.1 nightly-2026-11-13 --profile minimal --no-self-update
+          python -m scripts.validate_forge_published --host '${{ matrix.target }}'
