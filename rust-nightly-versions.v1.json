@@ -2,6 +2,17 @@
   "schema_version": 1,
   "source": "https://static.rust-lang.org/dist/channel-rust-nightly.toml",
   "nightlies": {
+    "nightly-2026-12-14": {
+      "manifest_date": "2026-12-14",
+      "rust_version": "1.102",
+      "rustc_release": "1.102.0-nightly",
+      "rustc_version": "rustc 1.102.0-nightly (a27f10be2 2026-12-13)",
+      "rustc_commit_hash": "a27f10be2667d9e20097e243fd5e9c25c6b5c7fe",
+      "rustc_commit_date": "2026-12-13",
+      "rustc_host": "x86_64-unknown-linux-gnu",
+      "manifest_url": "https://static.rust-lang.org/dist/2026-12-14/channel-rust-nightly.toml",
+      "manifest_sha256": "e2d55cba5758dd5f32df14c5d7ede1b30629dbd11bca22186309ae87dff1280b"
+    },
     "nightly-2026-12-13": {
       "manifest_date": "2026-12-13",
       "rust_version": "1.102",
@@ -4099,6 +4110,50 @@
     "2026-11-27"
   ],
   "versions": {
+    "1.102": {
+      "nightlies": [
+        "nightly-2026-11-13",
+        "nightly-2026-11-12",
+        "nightly-2026-11-11",
+        "nightly-2026-11-10",
+        "nightly-2026-11-09",
+        "nightly-2026-11-08"
+      ],
+      "selected": "nightly-2026-11-13",
+      "dylint_driver": "6.6.0",
+      "skipped_without_dylint_driver": [
+        "nightly-2026-12-14",
+        "nightly-2026-12-13",
+        "nightly-2026-12-12",
+        "nightly-2026-12-11",
+        "nightly-2026-12-10",
+        "nightly-2026-12-09",
+        "nightly-2026-12-08",
+        "nightly-2026-12-07",
+        "nightly-2026-12-06",
+        "nightly-2026-12-05",
+        "nightly-2026-12-04",
+        "nightly-2026-12-03",
+        "nightly-2026-12-02",
+        "nightly-2026-12-01",
+        "nightly-2026-11-30",
+        "nightly-2026-11-29",
+        "nightly-2026-11-28",
+        "nightly-2026-11-26",
+        "nightly-2026-11-25",
+        "nightly-2026-11-24",
+        "nightly-2026-11-23",
+        "nightly-2026-11-22",
+        "nightly-2026-11-21",
+        "nightly-2026-11-20",
+        "nightly-2026-11-19",
+        "nightly-2026-11-18",
+        "nightly-2026-11-17",
+        "nightly-2026-11-16",
+        "nightly-2026-11-15",
+        "nightly-2026-11-14"
+      ]
+    },
     "1.98": {
       "nightlies": [
         "nightly-2026-05-28",
@@ -4292,46 +4347,6 @@
         "nightly-2026-09-29",
         "nightly-2026-09-28",
         "nightly-2026-09-27"
-      ],
-      "reason": "no nightly in this bucket has a published dylint-driver; pin an explicit dylint toolchain that has one (see README, 'Dylint toolchain buckets')"
-    },
-    "1.102": {
-      "nightlies": [
-        "nightly-2026-12-13",
-        "nightly-2026-12-12",
-        "nightly-2026-12-11",
-        "nightly-2026-12-10",
-        "nightly-2026-12-09",
-        "nightly-2026-12-08",
-        "nightly-2026-12-07",
-        "nightly-2026-12-06",
-        "nightly-2026-12-05",
-        "nightly-2026-12-04",
-        "nightly-2026-12-03",
-        "nightly-2026-12-02",
-        "nightly-2026-12-01",
-        "nightly-2026-11-30",
-        "nightly-2026-11-29",
-        "nightly-2026-11-28",
-        "nightly-2026-11-26",
-        "nightly-2026-11-25",
-        "nightly-2026-11-24",
-        "nightly-2026-11-23",
-        "nightly-2026-11-22",
-        "nightly-2026-11-21",
-        "nightly-2026-11-20",
-        "nightly-2026-11-19",
-        "nightly-2026-11-18",
-        "nightly-2026-11-17",
-        "nightly-2026-11-16",
-        "nightly-2026-11-15",
-        "nightly-2026-11-14",
-        "nightly-2026-11-13",
-        "nightly-2026-11-12",
-        "nightly-2026-11-11",
-        "nightly-2026-11-10",
-        "nightly-2026-11-09",
-        "nightly-2026-11-08"
       ],
       "reason": "no nightly in this bucket has a published dylint-driver; pin an explicit dylint toolchain that has one (see README, 'Dylint toolchain buckets')"
     },
