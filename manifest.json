@@ -36,9 +36,9 @@
     "cargo-dylint": {
       "descriptor": {
         "url": "cargo-dylint/manifest.json",
-        "size_bytes": 12928,
+        "size_bytes": 19286,
         "media_type": "application/vnd.manifest.v1+json",
-        "sha256": "2487357928ed57c0145a956b1c66393cadb8605a2fd142d6d9fca3da98641b29"
+        "sha256": "7df5b5b64a5c870778d27ec7a63b4aaa287e19de35a1a6355a989eb1189d7109"
       },
       "summary": "trailofbits/dylint",
       "kind_hint": "tool"
@@ -96,9 +96,9 @@
     "dylint-link": {
       "descriptor": {
         "url": "dylint-link/manifest.json",
-        "size_bytes": 12845,
+        "size_bytes": 19163,
         "media_type": "application/vnd.manifest.v1+json",
-        "sha256": "b95a030cd6e0ed69ee4864e2ec70d3ca1d2fa0e891780e4ed0a5af24d684fd34"
+        "sha256": "ecd27c604546608c3da4e355da825d96fe30937ccc6362bcf40244f19ac35c5a"
       },
       "summary": "trailofbits/dylint",
       "kind_hint": "tool"
