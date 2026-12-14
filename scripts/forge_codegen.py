@@ -54,6 +54,33 @@ def bundle(files: dict[str, bytes]) -> bytes:
     return output.getvalue()
 
 
+def filename(channel: str, host: str) -> str:
+    return f"rustc-codegen-forge-{TAG}-{COMPILERS[channel]}-{host}.tar.gz"
+
+
+def verify(data: bytes, channel: str, host: str) -> bytes:
+    """Verify package identity and the exact bytes that rustc will load."""
+    with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as archive:
+        names = {LIB, "manifest.json", "LICENSE-MIT", "LICENSE-APACHE"}
+        members = archive.getmembers()
+        if (len(members) != len(names) or {m.name for m in members} != names
+                or not all(m.isfile() for m in members)):
+            raise ValueError("unexpected Forge bundle members")
+        manifest = json.load(archive.extractfile("manifest.json"))
+        plugin = archive.extractfile(LIB).read()
+    expected = {
+        "schema_version": 1, "host": host, "rustc_commit": COMPILERS[channel],
+        "rustc_toolchain": channel, "source_repo": "0xtlt/forge",
+        "source_ref": SOURCE, "version": TAG, "archive_sha256": ARCHIVES[host],
+    }
+    for key, value in expected.items():
+        if manifest.get(key) != value:
+            raise ValueError(f"unexpected plugin {key}: {manifest.get(key)!r}")
+    if hashlib.sha256(plugin).hexdigest() != manifest.get("payload_sha256"):
+        raise ValueError("plugin digest mismatch")
+    return plugin
+
+
 def publish(path: Path, host: str, assets: Path) -> None:
     raw = path.read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
@@ -80,7 +107,7 @@ def publish(path: Path, host: str, assets: Path) -> None:
             "rustc_toolchain": channel, "rustc_commit": commit,
             "payload_sha256": hashlib.sha256(plugin).hexdigest(),
         }
-        name = f"rustc-codegen-forge-{TAG}-{commit}-{host}.tar.gz"
+        name = filename(channel, host)
         output = assets / "rustc-codegen-forge" / TAG / host / name
         data = bundle({**licenses, LIB: plugin, "manifest.json": json.dumps(
             manifest, sort_keys=True, indent=2

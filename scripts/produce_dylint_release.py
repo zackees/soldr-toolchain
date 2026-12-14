@@ -23,7 +23,7 @@ from pathlib import Path
 from typing import Mapping, Sequence
 
 from scripts import forge_to_catalogue
-from scripts.build_asset_index import build_asset_index
+from scripts.build_asset_index import build_asset_index, direct_compatible_entries
 
 DYLINT_REPOSITORY = "trailofbits/dylint"
 DYLINT_TAG = "v6.6.0"
@@ -673,10 +673,17 @@ def ingest_release(
                 raise RuntimeError(f"failed to ingest {tool} {version} for {shape}")
 
         index = build_asset_index(staged_assets, branch="assets", offline=True)
-        (staged_assets / "asset-index.json").write_text(
+        # Match refresh-manifest: LFS pointers are publisher inputs only.
+        # Preserve the public v1 catalogue instead of exposing staging URLs.
+        if (assets_root / "catalogue.v1.json").is_file():
+            shutil.copy2(assets_root / "catalogue.v1.json", staged_assets / "catalogue.v1.json")
+        (staged_assets / "source-inventory.v1.json").write_text(
             json.dumps(index, indent=2) + "\n", encoding="utf-8"
         )
 
+        (staged_assets / "asset-index.json").write_text(
+            json.dumps(direct_compatible_entries(index), indent=2) + "\n", encoding="utf-8"
+        )
         dirty = _run(["git", "status", "--porcelain"], cwd=assets_root).stdout.strip()
         if dirty:
             raise RuntimeError(f"assets checkout changed during staged ingest: {dirty}")

@@ -428,3 +428,32 @@ def test_index_failure_leaves_real_assets_checkout_unchanged(
         )
 
     assert not (assets / "complete-matrix").exists()
+
+
+def test_ingest_keeps_local_payloads_in_multipart_inventory(tmp_path, monkeypatch):
+    assets = tmp_path / "assets"
+    assets.mkdir()
+    artifacts = tmp_path / "artifacts"
+    artifacts.mkdir()
+    catalogue = assets / "catalogue.v1.json"
+    catalogue.write_text('{"entries": []}')
+    monkeypatch.setattr(release, "_run", lambda cmd, **kw: subprocess.CompletedProcess(
+        cmd, 0, stdout="assets" if cmd[1] == "branch" else ""))
+    monkeypatch.setattr(release, "catalogue_artifact_matrix",
+                        lambda: [("dylint-driver", release.DRIVER_ASSET_VERSION, "linux-x64-gnu")])
+
+    def stage(argv):
+        root = Path(argv[argv.index("--assets-root") + 1])
+        (root / catalogue.name).write_text("staged v1 with legacy URL")
+        blob = root / "dylint-driver/v1/linux-x64/fixture.tar.gz"
+        blob.parent.mkdir(parents=True)
+        blob.write_bytes(b"payload")
+        return 0
+
+    monkeypatch.setattr(release.forge_to_catalogue, "main", stage)
+    release.ingest_release(artifacts_dir=artifacts, assets_root=assets,
+                           schema=tmp_path / "schema", forge_run_id="123")
+    assert json.loads((assets / "asset-index.json").read_text())["entries"] == []
+    entries = json.loads((assets / "source-inventory.v1.json").read_text())["entries"]
+    assert [entry["asset"] for entry in entries] == ["fixture.tar.gz"]
+    assert catalogue.read_text() == '{"entries": []}'

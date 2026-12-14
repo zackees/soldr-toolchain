@@ -65,3 +65,31 @@ def test_refuse_bad_release(tmp_path, monkeypatch, reason):
     with pytest.raises(ValueError, match=reason):
         forge.publish(path, host, tmp_path / "assets")
     assert not (tmp_path / "assets").exists()
+
+
+def test_published_plugin_identity(tmp_path, monkeypatch):
+    host, path = archive(tmp_path, monkeypatch)
+    out = tmp_path / "assets"
+    forge.publish(path, host, out)
+    channel = "1.100.1"
+    bundle = next(out.rglob(f"*{forge.COMPILERS[channel]}*.tar.gz")).read_bytes()
+    assert forge.verify(bundle, channel, host) == channel.encode()
+    with pytest.raises(ValueError, match="rustc_commit"):
+        forge.verify(bundle, "1.99.1", host)
+    with pytest.raises(ValueError, match="host"):
+        forge.verify(bundle, channel, "aarch64-unknown-linux-gnu")
+    with tarfile.open(fileobj=io.BytesIO(bundle)) as tar:
+        contents = {name: tar.extractfile(name).read() for name in tar.getnames()}
+    contents[forge.LIB] = b"changed"
+    with pytest.raises(ValueError, match="digest"):
+        forge.verify(forge.bundle(contents), channel, host)
+
+
+def test_published_smoke_runs_on_native_gnu_hosts():
+    from pathlib import Path
+
+    workflow = (Path(__file__).resolve().parents[1] /
+                ".github/workflows/validate-dylint-published.yml").read_text()
+    assert "scripts.validate_forge_published --host" in workflow
+    assert "matrix.environment == 'manylinux2014'" in workflow
+    assert "matrix.target" in workflow
