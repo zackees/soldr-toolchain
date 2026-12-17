@@ -265,13 +265,13 @@ the parity tests skip — the pure-function tests still run.
 
 ### Forge codegen plugins
 
-Download the [v0.2.0 release](https://github.com/0xtlt/forge/releases/tag/v0.2.0)
+Download the [v0.2.2 release](https://github.com/0xtlt/forge/releases/tag/v0.2.2)
 for each GNU Linux compiler host. Run the producer for both `x86_64` and
 `aarch64` against a clean assets checkout.
 
 ```sh
 host=x86_64-unknown-linux-gnu
-uv run --frozen python -m scripts.forge_codegen "forge-v0.2.0-$host.tar.gz" \
+uv run --frozen python -m scripts.forge_codegen "forge-v0.2.2-$host.tar.gz" \
     --host "$host" --assets-root ../soldr-toolchain-assets
 ```
 
