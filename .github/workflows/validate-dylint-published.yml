@@ -45,14 +45,17 @@ jobs:
           python -m scripts.run_dylint_published_container
           --repo-root . --work-dir '${{ runner.temp }}/dylint-published'
           --shape '${{ matrix.shape }}'
+      # Forge publishes plugins for exactly these compiler hosts
+      # (scripts/forge_codegen.py ARCHIVES; guarded by tests/test_forge_codegen.py).
       - name: Set up Soldr for the native Forge probe
-        if: matrix.environment == 'manylinux2014'
+        if: contains(fromJSON('["aarch64-apple-darwin","aarch64-unknown-linux-gnu","x86_64-pc-windows-msvc","x86_64-unknown-linux-gnu"]'), matrix.target)
         uses: forge-ci/setup-soldr@77d2e8cf4712f3191eec44130e6d1e484980ea07
         with:
           cache: 'false'
           toolchain: '1.100.1'
       - name: Compile and run with each published Forge backend
-        if: matrix.environment == 'manylinux2014'
+        if: contains(fromJSON('["aarch64-apple-darwin","aarch64-unknown-linux-gnu","x86_64-pc-windows-msvc","x86_64-unknown-linux-gnu"]'), matrix.target)
+        shell: bash
         run: |
           soldr rustup toolchain install 1.99.1 nightly-2026-11-13 --profile minimal --no-self-update
           python -m scripts.validate_forge_published --host '${{ matrix.target }}'

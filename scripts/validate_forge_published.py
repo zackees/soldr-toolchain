@@ -24,7 +24,7 @@ def smoke(plugin: bytes, channel: str, host: str) -> None:
         ).splitlines()
         if f"host: {host}" not in identity or f"commit-hash: {forge.COMPILERS[channel]}" not in identity:
             raise ValueError(f"compiler mismatch for {channel} {host}")
-        backend = root / forge.LIB
+        backend = root / forge.lib(host)
         backend.write_bytes(plugin)
         (root / "probe.rs").write_text(
             'fn main() { println!("{}", (1..=10).sum::<u32>()); }', encoding="utf-8"
@@ -36,7 +36,8 @@ def smoke(plugin: bytes, channel: str, host: str) -> None:
             ["soldr", "rustc", f"-Zcodegen-backend={backend}", "-O", "probe.rs"],
             cwd=root, env=env, check=True, timeout=120,
         )
-        if subprocess.check_output([root / "probe"], cwd=root, timeout=10) != b"55\n":
+        probe = root / ("probe.exe" if host.endswith("-windows-msvc") else "probe")
+        if subprocess.check_output([probe], cwd=root, timeout=10) != b"55\n":
             raise ValueError("compiled Forge probe returned unexpected output")
 
 

@@ -266,8 +266,9 @@ the parity tests skip — the pure-function tests still run.
 ### Forge codegen plugins
 
 Download the [v0.2.2 release](https://github.com/0xtlt/forge/releases/tag/v0.2.2)
-for each GNU Linux compiler host. Run the producer for both `x86_64` and
-`aarch64` against a clean assets checkout.
+for each compiler host it ships: `x86_64-unknown-linux-gnu`,
+`aarch64-unknown-linux-gnu`, `aarch64-apple-darwin` and `x86_64-pc-windows-msvc`.
+Run the producer for each host against a clean assets checkout.
 
 ```sh
 host=x86_64-unknown-linux-gnu
@@ -278,8 +279,11 @@ uv run --frozen python -m scripts.forge_codegen "forge-v0.2.2-$host.tar.gz" \
 Download each archive's `.sig` beside it. The producer verifies the pinned
 upstream archive digest, upstream's OpenSSH signature (signer
 `releases@forge.prismsdk.dev`, key `SHA256:5fpb1Y0tJP7e8RoNyjAgQFWKK8eUx10bqI0J1/6Tyfc`)
-and the manifest, and refuses a missing or invalid signature. It then writes one immutable bundle per compiler commit and host. Each contains
-the library, both licenses and a provenance manifest with the plugin digest.
+and the manifest, and refuses a missing or invalid signature. It then writes
+one immutable bundle per compiler commit and host. Each contains the library
+(`librustc_codegen_forge.so`, `librustc_codegen_forge.dylib` or
+`rustc_codegen_forge.dll`, as the host's loader names it), both licenses and
+a provenance manifest with the plugin digest.
 The root backend in the upstream archive belongs to 1.100.1. The other two
 plugins match 1.99.1 and nightly-2026-11-13. Use the host running rustc for
 selection even when the compilation target differs.
