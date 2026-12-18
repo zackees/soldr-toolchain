@@ -13,8 +13,8 @@ import json
 from pathlib import Path
 import tarfile
 
-TAG = "v0.2.0"
-SOURCE = "3d67651fed3d7c99d6664f549d66b2c7a3504063"
+TAG = "v0.2.2"
+SOURCE = "a0458e3e42dde5c560ee73daf07a3cab49e8cc38"
 LIB = "librustc_codegen_forge.so"
 # Full commit hashes from the channel-rust-*.toml distribution manifests.
 COMPILERS = {
@@ -23,8 +23,8 @@ COMPILERS = {
     "nightly-2026-11-13": "8eb778d04094d3af4b26580cab327e0413eb1e02",
 }
 ARCHIVES = {
-    "x86_64-unknown-linux-gnu": "d7393143ce863f1f8987c6c6735146918d42846a2f5b22df7fa3643b02dabcd1",
-    "aarch64-unknown-linux-gnu": "f70bd7211f37cbd4bb38960b0fa789ee45fe9c6cf03247ea7138eb18e6de3fee",
+    "x86_64-unknown-linux-gnu": "a92491827e2e86e78f88b8476c1823f5c2b3e44f337a26683eaa8546c506c358",
+    "aarch64-unknown-linux-gnu": "d4bcb4dd3e5fb607d8f4ccf82b799630deabd2ee76f569a010cc8d18b99ac402",
 }
 
 
