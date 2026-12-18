@@ -1853,6 +1853,54 @@
       "owner": "zackees",
       "repo": "soldr-toolchain",
       "tag": "assets",
+      "asset": "rustc-codegen-forge-v0.2.2-20ddd01716a87c0fcf06ae4752d85a4abc15bcdf-aarch64-unknown-linux-gnu.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rustc-codegen-forge/v0.2.2/aarch64-unknown-linux-gnu/rustc-codegen-forge-v0.2.2-20ddd01716a87c0fcf06ae4752d85a4abc15bcdf-aarch64-unknown-linux-gnu.tar.gz",
+      "sha256": "23ac349f06aa07efd38bb8d456f261f15c207d0ff0cadcf213316e17c99f60c6"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "rustc-codegen-forge-v0.2.2-20ddd01716a87c0fcf06ae4752d85a4abc15bcdf-x86_64-unknown-linux-gnu.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rustc-codegen-forge/v0.2.2/x86_64-unknown-linux-gnu/rustc-codegen-forge-v0.2.2-20ddd01716a87c0fcf06ae4752d85a4abc15bcdf-x86_64-unknown-linux-gnu.tar.gz",
+      "sha256": "8e8e2fcc62c6569f5d46d73a1fea9df303c6cee175e14fe7a3fb07c1bbc540a6"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "rustc-codegen-forge-v0.2.2-58cf8f9c35b355199727627d07ae34a4e2846d67-aarch64-unknown-linux-gnu.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rustc-codegen-forge/v0.2.2/aarch64-unknown-linux-gnu/rustc-codegen-forge-v0.2.2-58cf8f9c35b355199727627d07ae34a4e2846d67-aarch64-unknown-linux-gnu.tar.gz",
+      "sha256": "442ba4bfaa781af00d983646a17fe233b5201afc61b414fce94b6ce025e07874"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "rustc-codegen-forge-v0.2.2-58cf8f9c35b355199727627d07ae34a4e2846d67-x86_64-unknown-linux-gnu.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rustc-codegen-forge/v0.2.2/x86_64-unknown-linux-gnu/rustc-codegen-forge-v0.2.2-58cf8f9c35b355199727627d07ae34a4e2846d67-x86_64-unknown-linux-gnu.tar.gz",
+      "sha256": "bcfbf880c5e0f093397eee96c64d6fe4d28e6d1fd7bdd3f1af6931dad07d8674"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "rustc-codegen-forge-v0.2.2-8eb778d04094d3af4b26580cab327e0413eb1e02-aarch64-unknown-linux-gnu.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rustc-codegen-forge/v0.2.2/aarch64-unknown-linux-gnu/rustc-codegen-forge-v0.2.2-8eb778d04094d3af4b26580cab327e0413eb1e02-aarch64-unknown-linux-gnu.tar.gz",
+      "sha256": "bbd7a58415ad40b3bcc21682d55e08de5beee26e0f849af6485c27c6ad5776ab"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "rustc-codegen-forge-v0.2.2-8eb778d04094d3af4b26580cab327e0413eb1e02-x86_64-unknown-linux-gnu.tar.gz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rustc-codegen-forge/v0.2.2/x86_64-unknown-linux-gnu/rustc-codegen-forge-v0.2.2-8eb778d04094d3af4b26580cab327e0413eb1e02-x86_64-unknown-linux-gnu.tar.gz",
+      "sha256": "8f3aed30f7632987566993ba124dee5c71c71aeee076ef6b8f47002811163ee5"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
       "asset": "sdk.tar.zst",
       "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/apple-sdk/14.5/darwin-aarch64/sdk.tar.zst",
       "sha256": "0163c4bac3f38283bddbe4c86d9cb404b078f8a1dada4ea8ab8848e567b88967"
