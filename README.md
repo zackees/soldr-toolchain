@@ -275,8 +275,10 @@ uv run --frozen python -m scripts.forge_codegen "forge-v0.2.2-$host.tar.gz" \
     --host "$host" --assets-root ../soldr-toolchain-assets
 ```
 
-The producer verifies the pinned upstream archive digest and manifest,
-then writes one immutable bundle per compiler commit and host. Each contains
+Download each archive's `.sig` beside it. The producer verifies the pinned
+upstream archive digest, upstream's OpenSSH signature (signer
+`releases@forge.prismsdk.dev`, key `SHA256:5fpb1Y0tJP7e8RoNyjAgQFWKK8eUx10bqI0J1/6Tyfc`)
+and the manifest, and refuses a missing or invalid signature. It then writes one immutable bundle per compiler commit and host. Each contains
 the library, both licenses and a provenance manifest with the plugin digest.
 The root backend in the upstream archive belongs to 1.100.1. The other two
 plugins match 1.99.1 and nightly-2026-11-13. Use the host running rustc for
