@@ -19,7 +19,7 @@ import tempfile
 
 TAG = "v0.2.2"
 SOURCE = "a0458e3e42dde5c560ee73daf07a3cab49e8cc38"
-LIB = "librustc_codegen_forge.so"
+LIB = "librustc_codegen_forge.so"  # GNU Linux; see lib() for other hosts
 # Full commit hashes from the channel-rust-*.toml distribution manifests.
 COMPILERS = {
     "1.100.1": "20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
@@ -39,11 +39,25 @@ NAMESPACE = "file"
 ARCHIVES = {
     "x86_64-unknown-linux-gnu": "a92491827e2e86e78f88b8476c1823f5c2b3e44f337a26683eaa8546c506c358",
     "aarch64-unknown-linux-gnu": "d4bcb4dd3e5fb607d8f4ccf82b799630deabd2ee76f569a010cc8d18b99ac402",
+    "aarch64-apple-darwin": "a1146d2c02e5be25e2da72801b16ed3f1f28d2fed60d528f31269cdfc5b47e7d",
+    "x86_64-pc-windows-msvc": "498938fe0ee80a2b966e993ce7a3a8f0b3a6944fc045124add14e7521526d3b1",
 }
 
 
-def member(channel: str) -> str:
-    return f"backend/{LIB}" if channel == "1.100.1" else f"backend/{channel}/{LIB}"
+def lib(host: str) -> str:
+    """The plugin's file name, as the host's dynamic loader names it."""
+    if host.endswith("-apple-darwin"):
+        return "librustc_codegen_forge.dylib"
+    if host.endswith("-windows-msvc"):
+        return "rustc_codegen_forge.dll"
+    if host.endswith("-linux-gnu"):
+        return LIB
+    raise ValueError(f"no Forge plugin for host {host}")
+
+
+def member(channel: str, host: str) -> str:
+    name = lib(host)
+    return f"backend/{name}" if channel == "1.100.1" else f"backend/{channel}/{name}"
 
 
 def read_file(archive: tarfile.TarFile, path: str) -> bytes:
@@ -75,13 +89,13 @@ def filename(channel: str, host: str) -> str:
 def verify(data: bytes, channel: str, host: str) -> bytes:
     """Verify package identity and the exact bytes that rustc will load."""
     with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as archive:
-        names = {LIB, "manifest.json", "LICENSE-MIT", "LICENSE-APACHE"}
+        names = {lib(host), "manifest.json", "LICENSE-MIT", "LICENSE-APACHE"}
         members = archive.getmembers()
         if (len(members) != len(names) or {m.name for m in members} != names
                 or not all(m.isfile() for m in members)):
             raise ValueError("unexpected Forge bundle members")
         manifest = json.load(archive.extractfile("manifest.json"))
-        plugin = archive.extractfile(LIB).read()
+        plugin = archive.extractfile(lib(host)).read()
     expected = {
         "schema_version": 1, "host": host, "rustc_commit": COMPILERS[channel],
         "rustc_toolchain": channel, "source_repo": "0xtlt/forge",
@@ -128,7 +142,7 @@ def publish(path: Path, host: str, assets: Path, signature: Path | None = None) 
             if meta.get(key) != value:
                 raise ValueError(f"incompatible Forge release {key}: {meta.get(key)!r}")
         licenses = {name: read_file(archive, name) for name in ("LICENSE-MIT", "LICENSE-APACHE")}
-        plugins = {channel: read_file(archive, member(channel)) for channel in COMPILERS}
+        plugins = {channel: read_file(archive, member(channel, host)) for channel in COMPILERS}
 
     pending = {}
     for channel, plugin in plugins.items():
@@ -141,7 +155,7 @@ def publish(path: Path, host: str, assets: Path, signature: Path | None = None) 
         }
         name = filename(channel, host)
         output = assets / "rustc-codegen-forge" / TAG / host / name
-        data = bundle({**licenses, LIB: plugin, "manifest.json": json.dumps(
+        data = bundle({**licenses, lib(host): plugin, "manifest.json": json.dumps(
             manifest, sort_keys=True, indent=2
         ).encode()})
         if output.exists():

@@ -29,8 +29,8 @@ def trust(monkeypatch, key):
     monkeypatch.setattr(forge, "SIGNING_KEY", " ".join(public[:2]))
 
 
-def archive(tmp_path, monkeypatch, *, missing=False, target=None):
-    host = "x86_64-unknown-linux-gnu"
+def archive(tmp_path, monkeypatch, *, missing=False, target=None,
+            host="x86_64-unknown-linux-gnu"):
     metadata = {
         "name": "forge",
         "version": forge.TAG,
@@ -46,7 +46,7 @@ def archive(tmp_path, monkeypatch, *, missing=False, target=None):
         for channel in forge.COMPILERS:
             if missing and channel.startswith("nightly"):
                 continue
-            payloads[forge.member(channel)] = channel.encode()
+            payloads[forge.member(channel, host)] = channel.encode()
         for name, data in payloads.items():
             info = tarfile.TarInfo("./" + name)
             info.size = len(data)
@@ -85,16 +85,18 @@ def test_refuse_unsigned_release(tmp_path, monkeypatch, reason):
     assert not (tmp_path / "assets").exists()
 
 
-def test_exact_plugins(tmp_path, monkeypatch):
-    host, path = archive(tmp_path, monkeypatch)
+@pytest.mark.parametrize("host", sorted(forge.ARCHIVES))
+def test_exact_plugins(tmp_path, monkeypatch, host):
+    host, path = archive(tmp_path, monkeypatch, host=host)
     out = tmp_path / "assets"
     forge.publish(path, host, out)
     bundles = list(out.rglob("*.tar.gz"))
     assert len(bundles) == 3
     for bundle in bundles:
         with tarfile.open(bundle) as tar:
-            assert set(tar.getnames()) == {"manifest.json", "LICENSE-MIT", "LICENSE-APACHE", forge.LIB}
-            data = tar.extractfile(forge.LIB).read()
+            assert set(tar.getnames()) == {"manifest.json", "LICENSE-MIT", "LICENSE-APACHE",
+                                           forge.lib(host)}
+            data = tar.extractfile(forge.lib(host)).read()
             manifest = json.load(tar.extractfile("manifest.json"))
             assert manifest["host"] == host
             assert manifest["rustc_commit"] == forge.COMPILERS[data.decode()]
@@ -130,16 +132,29 @@ def test_published_plugin_identity(tmp_path, monkeypatch):
         forge.verify(bundle, channel, "aarch64-unknown-linux-gnu")
     with tarfile.open(fileobj=io.BytesIO(bundle)) as tar:
         contents = {name: tar.extractfile(name).read() for name in tar.getnames()}
-    contents[forge.LIB] = b"changed"
+    contents[forge.lib(host)] = b"changed"
     with pytest.raises(ValueError, match="digest"):
         forge.verify(forge.bundle(contents), channel, host)
 
 
-def test_published_smoke_runs_on_native_gnu_hosts():
+def test_plugin_names_follow_the_host_loader():
+    assert forge.lib("x86_64-unknown-linux-gnu") == "librustc_codegen_forge.so"
+    assert forge.lib("aarch64-unknown-linux-gnu") == "librustc_codegen_forge.so"
+    assert forge.lib("aarch64-apple-darwin") == "librustc_codegen_forge.dylib"
+    assert forge.lib("x86_64-pc-windows-msvc") == "rustc_codegen_forge.dll"
+    assert forge.member("1.99.1", "x86_64-pc-windows-msvc") == "backend/1.99.1/rustc_codegen_forge.dll"
+    with pytest.raises(ValueError, match="no Forge plugin"):
+        forge.lib("x86_64-unknown-linux-musl")
+
+
+def test_published_smoke_runs_on_every_pinned_host():
+    import re
     from pathlib import Path
 
     workflow = (Path(__file__).resolve().parents[1] /
                 ".github/workflows/validate-dylint-published.yml").read_text()
     assert "scripts.validate_forge_published --host" in workflow
-    assert "matrix.environment == 'manylinux2014'" in workflow
-    assert "matrix.target" in workflow
+    hosts = re.findall(r"contains\(fromJSON\('(\[[^']*\])'\), matrix\.target\)", workflow)
+    # Setup and probe steps share one gate, and it names exactly the pinned hosts.
+    assert len(hosts) == 2 and len(set(hosts)) == 1
+    assert sorted(json.loads(hosts[0])) == sorted(forge.ARCHIVES)
