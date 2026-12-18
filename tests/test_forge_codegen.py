@@ -2,11 +2,31 @@
 import hashlib
 import io
 import json
+import subprocess
 import tarfile
 
 import pytest
 
 from scripts import forge_codegen as forge
+
+
+def keypair(directory, name):
+    key = directory / name
+    subprocess.run(["ssh-keygen", "-q", "-t", "ed25519", "-N", "", "-C", "", "-f", str(key)],
+                   check=True)
+    return key
+
+
+def sign(key, path):
+    subprocess.run(["ssh-keygen", "-q", "-Y", "sign", "-f", str(key), "-n", forge.NAMESPACE,
+                    str(path)], check=True, capture_output=True, stdin=subprocess.DEVNULL)
+    return path.with_name(path.name + ".sig")
+
+
+def trust(monkeypatch, key):
+    """Make `key` stand in for upstream's release key."""
+    public = key.with_name(key.name + ".pub").read_text().split()
+    monkeypatch.setattr(forge, "SIGNING_KEY", " ".join(public[:2]))
 
 
 def archive(tmp_path, monkeypatch, *, missing=False, target=None):
@@ -32,7 +52,37 @@ def archive(tmp_path, monkeypatch, *, missing=False, target=None):
             info.size = len(data)
             out.addfile(info, io.BytesIO(data))
     monkeypatch.setitem(forge.ARCHIVES, host, hashlib.sha256(path.read_bytes()).hexdigest())
+    key = keypair(tmp_path, "upstream")
+    trust(monkeypatch, key)
+    sign(key, path)
     return host, path
+
+
+def test_pinned_key_is_upstream_release_key():
+    # Fingerprint published in 0xtlt/forge SECURITY.md.
+    result = subprocess.run(["ssh-keygen", "-lf", "-"], input=forge.SIGNING_KEY,
+                            capture_output=True, text=True, check=True)
+    assert "SHA256:5fpb1Y0tJP7e8RoNyjAgQFWKK8eUx10bqI0J1/6Tyfc" in result.stdout
+    assert forge.SIGNER == "releases@forge.prismsdk.dev"
+
+
+@pytest.mark.parametrize("reason", ["missing", "signer", "tampered"])
+def test_refuse_unsigned_release(tmp_path, monkeypatch, reason):
+    host, path = archive(tmp_path, monkeypatch)
+    signature = path.with_name(path.name + ".sig")
+    if reason == "missing":
+        signature.unlink()
+    elif reason == "signer":
+        signature.unlink()  # ssh-keygen -Y sign will not overwrite unprompted
+        sign(keypair(tmp_path, "impostor"), path)
+    else:
+        # The pin is re-taken from the changed bytes, so only the signature
+        # can catch the change.
+        path.write_bytes(path.read_bytes() + b"\0")
+        monkeypatch.setitem(forge.ARCHIVES, host, hashlib.sha256(path.read_bytes()).hexdigest())
+    with pytest.raises(ValueError, match="signature"):
+        forge.publish(path, host, tmp_path / "assets", signature)
+    assert not (tmp_path / "assets").exists()
 
 
 def test_exact_plugins(tmp_path, monkeypatch):

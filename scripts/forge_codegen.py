@@ -1,7 +1,9 @@
 """Publish one immutable Forge backend per (rustc commit, compiler host).
 
 Read only named regular files from the pinned upstream distribution. The
-existing source-inventory generator discovers these bundles under assets/.
+archive must match its pinned sha256 and carry a valid upstream OpenSSH
+signature. The existing source-inventory generator discovers these bundles
+under assets/.
 """
 from __future__ import annotations
 
@@ -11,7 +13,9 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import subprocess
 import tarfile
+import tempfile
 
 TAG = "v0.2.2"
 SOURCE = "a0458e3e42dde5c560ee73daf07a3cab49e8cc38"
@@ -22,6 +26,16 @@ COMPILERS = {
     "1.99.1": "58cf8f9c35b355199727627d07ae34a4e2846d67",
     "nightly-2026-11-13": "8eb778d04094d3af4b26580cab327e0413eb1e02",
 }
+# Upstream signs every release asset with this key (0xtlt/forge SECURITY.md,
+# keys/allowed_signers), fingerprint
+# SHA256:5fpb1Y0tJP7e8RoNyjAgQFWKK8eUx10bqI0J1/6Tyfc. The sha256 pins below
+# prove the bytes are the ones reviewed; the signature proves upstream
+# published them (zackees/soldr-toolchain#255).
+SIGNER = "releases@forge.prismsdk.dev"
+SIGNING_KEY = (
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPxKcLxTyESB03w5BRvfMhwcy0bmDVygSPo6IH/Ulu2f"
+)
+NAMESPACE = "file"
 ARCHIVES = {
     "x86_64-unknown-linux-gnu": "a92491827e2e86e78f88b8476c1823f5c2b3e44f337a26683eaa8546c506c358",
     "aarch64-unknown-linux-gnu": "d4bcb4dd3e5fb607d8f4ccf82b799630deabd2ee76f569a010cc8d18b99ac402",
@@ -81,11 +95,29 @@ def verify(data: bytes, channel: str, host: str) -> bytes:
     return plugin
 
 
-def publish(path: Path, host: str, assets: Path) -> None:
+def verify_signature(data: bytes, signature: Path) -> None:
+    """Fail closed unless `signature` is upstream's signature over `data`."""
+    if not signature.is_file():
+        raise ValueError(f"missing upstream signature {signature}")
+    with tempfile.TemporaryDirectory() as scratch:
+        signers = Path(scratch) / "allowed_signers"
+        signers.write_text(f'{SIGNER} namespaces="{NAMESPACE}" {SIGNING_KEY}\n')
+        result = subprocess.run(
+            ["ssh-keygen", "-Y", "verify", "-f", str(signers), "-I", SIGNER,
+             "-n", NAMESPACE, "-s", str(signature)],
+            input=data, capture_output=True, check=False, timeout=60,
+        )
+    if result.returncode != 0:
+        detail = (result.stderr or result.stdout).decode(errors="replace").strip()
+        raise ValueError(f"bad upstream signature {signature}: {detail}")
+
+
+def publish(path: Path, host: str, assets: Path, signature: Path | None = None) -> None:
     raw = path.read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
     if digest != ARCHIVES[host]:
         raise ValueError(f"unexpected archive digest for {host}: {digest}")
+    verify_signature(raw, signature or path.with_name(path.name + ".sig"))
     with tarfile.open(fileobj=io.BytesIO(raw), mode="r:gz") as archive:
         meta = json.loads(read_file(archive, "manifest.json"))
         expected = {
@@ -129,5 +161,7 @@ if __name__ == "__main__":
     parser.add_argument("archive", type=Path)
     parser.add_argument("--host", choices=ARCHIVES, required=True)
     parser.add_argument("--assets-root", type=Path, required=True)
+    parser.add_argument("--signature", type=Path,
+                        help="upstream OpenSSH signature (default: <archive>.sig)")
     args = parser.parse_args()
-    publish(args.archive, args.host, args.assets_root)
+    publish(args.archive, args.host, args.assets_root, args.signature)
