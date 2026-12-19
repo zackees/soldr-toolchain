@@ -17,8 +17,8 @@ import subprocess
 import tarfile
 import tempfile
 
-TAG = "v0.2.2"
-SOURCE = "a0458e3e42dde5c560ee73daf07a3cab49e8cc38"
+TAG = "v0.2.3"
+SOURCE = "1a743bd24ca2e8a974fd0e7007f985ef19d27873"
 LIB = "librustc_codegen_forge.so"  # GNU Linux; see lib() for other hosts
 # Full commit hashes from the channel-rust-*.toml distribution manifests.
 COMPILERS = {
@@ -37,10 +37,10 @@ SIGNING_KEY = (
 )
 NAMESPACE = "file"
 ARCHIVES = {
-    "x86_64-unknown-linux-gnu": "a92491827e2e86e78f88b8476c1823f5c2b3e44f337a26683eaa8546c506c358",
-    "aarch64-unknown-linux-gnu": "d4bcb4dd3e5fb607d8f4ccf82b799630deabd2ee76f569a010cc8d18b99ac402",
-    "aarch64-apple-darwin": "a1146d2c02e5be25e2da72801b16ed3f1f28d2fed60d528f31269cdfc5b47e7d",
-    "x86_64-pc-windows-msvc": "498938fe0ee80a2b966e993ce7a3a8f0b3a6944fc045124add14e7521526d3b1",
+    "x86_64-unknown-linux-gnu": "6939a0acb84feeb51ce298de09a2f07b8b926da27bd9021d62ca0ac027f6b432",
+    "aarch64-unknown-linux-gnu": "4d71e975668f456607d8bfdfdc415598e4633df59abc3fd3dbc0e37a62ea125a",
+    "aarch64-apple-darwin": "9fd8a1cf9aa30a39a19396dcbc19ee9ab36ffb41aff7a52450598f945d1fffb6",
+    "x86_64-pc-windows-msvc": "de69e94701b5cf0fde3437d897d19e08cc676c703d3a9f62cef120362ea42b91",
 }
 
 

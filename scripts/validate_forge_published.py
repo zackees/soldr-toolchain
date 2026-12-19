@@ -18,7 +18,7 @@ from scripts.validate_dylint_published import (
 def smoke(plugin: bytes, channel: str, host: str) -> None:
     env = dict(os.environ, RUSTUP_TOOLCHAIN=channel)
     if host.endswith("-windows-msvc"):
-        # Forge v0.2.2 refuses this target unless the caller opts in
+        # Forge v0.2.3 refuses this target unless the caller opts in
         # ("experimental in Forge"). Opt in here only to prove the published
         # bundle loads and generates working code; Soldr itself does not
         # select Forge on Windows (forge-ci/soldr#5161).
