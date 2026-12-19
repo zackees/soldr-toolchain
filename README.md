@@ -293,6 +293,36 @@ and `--include-legacy-local` as in the refresh workflow. Update the admission
 count in both publication policy copies when admitting new files. Verify
 each hosted plugin with a matching compiler before enabling it in Soldr.
 
+### Rust dist mirror for pinned nightlies
+
+`scripts/rust_dist.py` mirrors the exact upstream files rustup downloads for
+each nightly in its `NIGHTLIES` pin (#264). Nothing is rebuilt or bundled:
+rustup still installs and verifies the toolchain, and Soldr seeds rustup's
+`downloads/` from these bytes (forge-ci/soldr#4833, #4854, #5176).
+
+```sh
+uv run --frozen python -m scripts.rust_dist \
+    --assets-root ../soldr-toolchain-assets --cache ../rust-dist-cache
+```
+
+The producer checks the channel manifest against its pinned sha256 and the
+Rust release key (`108F66205EAEB0AAA8DD5E1C85AB96E6FA1BE5FE`, needs `gpg`),
+then writes `rust-dist/<date>/` with `channel-rust-nightly.toml`, its
+`.sha256` and `.asc`, and every archive `plan()` names, each verified against
+the manifest's `xz_hash`: `rustc`, `cargo`, `rust-std`, `rustfmt-preview` and
+`clippy-preview` for the Linux x64, macOS arm64 and Windows x64 MSVC hosts;
+`rustc-dev` and `llvm-tools-preview` for Linux x64; `rust-src`; and `rust-std`
+for each cross target in `CROSS_TARGETS`. `rustup-init` for each host goes to
+`rustup-init/<version>/<host>/`. Upstream file names are kept, so a consumer
+finds an archive by the `xz_hash` rustup's manifest names, which is the
+catalogue entry's `sha256`.
+
+Retention: `NIGHTLIES` must equal the nightlies a managed pin names (the
+Dylint driver toolchain and the Forge plugin compilers). Drop a nightly from
+both and delete its `rust-dist/<date>/` in the same assets PR; the producer
+and the parity test refuse a mirror no pin names. Regenerate
+`source-inventory.v1.json` and update both policy copies as for Forge.
+
 ### Producing the Dylint 6.6.0 triplet
 
 The `build and validate native Dylint release` workflow produces
