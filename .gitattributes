@@ -10,3 +10,7 @@
 **/*.tar.bz2   filter=lfs diff=lfs merge=lfs -text
 **/*.txz       filter=lfs diff=lfs merge=lfs -text
 **/*.zip       filter=lfs diff=lfs merge=lfs -text
+# Exact upstream Rust dist files (zackees/soldr-toolchain#264): the channel
+# manifest, its .sha256/.asc, and rustup-init have no archive extension.
+rust-dist/**   filter=lfs diff=lfs merge=lfs -text
+rustup-init/** filter=lfs diff=lfs merge=lfs -text
