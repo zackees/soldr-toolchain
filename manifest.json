@@ -66,9 +66,9 @@
     "cargo-zigbuild": {
       "descriptor": {
         "url": "cargo-zigbuild/manifest.json",
-        "size_bytes": 255310,
+        "size_bytes": 257228,
         "media_type": "application/vnd.manifest.v1+json",
-        "sha256": "aa3ffac1d568950845526db587d4ecba7f9b24a6029d1d98e77884e4fee1af7b"
+        "sha256": "8287de83ecfaae3e1124b9c3c41e1ff856ff64627d2106cf1aaf060c52cb02b2"
       },
       "summary": "rust-cross/cargo-zigbuild",
       "kind_hint": "tool"

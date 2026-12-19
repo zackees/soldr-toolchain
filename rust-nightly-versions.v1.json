@@ -2,6 +2,17 @@
   "schema_version": 1,
   "source": "https://static.rust-lang.org/dist/channel-rust-nightly.toml",
   "nightlies": {
+    "nightly-2026-12-19": {
+      "manifest_date": "2026-12-19",
+      "rust_version": "1.103",
+      "rustc_release": "1.103.0-nightly",
+      "rustc_version": "rustc 1.103.0-nightly (f80689d74 2026-12-18)",
+      "rustc_commit_hash": "f80689d74e29de2854c17080202a458e0a690646",
+      "rustc_commit_date": "2026-12-18",
+      "rustc_host": "x86_64-unknown-linux-gnu",
+      "manifest_url": "https://static.rust-lang.org/dist/2026-12-19/channel-rust-nightly.toml",
+      "manifest_sha256": "a30b130a281e1117b626b0255af5207c3bb1d9b0777db1199695f722001411a6"
+    },
     "nightly-2026-12-18": {
       "manifest_date": "2026-12-18",
       "rust_version": "1.102",
@@ -4395,6 +4406,12 @@
         "nightly-2026-09-29",
         "nightly-2026-09-28",
         "nightly-2026-09-27"
+      ],
+      "reason": "no nightly in this bucket has a published dylint-driver; pin an explicit dylint toolchain that has one (see README, 'Dylint toolchain buckets')"
+    },
+    "1.103": {
+      "nightlies": [
+        "nightly-2026-12-19"
       ],
       "reason": "no nightly in this bucket has a published dylint-driver; pin an explicit dylint toolchain that has one (see README, 'Dylint toolchain buckets')"
     },

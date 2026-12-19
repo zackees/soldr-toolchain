@@ -5,10 +5,127 @@
   "tool": "cargo-zigbuild",
   "online_url": "https://zackees.github.io/soldr-toolchain/cargo-zigbuild/manifest.json",
   "channels": {
-    "latest-stable": "v0.25.0",
-    "stable": "v0.25.0"
+    "latest-stable": "v0.25.1",
+    "stable": "v0.25.1"
   },
   "releases": [
+    {
+      "schema_version": 1,
+      "version": "v0.25.1",
+      "published_at": "2026-12-19T00:49:21Z",
+      "min_client_version": 1,
+      "platforms": [
+        {
+          "platform": {
+            "os": "darwin",
+            "arch": "aarch64"
+          },
+          "asset": {
+            "filename": "cargo-zigbuild-aarch64-apple-darwin.tar.xz",
+            "size_bytes": 1017736,
+            "urls": [
+              "https://github.com/rust-cross/cargo-zigbuild/releases/download/v0.25.1/cargo-zigbuild-aarch64-apple-darwin.tar.xz"
+            ],
+            "sha256": "3d4840346b8dbb613e8aebc1acaac98ce5f34925d305d3f46f1305e19ad7e3e0"
+          }
+        },
+        {
+          "platform": {
+            "os": "darwin",
+            "arch": "x86_64"
+          },
+          "asset": {
+            "filename": "cargo-zigbuild-x86_64-apple-darwin.tar.xz",
+            "size_bytes": 1122456,
+            "urls": [
+              "https://github.com/rust-cross/cargo-zigbuild/releases/download/v0.25.1/cargo-zigbuild-x86_64-apple-darwin.tar.xz"
+            ],
+            "sha256": "5e6c6f33239b0c22ec2ef168067f93b3dfbb37c4235fde44ec8490bc4186971f"
+          }
+        },
+        {
+          "platform": {
+            "os": "linux",
+            "arch": "aarch64",
+            "libc": "glibc"
+          },
+          "asset": {
+            "filename": "cargo-zigbuild-aarch64-unknown-linux-gnu.tar.xz",
+            "size_bytes": 1076832,
+            "urls": [
+              "https://github.com/rust-cross/cargo-zigbuild/releases/download/v0.25.1/cargo-zigbuild-aarch64-unknown-linux-gnu.tar.xz"
+            ],
+            "sha256": "87ebabb438bd71cc31c1a8602dd9e1d7c227f84aa120f85d57b3477d3bab9c38"
+          }
+        },
+        {
+          "platform": {
+            "os": "linux",
+            "arch": "x86_64",
+            "libc": "glibc"
+          },
+          "asset": {
+            "filename": "cargo-zigbuild-x86_64-unknown-linux-gnu.tar.xz",
+            "size_bytes": 1173544,
+            "urls": [
+              "https://github.com/rust-cross/cargo-zigbuild/releases/download/v0.25.1/cargo-zigbuild-x86_64-unknown-linux-gnu.tar.xz"
+            ],
+            "sha256": "58b40e7992d49d967f0f024577d608524ef10dc125ea6edc5aa9ab5828c80ecd"
+          }
+        },
+        {
+          "platform": {
+            "os": "linux",
+            "arch": "x86_64",
+            "libc": "musl"
+          },
+          "asset": {
+            "filename": "cargo-zigbuild-x86_64-unknown-linux-musl.tar.xz",
+            "size_bytes": 1238148,
+            "urls": [
+              "https://github.com/rust-cross/cargo-zigbuild/releases/download/v0.25.1/cargo-zigbuild-x86_64-unknown-linux-musl.tar.xz"
+            ],
+            "sha256": "20a4b392889ff06823585df5df214db0ba10d083763efe2aa52f097f3fbb6715"
+          }
+        },
+        {
+          "platform": {
+            "os": "windows",
+            "arch": "aarch64",
+            "abi": "msvc"
+          },
+          "asset": {
+            "filename": "cargo-zigbuild-aarch64-pc-windows-msvc.zip",
+            "size_bytes": 1550169,
+            "urls": [
+              "https://github.com/rust-cross/cargo-zigbuild/releases/download/v0.25.1/cargo-zigbuild-aarch64-pc-windows-msvc.zip"
+            ],
+            "sha256": "04080a71a56b186b5951a674263b5870bd46d31eeeb305906668aa6ec44c50fb"
+          }
+        },
+        {
+          "platform": {
+            "os": "windows",
+            "arch": "x86_64",
+            "abi": "msvc"
+          },
+          "asset": {
+            "filename": "cargo-zigbuild-x86_64-pc-windows-msvc.zip",
+            "size_bytes": 1660716,
+            "urls": [
+              "https://github.com/rust-cross/cargo-zigbuild/releases/download/v0.25.1/cargo-zigbuild-x86_64-pc-windows-msvc.zip"
+            ],
+            "sha256": "41f3d0b3c155c14d601e2c7a599b588de9e5b7a7ba57021a789d6b5164ba255a"
+          }
+        }
+      ],
+      "source": {
+        "vcs": "git",
+        "repo_url": "https://github.com/rust-cross/cargo-zigbuild",
+        "ref": "v0.25.1",
+        "archive_url": "https://github.com/rust-cross/cargo-zigbuild/archive/refs/tags/v0.25.1.tar.gz"
+      }
+    },
     {
       "schema_version": 1,
       "version": "v0.25.0",
@@ -7652,76 +7769,6 @@
         "repo_url": "https://github.com/rust-cross/cargo-zigbuild",
         "ref": "v0.6.2",
         "archive_url": "https://github.com/rust-cross/cargo-zigbuild/archive/refs/tags/v0.6.2.tar.gz"
-      }
-    },
-    {
-      "schema_version": 1,
-      "version": "v0.6.1",
-      "published_at": "2022-02-26T10:08:16Z",
-      "min_client_version": 1,
-      "platforms": [
-        {
-          "platform": {
-            "os": "linux",
-            "arch": "aarch64",
-            "libc": "musl"
-          },
-          "asset": {
-            "filename": "cargo-zigbuild-v0.6.1.aarch64-unknown-linux-musl.tar.gz",
-            "size_bytes": 499654,
-            "urls": [
-              "https://github.com/rust-cross/cargo-zigbuild/releases/download/v0.6.1/cargo-zigbuild-v0.6.1.aarch64-unknown-linux-musl.tar.gz"
-            ]
-          }
-        },
-        {
-          "platform": {
-            "os": "linux",
-            "arch": "x86_64",
-            "libc": "musl"
-          },
-          "asset": {
-            "filename": "cargo-zigbuild-v0.6.1.x86_64-unknown-linux-musl.tar.gz",
-            "size_bytes": 548322,
-            "urls": [
-              "https://github.com/rust-cross/cargo-zigbuild/releases/download/v0.6.1/cargo-zigbuild-v0.6.1.x86_64-unknown-linux-musl.tar.gz"
-            ]
-          }
-        },
-        {
-          "platform": {
-            "os": "windows",
-            "arch": "aarch64",
-            "abi": "msvc"
-          },
-          "asset": {
-            "filename": "cargo-zigbuild-v0.6.1.windows-arm64.zip",
-            "size_bytes": 416921,
-            "urls": [
-              "https://github.com/rust-cross/cargo-zigbuild/releases/download/v0.6.1/cargo-zigbuild-v0.6.1.windows-arm64.zip"
-            ]
-          }
-        },
-        {
-          "platform": {
-            "os": "windows",
-            "arch": "x86_64",
-            "abi": "msvc"
-          },
-          "asset": {
-            "filename": "cargo-zigbuild-v0.6.1.windows-x64.zip",
-            "size_bytes": 433175,
-            "urls": [
-              "https://github.com/rust-cross/cargo-zigbuild/releases/download/v0.6.1/cargo-zigbuild-v0.6.1.windows-x64.zip"
-            ]
-          }
-        }
-      ],
-      "source": {
-        "vcs": "git",
-        "repo_url": "https://github.com/rust-cross/cargo-zigbuild",
-        "ref": "v0.6.1",
-        "archive_url": "https://github.com/rust-cross/cargo-zigbuild/archive/refs/tags/v0.6.1.tar.gz"
       }
     }
   ]
