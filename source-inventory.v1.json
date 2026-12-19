@@ -1549,6 +1549,78 @@
       "owner": "zackees",
       "repo": "soldr-toolchain",
       "tag": "assets",
+      "asset": "cargo-nightly-aarch64-apple-darwin.tar.xz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rust-dist/2026-11-13/cargo-nightly-aarch64-apple-darwin.tar.xz",
+      "sha256": "bc96da0a05a444caecc0f743c1a0b84a274775f34ae1fe77b8d83eedaa8ab1a4"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "cargo-nightly-x86_64-pc-windows-msvc.tar.xz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rust-dist/2026-11-13/cargo-nightly-x86_64-pc-windows-msvc.tar.xz",
+      "sha256": "4ffa044c8a7cda5bf99083c1c1dd0ed1b7b11d0c62b7218ce11d66f322d0bcce"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "cargo-nightly-x86_64-unknown-linux-gnu.tar.xz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rust-dist/2026-11-13/cargo-nightly-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "3cbb26995579e976ea84ca27cab9240aa88e5a108ba210a16a9597227a2c48f2"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "channel-rust-nightly.toml",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rust-dist/2026-11-13/channel-rust-nightly.toml",
+      "sha256": "f40c762a71846e6c75cf351f9c30b1f9d0d5119ca46673a90bfde100f4eae3e2"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "channel-rust-nightly.toml.asc",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rust-dist/2026-11-13/channel-rust-nightly.toml.asc",
+      "sha256": "6b1106dbad53f726a51f8aa83f4a4334c7da12fb6d91c92838875dbf5f654be5"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "channel-rust-nightly.toml.sha256",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rust-dist/2026-11-13/channel-rust-nightly.toml.sha256",
+      "sha256": "83234747093ad5412afd3c9ddd155a707ec0e60b629f038a22c4d7d5204d9334"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "clippy-nightly-aarch64-apple-darwin.tar.xz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rust-dist/2026-11-13/clippy-nightly-aarch64-apple-darwin.tar.xz",
+      "sha256": "cef9682737c65d1725362dd573496373139bd4e70eeaade572769b9260e3fefa"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "clippy-nightly-x86_64-pc-windows-msvc.tar.xz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rust-dist/2026-11-13/clippy-nightly-x86_64-pc-windows-msvc.tar.xz",
+      "sha256": "5415b97d55503007d892e5c31102a1ba025c0c5cb035903024d691f535e63da0"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "clippy-nightly-x86_64-unknown-linux-gnu.tar.xz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rust-dist/2026-11-13/clippy-nightly-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "99cb7386298664e1bb43267905627acbebccfca73258bb3bf0003e51aeaa91d1"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
       "asset": "dylint-driver-6.0.3-nightly-2026-05-28-aarch64-apple-darwin.tar.gz",
       "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/dylint-driver/v6.0.3-nightly-2026-05-28/darwin-aarch64/dylint-driver-6.0.3-nightly-2026-05-28-aarch64-apple-darwin.tar.gz",
       "sha256": "4cb2a2e2016fc8f00a1802985232f36b42e229f507132be377f90804935debe2"
@@ -1805,6 +1877,78 @@
       "owner": "zackees",
       "repo": "soldr-toolchain",
       "tag": "assets",
+      "asset": "llvm-tools-nightly-x86_64-unknown-linux-gnu.tar.xz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rust-dist/2026-11-13/llvm-tools-nightly-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "69bb150ef0714c20541e2517321caca4674006ad21f48bbbc0f35e1475c7ac46"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "rust-src-nightly.tar.xz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rust-dist/2026-11-13/rust-src-nightly.tar.xz",
+      "sha256": "76f91b25ef13a7ced62f195cc25b257a10b1201afddcf07d33d740530814b1d8"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "rust-std-nightly-aarch64-apple-darwin.tar.xz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rust-dist/2026-11-13/rust-std-nightly-aarch64-apple-darwin.tar.xz",
+      "sha256": "691f2dc1e44c7bf7029c8135d2e677fe90db21c7aac9c79ba5571087723ffc4c"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "rust-std-nightly-aarch64-pc-windows-msvc.tar.xz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rust-dist/2026-11-13/rust-std-nightly-aarch64-pc-windows-msvc.tar.xz",
+      "sha256": "54e04793b65c75562af80822c4c77462547308e1c40f5e142c7fe0fa16edf19a"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "rust-std-nightly-aarch64-unknown-linux-gnu.tar.xz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rust-dist/2026-11-13/rust-std-nightly-aarch64-unknown-linux-gnu.tar.xz",
+      "sha256": "d0e5d5d7c0f2d93aacf84444f82d49dcb2e0ce82d176f174d3eb1b15c29ce906"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "rust-std-nightly-x86_64-apple-darwin.tar.xz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rust-dist/2026-11-13/rust-std-nightly-x86_64-apple-darwin.tar.xz",
+      "sha256": "3985e5c0d5adc4d6c7782a6978dc197b098463136a6dc8be163658fbb51813c8"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "rust-std-nightly-x86_64-pc-windows-gnu.tar.xz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rust-dist/2026-11-13/rust-std-nightly-x86_64-pc-windows-gnu.tar.xz",
+      "sha256": "4025ec800aaf44f9fe008468163a95000b80e598349a7db32b48db17608aa210"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "rust-std-nightly-x86_64-pc-windows-msvc.tar.xz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rust-dist/2026-11-13/rust-std-nightly-x86_64-pc-windows-msvc.tar.xz",
+      "sha256": "cc2dfb0e5f7f2f7da7a09a4a12332c864e35eb58fdde5dc655c247401c5ce3a7"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "rust-std-nightly-x86_64-unknown-linux-gnu.tar.xz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rust-dist/2026-11-13/rust-std-nightly-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "aa7c593143de770e043aa3e54050b554f53625f04102802814989d7b95c51350"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
       "asset": "rustc-codegen-forge-v0.2.0-20ddd01716a87c0fcf06ae4752d85a4abc15bcdf-aarch64-unknown-linux-gnu.tar.gz",
       "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rustc-codegen-forge/v0.2.0/aarch64-unknown-linux-gnu/rustc-codegen-forge-v0.2.0-20ddd01716a87c0fcf06ae4752d85a4abc15bcdf-aarch64-unknown-linux-gnu.tar.gz",
       "sha256": "3ac9959790d7b987fedeceb0118a8fdd2e1ddbb2288e372b226900df3de91c91"
@@ -2040,6 +2184,86 @@
       "asset": "rustc-codegen-forge-v0.2.3-8eb778d04094d3af4b26580cab327e0413eb1e02-x86_64-unknown-linux-gnu.tar.gz",
       "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rustc-codegen-forge/v0.2.3/x86_64-unknown-linux-gnu/rustc-codegen-forge-v0.2.3-8eb778d04094d3af4b26580cab327e0413eb1e02-x86_64-unknown-linux-gnu.tar.gz",
       "sha256": "1307b54367c4180a6195f3c457b7f582fdaa4fdd712f930eefc3675ad9aa86af"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "rustc-dev-nightly-x86_64-unknown-linux-gnu.tar.xz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rust-dist/2026-11-13/rustc-dev-nightly-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "eb701d16987eb1b0cf86441fdc2cfe74f66608c8969bc159a3753134989afff7"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "rustc-nightly-aarch64-apple-darwin.tar.xz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rust-dist/2026-11-13/rustc-nightly-aarch64-apple-darwin.tar.xz",
+      "sha256": "80def103e8c4358b618886ca454e66316caa9bc488e6377b6795ab205ee0b403"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "rustc-nightly-x86_64-pc-windows-msvc.tar.xz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rust-dist/2026-11-13/rustc-nightly-x86_64-pc-windows-msvc.tar.xz",
+      "sha256": "fccf5f682367212284187c57b8d732f14c482aff9fab70ebf9e2c3f93c6c833e"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "rustc-nightly-x86_64-unknown-linux-gnu.tar.xz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rust-dist/2026-11-13/rustc-nightly-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "bcfff70e403751ae6928cc81cfd3690b990f78817a5c7eb5988adae007a952fd"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "rustfmt-nightly-aarch64-apple-darwin.tar.xz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rust-dist/2026-11-13/rustfmt-nightly-aarch64-apple-darwin.tar.xz",
+      "sha256": "23cb7d31eff81897b09de4cb5ea917ecf22286d9aeb7a3081a1ba6942398673c"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "rustfmt-nightly-x86_64-pc-windows-msvc.tar.xz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rust-dist/2026-11-13/rustfmt-nightly-x86_64-pc-windows-msvc.tar.xz",
+      "sha256": "bf4fe20817bd80340c137767268e4f79be2fa8aa5b6e4ba94dfc4da185c0575a"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "rustfmt-nightly-x86_64-unknown-linux-gnu.tar.xz",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rust-dist/2026-11-13/rustfmt-nightly-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "b0cfb814a9bd2a351b9c59d393a0ee585caf950fbedb099830190ba4a8cac24c"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "rustup-init",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rustup-init/1.29.4/aarch64-apple-darwin/rustup-init",
+      "sha256": "217d1f3386b158fa54c14e234bf59b060abfb955d511e2603e94ace0467796f8"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "rustup-init",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rustup-init/1.29.4/x86_64-unknown-linux-gnu/rustup-init",
+      "sha256": "dd881cd289f588cae10e098b675fe77e2dc66cba7246a2ef2381f33a0f363c13"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "rustup-init.exe",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/rustup-init/1.29.4/x86_64-pc-windows-msvc/rustup-init.exe",
+      "sha256": "0dc87b5146cae6cc2f7dd73ba0c44d5937cdbb50b3937d6a5bb3b9a8f303876b"
     },
     {
       "owner": "zackees",
