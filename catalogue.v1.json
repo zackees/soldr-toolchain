@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T01:47:47Z",
+  "generated_at": "2026-12-19T02:12:51Z",
   "origin": "https://zackees.github.io/soldr-toolchain/catalogue.v1.json",
   "entries": [
     {
@@ -8,8 +8,8 @@
       "repo": "soldr-toolchain",
       "tag": "assets",
       "asset": "rust-nightly-versions.v1.json",
-      "url": "https://zackees.github.io/soldr-toolchain/sha256/9b5a638913b5f935458cbd4bf056728a530577ea47391c0dc1d36f73aedcbcd6/rust-nightly-versions.v1.json",
-      "sha256": "9b5a638913b5f935458cbd4bf056728a530577ea47391c0dc1d36f73aedcbcd6"
+      "url": "https://zackees.github.io/soldr-toolchain/sha256/9af314a3a81ab199c1062a65f61e2e705fa3870683096d5bd390c1af814d6d2c/rust-nightly-versions.v1.json",
+      "sha256": "9af314a3a81ab199c1062a65f61e2e705fa3870683096d5bd390c1af814d6d2c"
     },
     {
       "owner": "zackees",
