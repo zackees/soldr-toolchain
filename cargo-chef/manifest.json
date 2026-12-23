@@ -5,11 +5,85 @@
   "tool": "cargo-chef",
   "online_url": "https://zackees.github.io/soldr-toolchain/cargo-chef/manifest.json",
   "channels": {
-    "latest-stable": "v0.1.78",
-    "stable": "v0.1.78",
+    "latest-stable": "v0.1.79",
+    "stable": "v0.1.79",
     "pinned": "v0.1.73"
   },
   "releases": [
+    {
+      "schema_version": 1,
+      "version": "v0.1.79",
+      "published_at": "2026-12-22T12:32:44Z",
+      "min_client_version": 1,
+      "platforms": [
+        {
+          "platform": {
+            "os": "linux",
+            "arch": "aarch64",
+            "libc": "glibc"
+          },
+          "asset": {
+            "filename": "cargo-chef-aarch64-unknown-linux-gnu.tar.xz",
+            "size_bytes": 1227488,
+            "urls": [
+              "https://github.com/LukeMathWalker/cargo-chef/releases/download/v0.1.79/cargo-chef-aarch64-unknown-linux-gnu.tar.xz"
+            ],
+            "sha256": "cfde10d1fe6eef20d7cd8cf80e82164d55f097bda1b6019d5010863e85c39b39"
+          }
+        },
+        {
+          "platform": {
+            "os": "linux",
+            "arch": "aarch64",
+            "libc": "musl"
+          },
+          "asset": {
+            "filename": "cargo-chef-aarch64-unknown-linux-musl.tar.xz",
+            "size_bytes": 1265484,
+            "urls": [
+              "https://github.com/LukeMathWalker/cargo-chef/releases/download/v0.1.79/cargo-chef-aarch64-unknown-linux-musl.tar.xz"
+            ],
+            "sha256": "88e7cc098891895068489621dd2fb70612f4d1576fe20d8e97b9dc5932dfca17"
+          }
+        },
+        {
+          "platform": {
+            "os": "linux",
+            "arch": "x86_64",
+            "libc": "glibc"
+          },
+          "asset": {
+            "filename": "cargo-chef-x86_64-unknown-linux-gnu.tar.xz",
+            "size_bytes": 1370948,
+            "urls": [
+              "https://github.com/LukeMathWalker/cargo-chef/releases/download/v0.1.79/cargo-chef-x86_64-unknown-linux-gnu.tar.xz"
+            ],
+            "sha256": "058db8a8d2e1f1948398319954d8793ca87f3cf917793b84fa482aaf1f895789"
+          }
+        },
+        {
+          "platform": {
+            "os": "linux",
+            "arch": "x86_64",
+            "libc": "musl"
+          },
+          "asset": {
+            "filename": "cargo-chef-x86_64-unknown-linux-musl.tar.xz",
+            "size_bytes": 1434296,
+            "urls": [
+              "https://github.com/LukeMathWalker/cargo-chef/releases/download/v0.1.79/cargo-chef-x86_64-unknown-linux-musl.tar.xz"
+            ],
+            "sha256": "691dab93f98ca8d9008a2fa2968cb66fc536ccd62e3654ab798c147f7e0625f5"
+          }
+        }
+      ],
+      "source": {
+        "vcs": "git",
+        "repo_url": "https://github.com/LukeMathWalker/cargo-chef",
+        "ref": "v0.1.79",
+        "archive_url": "https://github.com/LukeMathWalker/cargo-chef/archive/refs/tags/v0.1.79.tar.gz"
+      }
+    },
     {
       "schema_version": 1,
       "version": "v0.1.78",

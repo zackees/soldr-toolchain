@@ -26,9 +26,9 @@
     "cargo-chef": {
       "descriptor": {
         "url": "cargo-chef/manifest.json",
-        "size_bytes": 111701,
+        "size_bytes": 114276,
         "media_type": "application/vnd.manifest.v1+json",
-        "sha256": "9986437e47b588396f095ec05689274fea655d1e6328e2baf8ac56dc4850ffee"
+        "sha256": "806d86696e70e091ddbb7b3ea12c89b99f3bdc262eb66dccaf075ebaa8e3bbbd"
       },
       "summary": "LukeMathWalker/cargo-chef",
       "kind_hint": "tool"
