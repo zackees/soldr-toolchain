@@ -694,6 +694,14 @@
       "repo": "soldr-toolchain",
       "tag": "assets",
       "asset": "bundle.tar.zst",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/compiler-rt/21.1.5/darwin-x64/bundle.tar.zst",
+      "sha256": "ce1534eeebbd9e710d675235e9917745ef672f19d1ace052d7abbaee5982b8fa"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "bundle.tar.zst",
       "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/compiler-rt/21.1.5/windows-x64/bundle.tar.zst",
       "sha256": "f5da2d73d77d6d454b02deeb99aa636a6759a4268b80805359a9cc4ef9cfca2f"
     },
