@@ -9,10 +9,12 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import http.client
 import json
 import os
 import re
 import subprocess
+import sys
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -429,19 +431,42 @@ def upload_directory(api: GitDataApi, root: Path, *, reused_entries: Mapping[str
     return result
 
 
+def _rejected(path: str, reason: object) -> bool:
+    """Say on stderr why raw verification fails; the publisher's JSON result is on stdout."""
+    print(f"raw verification: {path}: {reason}", file=sys.stderr)
+    return False
+
+
+def _read_raw(raw_base: str, commit: str, path: str) -> bytes:
+    """Download one file of an immutable commit.
+
+    One publication reads every part of the generation, so a rare reset, or a
+    404 before a new commit reaches the raw servers, must not abort it. The
+    content of a commit cannot change; callers check it once and never retry it.
+    """
+    request = Request(raw_base.rstrip("/") + "/" + commit + "/" + path, headers={"Accept": "application/octet-stream"})
+    for attempt in range(5):
+        try:
+            with urlopen(request, timeout=60) as response:
+                return response.read()
+        except (OSError, http.client.HTTPException) as exc:  # OSError: HTTPError, URLError, resets and timeouts
+            if attempt == 4:
+                raise PublishError(f"download failed {attempt + 1} times: {exc!r}") from exc
+        time.sleep(2**attempt)
+    raise AssertionError("unreachable raw download retry state")
+
+
 def raw_part_verifier(raw_base: str, expected: Mapping[str, tuple[str, int]]) -> Callable[[str, Mapping[str, Any]], bool]:
     """Verify immutable raw bytes by commit before moving any stable ref."""
 
     def verify(commit: str, _metadata: Mapping[str, Any]) -> bool:
         for path, (digest, size) in sorted(expected.items()):
-            url = raw_base.rstrip("/") + "/" + commit + "/" + path
             try:
-                with urlopen(Request(url, headers={"Accept": "application/octet-stream"}), timeout=60) as response:
-                    actual = response.read()
-            except (HTTPError, URLError, TimeoutError):
-                return False
+                actual = _read_raw(raw_base, commit, path)
+            except PublishError as exc:
+                return _rejected(path, exc)
             if len(actual) != size or hashlib.sha256(actual).hexdigest() != digest:
-                return False
+                return _rejected(path, "wrong size or SHA-256")
         return True
 
     return verify
@@ -466,26 +491,20 @@ def raw_asset_verifier(
         for asset_sha256 in sorted(selected_set):
             mapping = assets[asset_sha256]
             if not validate_asset_mapping(asset_sha256, mapping):
-                return False
+                return _rejected(asset_sha256, "invalid part mapping")
             full_hasher = hashlib.sha256()
             full_size = 0
             for part in mapping["parts"]:
-                part_hasher = hashlib.sha256()
-                part_size = 0
-                url = raw_base.rstrip("/") + "/" + commit + "/" + part["path"]
                 try:
-                    with urlopen(Request(url, headers={"Accept": "application/octet-stream"}), timeout=60) as response:
-                        while chunk := response.read(1024 * 1024):
-                            part_hasher.update(chunk)
-                            full_hasher.update(chunk)
-                            part_size += len(chunk)
-                            full_size += len(chunk)
-                except (HTTPError, URLError, TimeoutError):
-                    return False
-                if part_size != part["size_bytes"] or part_hasher.hexdigest() != part["sha256"]:
-                    return False
+                    data = _read_raw(raw_base, commit, part["path"])
+                except PublishError as exc:
+                    return _rejected(part["path"], exc)
+                if len(data) != part["size_bytes"] or hashlib.sha256(data).hexdigest() != part["sha256"]:
+                    return _rejected(part["path"], "wrong size or SHA-256")
+                full_hasher.update(data)
+                full_size += len(data)
             if full_size != mapping["size_bytes"] or full_hasher.hexdigest() != asset_sha256:
-                return False
+                return _rejected(asset_sha256, "the joined parts have the wrong size or SHA-256")
         return True
 
     return verify
@@ -497,11 +516,11 @@ def raw_files_verifier(raw_base: str, expected: Mapping[str, bytes]) -> Callable
     def verify(commit: str) -> bool:
         for path, wanted in sorted(expected.items()):
             try:
-                with urlopen(Request(raw_base.rstrip("/") + "/" + commit + "/" + path), timeout=60) as response:
-                    if response.read() != wanted:
-                        return False
-            except (HTTPError, URLError, TimeoutError):
-                return False
+                actual = _read_raw(raw_base, commit, path)
+            except PublishError as exc:
+                return _rejected(path, exc)
+            if actual != wanted:
+                return _rejected(path, "wrong content")
         return True
 
     return verify

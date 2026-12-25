@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import hashlib
+import http.client
+import io
 import json
 import subprocess
 from pathlib import Path
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 
 import pytest
 
@@ -34,6 +36,7 @@ from scripts.publisher_transaction import (
     fetch_staging_ledger,
     github_transport,
     raw_asset_verifier,
+    raw_files_verifier,
 )
 from scripts.publication_model import GenerationBinding, canonical_json_bytes, canonical_json_sha256, verified_public_ledger
 
@@ -428,6 +431,54 @@ def test_raw_asset_verifier_checks_ordered_full_hash_and_each_part(monkeypatch: 
     assert raw_asset_verifier("https://raw.test", {full: mapping})("c" * 40, {})
     mapping["parts"].reverse()
     assert not raw_asset_verifier("https://raw.test", {full: mapping})("c" * 40, {})
+
+
+def _raw_reads(monkeypatch, *outcomes):
+    """Answer successive raw GETs; the last outcome repeats. Returns the requested URLs."""
+    urls: list[str] = []
+
+    class Response(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args):
+            return False
+
+    def opener(request, timeout):
+        outcome = outcomes[min(len(urls), len(outcomes) - 1)]
+        urls.append(request.full_url)
+        if isinstance(outcome, Exception):
+            raise outcome
+        return Response(outcome)
+
+    monkeypatch.setattr("scripts.publisher_transaction.urlopen", opener)
+    monkeypatch.setattr("scripts.publisher_transaction.time.sleep", lambda _seconds: None)
+    return urls
+
+
+@pytest.mark.parametrize("fault", [
+    HTTPError("https://raw.test", 404, "Not Found", {}, None), HTTPError("https://raw.test", 503, "Unavailable", {}, None),
+    URLError("connection reset"), ConnectionResetError("reset while reading"), http.client.IncompleteRead(b"x"),
+])
+def test_raw_verification_repeats_a_failed_download(monkeypatch, fault):
+    urls = _raw_reads(monkeypatch, fault, b"payload")
+    assert raw_files_verifier("https://raw.test", {"index.html": b"payload"})("c" * 40)
+    assert len(urls) == 2
+
+
+def test_raw_verification_names_the_file_and_error_after_the_last_attempt(monkeypatch, capsys):
+    urls = _raw_reads(monkeypatch, HTTPError("https://raw.test", 503, "Unavailable", {}, None))
+    assert not raw_files_verifier("https://raw.test", {"index.html": b"payload"})("c" * 40)
+    assert len(urls) == 5
+    captured = capsys.readouterr()
+    assert "index.html" in captured.err and "503" in captured.err
+    assert captured.out == ""  # the publisher's JSON result is on stdout
+
+
+def test_raw_verification_never_repeats_wrong_content(monkeypatch, capsys):
+    urls = _raw_reads(monkeypatch, b"corrupt", b"payload")
+    assert not raw_files_verifier("https://raw.test", {"index.html": b"payload"})("c" * 40)
+    assert len(urls) == 1 and "index.html" in capsys.readouterr().err
 
 
 def test_metadata_recovery_reuses_exact_immutable_www_commit(tmp_path: Path) -> None:

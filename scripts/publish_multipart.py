@@ -16,6 +16,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 import urllib.request
@@ -1120,7 +1121,10 @@ def main() -> int:
             return raw_files_verifier(raw_base, expected_www)(commit)
 
         def verify_source_lease() -> bool:
-            return api.ref("refs/heads/assets") == args.source_commit and api.commit_tree(args.source_commit) == args.source_tree
+            held = api.ref("refs/heads/assets") == args.source_commit and api.commit_tree(args.source_commit) == args.source_tree
+            if not held:
+                print("the assets branch moved during publication", file=sys.stderr)
+            return held
 
         def bind_data_state(active_commit: str, active_tree: str, previous_commit: str, previous_tree: str) -> None:
             for state_path in (args.www_dir / "publish-state.v1.json", args.www_dir / "generations" / args.generation / "publish-state.v1.json"):
