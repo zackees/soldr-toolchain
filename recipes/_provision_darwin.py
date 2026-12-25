@@ -15,7 +15,10 @@ from scripts.generation_reader import PublishedEntry, read_verified_generation
 
 CATALOGUE_URL = 'https://zackees.github.io/soldr-toolchain/catalogue.v2.json'
 LLVM_UNIT = 'llvm-tools/21.1.5/linux-x64-gnu/bundle.tar.zst'
-SDK_UNIT = 'apple-sdk/14.5/darwin-aarch64/sdk.tar.zst'
+SDK_UNITS = {
+    'arm64': 'apple-sdk/14.5/darwin-aarch64/sdk.tar.zst',
+    'x86_64': 'apple-sdk/14.5/darwin-x86_64/sdk.tar.zst',
+}
 
 
 def open_url(url: str):
@@ -76,12 +79,13 @@ def extract_unit(archive: Path, output: Path) -> None:
             raise RuntimeError('zstd unit decompression failed')
 
 
-def provision(output: Path, catalogue_url: str = CATALOGUE_URL, *, llvm_only: bool = False) -> dict:
+def provision(output: Path, catalogue_url: str = CATALOGUE_URL, *, llvm_only: bool = False,
+              sdk_arch: str = 'arm64') -> dict:
     catalogue = json_url(catalogue_url)
     state = json_url(catalogue['publication_state']['url'])
     generation = read_verified_generation(catalogue, state)
     records = []
-    inputs = [('llvm',LLVM_UNIT)] if llvm_only else [('llvm',LLVM_UNIT), ('sdk',SDK_UNIT)]
+    inputs = [('llvm',LLVM_UNIT)] if llvm_only else [('llvm',LLVM_UNIT), ('sdk',SDK_UNITS[sdk_arch])]
     for kind, unit in inputs:
         matches = [entry for entry in generation.entries if entry.asset == unit]
         if len(matches) != 1:
@@ -105,11 +109,12 @@ def main() -> None:
     parser.add_argument('--catalogue-url', default=CATALOGUE_URL)
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--llvm-only', action='store_true', help='Fetch LLVM without an Apple SDK for Windows resource repackaging.')
+    parser.add_argument('--sdk-arch', choices=sorted(SDK_UNITS), default='arm64', help='Darwin target whose SDK is fetched.')
     args = parser.parse_args()
     if args.dry_run:
-        print(json.dumps({'catalogue':args.catalogue_url,'units':[LLVM_UNIT] if args.llvm_only else [LLVM_UNIT,SDK_UNIT],'output':str(args.output)}))
+        print(json.dumps({'catalogue':args.catalogue_url,'units':[LLVM_UNIT] if args.llvm_only else [LLVM_UNIT,SDK_UNITS[args.sdk_arch]],'output':str(args.output)}))
         return
-    print(json.dumps(provision(args.output, args.catalogue_url, llvm_only=args.llvm_only)))
+    print(json.dumps(provision(args.output, args.catalogue_url, llvm_only=args.llvm_only, sdk_arch=args.sdk_arch)))
 
 
 if __name__ == '__main__':

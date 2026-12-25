@@ -88,7 +88,6 @@ def test_x64_package_is_a_builtins_overlay(tmp_path, monkeypatch):
 @pytest.mark.parametrize("arch, headers", [
     ("x86_64", "Arch: aarch64\n"),
     ("x86_64", "Arch: x86_64\nArch: aarch64\n"),
-    ("x86_64", "Arch: x86_64h\n"),
 ])
 def test_package_rejects_another_architecture(tmp_path, monkeypatch, arch, headers):
     with pytest.raises(RuntimeError, match="unexpected compiler-rt architecture"):

@@ -12,6 +12,7 @@ import sys
 import struct
 import tarfile
 import urllib.request
+from dataclasses import dataclass
 from pathlib import Path
 
 LLVM_VERSION = "21.1.5"
@@ -27,6 +28,30 @@ LLVM_URL = (
     f"https://github.com/llvm/llvm-project/releases/download/llvmorg-{LLVM_VERSION}/"
     f"llvm-project-{LLVM_VERSION}.src.tar.xz"
 )
+
+
+@dataclass(frozen=True)
+class DarwinArch:
+    """One Darwin target CPU, in each spelling the tools use."""
+
+    name: str  # Apple/clang spelling, also CMAKE_OSX_ARCHITECTURES
+    rust_target: str
+    readobj_name: str
+    cpu_type: int
+    sanitizers: bool
+
+
+DARWIN_ARCHES = {arch.name: arch for arch in (
+    DarwinArch("arm64", "aarch64-apple-darwin", "aarch64", 0x100000C, sanitizers=True),
+    # Intel macOS needs only the availability builtins (#254).
+    DarwinArch("x86_64", "x86_64-apple-darwin", "x86_64", 0x1000007, sanitizers=False),
+)}
+
+
+def darwin_arch(name: str) -> DarwinArch:
+    if name not in DARWIN_ARCHES:
+        raise ValueError(f"unsupported Darwin architecture {name}; expected one of {sorted(DARWIN_ARCHES)}")
+    return DARWIN_ARCHES[name]
 
 
 def download(url: str, path: Path, sha256: str | None = None) -> None:
@@ -131,31 +156,36 @@ def build_swift(work: Path) -> None:
     }, indent=2) + "\n")
 
 
-def compiler_rt_command(source: Path, build: Path, llvm: Path, sdk: Path, sdk_version: str) -> list[str]:
+def compiler_rt_command(source: Path, build: Path, llvm: Path, sdk: Path, sdk_version: str,
+                        arch: str = "arm64") -> list[str]:
+    cpu = darwin_arch(arch)
     flags = {
         "CMAKE_SYSTEM_NAME": "Darwin", "CMAKE_BUILD_TYPE": "Release",
         "CMAKE_C_COMPILER": build.parent / "target-clang", "CMAKE_CXX_COMPILER": build.parent / "target-clang++",
-        "CMAKE_C_COMPILER_TARGET": "arm64-apple-darwin", "CMAKE_CXX_COMPILER_TARGET": "arm64-apple-darwin",
-        "CMAKE_OSX_ARCHITECTURES": "arm64", "CMAKE_OSX_SYSROOT": sdk,
+        "CMAKE_C_COMPILER_TARGET": f"{cpu.name}-apple-darwin", "CMAKE_CXX_COMPILER_TARGET": f"{cpu.name}-apple-darwin",
+        "CMAKE_OSX_ARCHITECTURES": cpu.name, "CMAKE_OSX_SYSROOT": sdk,
         "CMAKE_OSX_DEPLOYMENT_TARGET": "11.0", "CMAKE_C_FLAGS": "-fuse-ld=lld",
         "CMAKE_CXX_FLAGS": "-fuse-ld=lld", "CMAKE_LINKER": llvm / "bin/ld64.lld",
         "CMAKE_AR": llvm / "bin/llvm-ar", "CMAKE_RANLIB": llvm / "bin/llvm-ranlib",
         "CMAKE_LIBTOOL": build.parent / "host-tools/bin/llvm-libtool-darwin",
         "CMAKE_LIPO": build.parent / "host-tools/bin/llvm-lipo",
-        "DARWIN_macosx_CACHED_SYSROOT": sdk, "DARWIN_osx_ARCHS": "arm64",
-        "DARWIN_osx_BUILTIN_ARCHS": "arm64", "DARWIN_macosx_OVERRIDE_SDK_VERSION": sdk_version,
+        "DARWIN_macosx_CACHED_SYSROOT": sdk, "DARWIN_osx_ARCHS": cpu.name,
+        "DARWIN_osx_BUILTIN_ARCHS": cpu.name, "DARWIN_macosx_OVERRIDE_SDK_VERSION": sdk_version,
         "COMPILER_RT_INCLUDE_TESTS": "OFF", "COMPILER_RT_BUILD_XRAY": "OFF",
         "COMPILER_RT_BUILD_LIBFUZZER": "OFF", "COMPILER_RT_BUILD_PROFILE": "OFF",
         "COMPILER_RT_BUILD_ORC": "OFF", "COMPILER_RT_ENABLE_IOS": "OFF",
         "COMPILER_RT_ENABLE_WATCHOS": "OFF", "COMPILER_RT_ENABLE_TVOS": "OFF",
         "COMPILER_RT_ENABLE_VISIONOS": "OFF", "COMPILER_RT_ENABLE_MACCATALYST": "OFF",
     }
+    if not cpu.sanitizers:
+        flags |= {f"COMPILER_RT_BUILD_{part}": "OFF" for part in ("SANITIZERS", "MEMPROF", "CTX_PROFILE", "GWP_ASAN")}
     return ["cmake", "-G", "Ninja", "-S", str(source / "compiler-rt"), "-B", str(build)] + [
         f"-D{key}={value}" for key, value in flags.items()
     ]
 
 
-def build_compiler_rt(work: Path) -> None:
+def build_compiler_rt(work: Path, arch: str = "arm64") -> None:
+    cpu = darwin_arch(arch)
     llvm_value, sdk_value = os.environ.get("SOLDR_LLVM_ROOT"), os.environ.get("SOLDR_APPLE_SDK_ROOT")
     if bool(llvm_value) != bool(sdk_value):
         raise RuntimeError("SOLDR_LLVM_ROOT and SOLDR_APPLE_SDK_ROOT must be supplied together")
@@ -163,7 +193,7 @@ def build_compiler_rt(work: Path) -> None:
         llvm, sdk = Path(llvm_value).resolve(), Path(sdk_value).resolve()
     else:
         provisioner = Path(__file__).with_name("_provision_darwin.py")
-        args = [sys.executable, str(provisioner), "--output", str(work / "inputs")]
+        args = [sys.executable, str(provisioner), "--output", str(work / "inputs"), "--sdk-arch", cpu.name]
         if os.environ.get("SOLDR_TOOLCHAIN_CATALOGUE_URL"):
             args += ["--catalogue-url", os.environ["SOLDR_TOOLCHAIN_CATALOGUE_URL"]]
         inputs = json.loads(subprocess.check_output(args, text=True))
@@ -193,36 +223,41 @@ def build_compiler_rt(work: Path) -> None:
         driver.write_text(
             '#!/bin/sh\nfor arg in "$@"; do\n'
             ' case "$arg" in *.s) exec ' + compiler +
-            ' --target=arm64-apple-macos11 -x assembler-with-cpp "$@";; esac\ndone\n'
-            'exec ' + compiler + ' --target=arm64-apple-macos11 "$@"\n'
+            f' --target={cpu.name}-apple-macos11 -x assembler-with-cpp "$@";; esac\ndone\n'
+            'exec ' + compiler + f' --target={cpu.name}-apple-macos11 "$@"\n'
         )
         driver.chmod(0o755)
     build = work / "rt-build"
-    subprocess.run(compiler_rt_command(source, build, llvm, sdk, sdk_version), check=True)
+    subprocess.run(compiler_rt_command(source, build, llvm, sdk, sdk_version, cpu.name), check=True)
     subprocess.run(["cmake", "--build", str(build), "--parallel", str(os.cpu_count() or 2)], check=True)
-    package_compiler_rt(work, build, llvm, source, sdk_version)
+    package_compiler_rt(work, build, llvm, source, sdk_version, cpu.name)
 
 
-def package_compiler_rt(work: Path, build: Path, llvm: Path, source: Path, sdk_version: str) -> None:
+def package_compiler_rt(work: Path, build: Path, llvm: Path, source: Path, sdk_version: str,
+                        arch: str = "arm64") -> None:
+    cpu = darwin_arch(arch)
     dest = work / "package/lib/clang/21/lib/darwin"
     dest.mkdir(parents=True)
     for path in (build / "lib/darwin").glob("libclang_rt.*osx*"):
         shutil.copy2(path, dest / path.name)
-    required = ("libclang_rt.osx.a", "libclang_rt.asan_osx_dynamic.dylib", "libclang_rt.ubsan_osx_dynamic.dylib")
+    required = ["libclang_rt.osx.a"]
+    if cpu.sanitizers:
+        required += ["libclang_rt.asan_osx_dynamic.dylib", "libclang_rt.ubsan_osx_dynamic.dylib"]
     for name in required:
         if not (dest / name).is_file():
             raise RuntimeError(f"compiler-rt build did not produce {name}")
     for path in dest.iterdir():
         info = subprocess.check_output([str(llvm / "bin/llvm-readobj"), "--file-headers", str(path)], text=True)
-        if "Arch: aarch64" not in info or re.search(r"Arch: (?!aarch64)", info):
+        if set(re.findall(r"^Arch: (\S+)", info, re.MULTILINE)) != {cpu.readobj_name}:
             raise RuntimeError(f"unexpected compiler-rt architecture: {path}")
-    signatures = {path.name: verify_macho_signature(path) for path in dest.glob("*.dylib")}
+    signatures = {path.name: verify_macho_signature(path, cpu.name) for path in dest.glob("*.dylib")}
     verify_builtins(dest / "libclang_rt.osx.a", llvm / "bin/llvm-nm")
-    shutil.copytree(source / "compiler-rt/include/sanitizer", work / "package/lib/clang/21/include/sanitizer")
+    if cpu.sanitizers:
+        shutil.copytree(source / "compiler-rt/include/sanitizer", work / "package/lib/clang/21/include/sanitizer")
     shutil.copy2(source / "compiler-rt/LICENSE.TXT", work / "package/LICENSE.TXT")
     (work / "meta.json").write_text(json.dumps({
         "llvm_version": LLVM_VERSION, "source_url": LLVM_URL, "source_sha256": LLVM_SHA256,
-        "sdk_version": sdk_version, "target": "aarch64-apple-darwin",
+        "sdk_version": sdk_version, "target": cpu.rust_target,
         "dylib_signatures": signatures, "availability_builtin_defined": True,
         "managed_inputs": json.loads((work / "inputs/provenance.json").read_text()) if (work / "inputs/provenance.json").is_file() else None,
     }, indent=2) + "\n")
@@ -234,12 +269,13 @@ def verify_builtins(archive: Path, nm: Path) -> None:
         raise RuntimeError("Darwin builtins lack a definition of __isPlatformVersionAtLeast")
 
 
-def verify_macho_signature(path: Path) -> dict:
-    """Verify every SHA256 CodeDirectory page of our thin arm64 ad-hoc images.
+def verify_macho_signature(path: Path, arch: str = "arm64") -> dict:
+    """Verify every SHA256 CodeDirectory page of our thin ad-hoc images.
 
     Linker signatures have no CMS certificate. This verifies integrity, not a
     Developer ID identity or Gatekeeper approval. Reject formats we don't emit.
     """
+    cpu = darwin_arch(arch)
     data = path.read_bytes()
 
     def require(ok, message):
@@ -247,7 +283,7 @@ def verify_macho_signature(path: Path) -> dict:
             raise RuntimeError(f"{path}: {message}")
 
     require(len(data) >= 32 and data[:4] == b"\xcf\xfa\xed\xfe", "expected thin Mach-O 64")
-    require(struct.unpack_from("<I", data, 4)[0] == 0x100000C, "expected arm64")
+    require(struct.unpack_from("<I", data, 4)[0] == cpu.cpu_type, f"expected {cpu.name}")
     count, size = struct.unpack_from("<II", data, 16)
     require(32 + size <= len(data) and count <= size // 8, "invalid load commands")
     cursor, signature = 32, None
@@ -297,7 +333,7 @@ def verify_macho_signature(path: Path) -> dict:
     for i in range(slots):
         actual = hashlib.sha256(data[i * page_size:min((i + 1) * page_size, limit)]).digest()
         require(actual == cd[hashes + i * 32:hashes + (i + 1) * 32], f"signature page {i} mismatch")
-    return {"arch": "arm64", "signature": "ad-hoc-sha256", "pages": slots, "sha256": digest(path)}
+    return {"arch": cpu.name, "signature": "ad-hoc-sha256", "pages": slots, "sha256": digest(path)}
 
 
 def llvm_tools_command(source: Path, build: Path) -> list[str]:
