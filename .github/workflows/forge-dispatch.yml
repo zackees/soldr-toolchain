@@ -36,6 +36,7 @@ on:
           - mingw-w64-gcc
           - gnu-linux-toolchain
           - musl-linux-toolchain
+          - widl
           - cargo-chef
           - crgx
       version:
