@@ -2,6 +2,17 @@
   "schema_version": 1,
   "source": "https://static.rust-lang.org/dist/channel-rust-nightly.toml",
   "nightlies": {
+    "nightly-2026-12-25": {
+      "manifest_date": "2026-12-25",
+      "rust_version": "1.103",
+      "rustc_release": "1.103.0-nightly",
+      "rustc_version": "rustc 1.103.0-nightly (33686a574 2026-12-24)",
+      "rustc_commit_hash": "33686a574337fa6c456e59b2b2acad2fc35d68c5",
+      "rustc_commit_date": "2026-12-24",
+      "rustc_host": "x86_64-unknown-linux-gnu",
+      "manifest_url": "https://static.rust-lang.org/dist/2026-12-25/channel-rust-nightly.toml",
+      "manifest_sha256": "bc4b51b370ad0270d14cecd7e0b69bc2323ccb5958497a361540f462bd887ebb"
+    },
     "nightly-2026-12-24": {
       "manifest_date": "2026-12-24",
       "rust_version": "1.103",
@@ -4466,6 +4477,7 @@
     },
     "1.103": {
       "nightlies": [
+        "nightly-2026-12-25",
         "nightly-2026-12-24",
         "nightly-2026-12-23",
         "nightly-2026-12-22",
