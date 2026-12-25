@@ -65,46 +65,30 @@ _LOCAL_URL = re.compile(
     r"^https://(?:media\.githubusercontent\.com/media|raw\.githubusercontent\.com)/"
     r"zackees/soldr-toolchain/assets/(?P<path>.+)$"
 )
-_EXTERNAL_LLVM_POLICY: dict[str, dict[str, str | int]] = {
-    "https://media.githubusercontent.com/media/zackees/clang-tool-chain-bins/main/assets/clang/linux/x86_64/llvm-21.1.5-linux-x86_64.tar.zst": {
-        "path": "clang/linux/x86_64/llvm-21.1.5-linux-x86_64.tar.zst",
-        "asset": "llvm-21.1.5-linux-x86_64.tar.zst",
-        "sha256": "4021cc49d70472122761709e7376835dfc857b5ec77183fa969b5f61d0f13a2f",
-        "size_bytes": 98921700,
-    },
-    "https://media.githubusercontent.com/media/zackees/clang-tool-chain-bins/main/assets/clang/linux/arm64/llvm-21.1.5-linux-arm64.tar.zst": {
-        "path": "clang/linux/arm64/llvm-21.1.5-linux-arm64.tar.zst",
-        "asset": "llvm-21.1.5-linux-arm64.tar.zst",
-        "sha256": "df774b7fc1e392458325552addb67bf8c11bd452ad7bc660cf77103c617f89c5",
-        "size_bytes": 95393222,
-    },
-    "https://media.githubusercontent.com/media/zackees/clang-tool-chain-bins/main/assets/clang/win/x86_64/llvm-21.1.5-win-x86_64.tar.zst": {
-        "path": "clang/win/x86_64/llvm-21.1.5-win-x86_64.tar.zst",
-        "asset": "llvm-21.1.5-win-x86_64.tar.zst",
-        "sha256": "8d6dd1cbc2261f8e6fa657b48f10a6e44223441d4b5487f056838cb8c2403a77",
-        "size_bytes": 61647904,
-    },
-    "https://media.githubusercontent.com/media/zackees/clang-tool-chain-bins/main/assets/clang/linux/x86_64/llvm-21.1.5-r2-linux-x86_64.tar.zst": {
-        "path": "clang/linux/x86_64/llvm-21.1.5-r2-linux-x86_64.tar.zst",
-        "asset": "llvm-21.1.5-r2-linux-x86_64.tar.zst",
-        "sha256": "7cd1c0a6fa94ba716368099b29017343ae3fc55c50b03d9e99ad8983a8d0ba7b",
-        "size_bytes": 99297376,
-    },
-    "https://media.githubusercontent.com/media/zackees/clang-tool-chain-bins/main/assets/clang/linux/arm64/llvm-21.1.5-r2-linux-arm64.tar.zst": {
-        "path": "clang/linux/arm64/llvm-21.1.5-r2-linux-arm64.tar.zst",
-        "asset": "llvm-21.1.5-r2-linux-arm64.tar.zst",
-        "sha256": "63a126496b6fe627481d54257f6841b01319033246abff5a3f8ded0e1c2b318e",
-        "size_bytes": 95776875,
-    },
-    "https://media.githubusercontent.com/media/zackees/clang-tool-chain-bins/main/assets/clang/win/x86_64/llvm-21.1.5-r2-win-x86_64.tar.zst": {
-        "path": "clang/win/x86_64/llvm-21.1.5-r2-win-x86_64.tar.zst",
-        "asset": "llvm-21.1.5-r2-win-x86_64.tar.zst",
-        "sha256": "083a7ef76f18110924f6500f77ea1b2a87616b4b5882f2f99a84d476845f868a",
-        "size_bytes": 61853287,
-    },
-}
 _SOURCE_INVENTORY = "source-inventory.v1.json"
 _EXTERNAL_INVENTORY = "multipart-external-entries.v1.json"
+_EXTERNAL_URL = re.compile(
+    r"https://media\.githubusercontent\.com/media/zackees/clang-tool-chain-bins/"
+    r"(?:main|[0-9a-f]{40})/assets/(?P<path>[A-Za-z0-9][A-Za-z0-9._-]*(?:/[A-Za-z0-9][A-Za-z0-9._-]*)+)"
+)
+
+
+def _external_policy(document: Mapping[str, Any]) -> dict[str, dict[str, str | int]]:
+    """Index the reviewed external rows by URL, rejecting any other origin."""
+    policy: dict[str, dict[str, str | int]] = {}
+    for entry in document["entries"]:
+        match = _EXTERNAL_URL.fullmatch(entry["url"])
+        if match is None:
+            raise ValueError(f"not an importable external archive URL: {entry['url']}")
+        policy[entry["url"]] = {"path": match.group("path"), **{key: entry[key] for key in ("asset", "sha256", "size_bytes")}}
+    return policy
+
+
+# The reviewed copy on ``main`` is the allowlist. The copy on the generated
+# ``assets`` branch must match it exactly before anything is fetched.
+_EXTERNAL_POLICY = _external_policy(
+    json.loads((Path(__file__).resolve().parents[1] / _EXTERNAL_INVENTORY).read_text(encoding="utf-8"))
+)
 _PAGES_ORIGIN = "https://zackees.github.io/soldr-toolchain"
 _LFS_SIGNATURE = b"version https://git-lfs.github.com/spec/v1\n"
 _PUBLIC_DATA_REF = re.compile(r"^public-[ab]$")
@@ -151,7 +135,7 @@ def _entry_path(url: str) -> str | None:
     match = _LOCAL_URL.fullmatch(url)
     if match is not None:
         return match.group("path")
-    policy = _EXTERNAL_LLVM_POLICY.get(url)
+    policy = _EXTERNAL_POLICY.get(url)
     return str(policy["path"]) if policy is not None else None
 
 
@@ -247,7 +231,7 @@ def _external_entries(assets_dir: Path) -> dict[str, dict[str, Any]]:
             raise ValueError("external multipart entry lacks url")
         relative = _entry_path(entry["url"])
         sha, size = entry.get("sha256"), entry.get("size_bytes")
-        policy = _EXTERNAL_LLVM_POLICY.get(entry["url"])
+        policy = _EXTERNAL_POLICY.get(entry["url"])
         if relative is None or policy is None:
             raise ValueError("external multipart URL is not allowlisted")
         if not isinstance(sha, str) or not re.fullmatch(r"[0-9a-f]{64}", sha):
@@ -260,7 +244,7 @@ def _external_entries(assets_dir: Path) -> dict[str, dict[str, Any]]:
         if relative in result:
             raise ValueError("duplicate external multipart source path")
         result[relative] = entry
-    if set(entry["url"] for entry in entries) != set(_EXTERNAL_LLVM_POLICY):
+    if set(entry["url"] for entry in entries) != set(_EXTERNAL_POLICY):
         raise ValueError("external multipart inventory does not match the pinned URL policy")
     return result
 

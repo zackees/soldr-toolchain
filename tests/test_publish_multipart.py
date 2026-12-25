@@ -23,7 +23,7 @@ from scripts.publication_model import (
 
 @pytest.fixture(autouse=True)
 def _empty_external_policy(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(pm, "_EXTERNAL_LLVM_POLICY", {})
+    monkeypatch.setattr(pm, "_EXTERNAL_POLICY", {})
 
 
 def _sha(data: bytes) -> str:
@@ -52,7 +52,7 @@ def _allow_external(
 ) -> None:
     monkeypatch.setattr(
         pm,
-        "_EXTERNAL_LLVM_POLICY",
+        "_EXTERNAL_POLICY",
         {
             url: {
                 "path": path,

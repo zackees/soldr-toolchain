@@ -223,6 +223,23 @@ must be authenticated:
 - Verify the downloaded bytes against the catalogue entry's `sha256`
   before use, exactly as for any other catalogue entry.
 
+## Archives inherited from clang-tool-chain-bins
+
+`multipart-external-entries.v1.json` lists archives that
+`zackees/clang-tool-chain-bins` stores and this repo mirrors. Do not type its
+rows by hand:
+
+1. Add a row to `clang-tool-chain-bins-imports.v1.json` with the tool,
+   platform, arch, version and the full source commit.
+2. Run `uv run --group dev python -m scripts.import_ctc_bins`. It reads the
+   hash and size at that commit and prints what is new and how large it is.
+3. Open a pull request with both files. **Merging it publishes the archives.**
+
+Rows are append-only, because released soldr versions look an entry up by its
+URL. A new version is a new row with its own commit. The publisher uses the
+copy on `main` as its allowlist and fetches nothing if the copy on `assets`
+differs.
+
 ## v2 cutover, rollback, and monitoring
 
 `catalogue.v1.json` is a compatibility projection only. It contains only
