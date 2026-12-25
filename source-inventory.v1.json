@@ -1350,6 +1350,14 @@
       "repo": "soldr-toolchain",
       "tag": "assets",
       "asset": "bundle.tar.zst",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/widl/13.0.0/linux-x64-gnu/bundle.tar.zst",
+      "sha256": "42d6add4ff16670b460e26521d1d828bbdbbfff5cfe6d8088870a13df7f20b34"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "bundle.tar.zst",
       "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/zlib-ng/2.2.5/darwin-arm64/bundle.tar.zst",
       "sha256": "a42d26502c6fd4613e0c57f5761a948e9b56267bd90f7bc7face1e07ef5d3b5e"
     },
