@@ -12,6 +12,7 @@ completed artifacts. Tracking: [#221](https://github.com/zackees/soldr-toolchain
 | --- | --- | --- |
 | LLVM 21.1.5 host tools | llvm-tools-linux-x64 | Linux clang, ld64.lld, dsymutil and llvm-dsymutil aliases |
 | Darwin compiler-rt 21.1.5 | compiler-rt-darwin-arm64 on Linux x64 | Overlay lib/clang/21/lib/darwin; never mix LLVM patch versions |
+| Darwin x86_64 builtins 21.1.5 | compiler-rt-darwin-x64 on Linux x64 | Same overlay path, `libclang_rt.osx.a` only; no sanitizer runtimes |
 | Swift 6.3.2 host compiler | swift-linux-x64-gnu | Preserve bin/../lib, importer resources and Linux host plugins |
 | SDK 26.5 and target Swift resources | existing apple-sdk-* family on extraction runner | sdk/ plus swift-resource-dir/ with Xcode macosx overlays and shims |
 
@@ -51,6 +52,8 @@ gh workflow run forge-dispatch.yml --repo zackees/soldr-toolchain --ref main \
 # Publish the resulting LLVM unit before compiler-rt resolves its inputs.
 gh workflow run forge-dispatch.yml --repo zackees/soldr-toolchain --ref main \
   -f tool=compiler-rt -f version=21.1.5 -f shape=darwin-arm64 -f recipe_ref=main
+gh workflow run forge-dispatch.yml --repo zackees/soldr-toolchain --ref main \
+  -f tool=compiler-rt -f version=21.1.5 -f shape=darwin-x64 -f recipe_ref=main
 gh workflow run forge-dispatch.yml --repo zackees/soldr-toolchain --ref main \
   -f tool=swift -f version=6.3.2 -f shape=linux-x64-gnu -f recipe_ref=main
 gh workflow run forge-dispatch.yml --repo zackees/soldr-toolchain --ref main \
@@ -152,6 +155,28 @@ PY
 The Swift driver invokes managed `clang -fuse-ld=lld`, which selects the adjacent
 `ld64.lld`, and discovers the bundle's exact `dsymutil` spelling. Keep the object
 and saved intermediates until debug extraction finishes.
+
+### Intel (x86_64) closure
+
+`x86_64-apple-darwin` (#254) uses four units: the same LLVM and Swift host
+units, `compiler-rt/21.1.5/darwin-x64` and `apple-sdk/26.5/darwin-universal2`.
+There is no thin x86_64 SDK 26.5; the universal2 SDK and its
+`swift-resource-dir` carry the x86_64 slices and Swift interfaces.
+
+Run the commands above with `-target x86_64-apple-macosx11.0`, the universal2
+SDK package and the x64 overlay, and pass `"x86_64"` as the second argument of
+`verify_macho_signature`. Then link the Objective-C availability probe:
+
+```sh
+"$LLVM_ROOT/bin/clang" --target=x86_64-apple-macosx11.0 -isysroot "$SDKROOT" \
+  -fuse-ld=lld -dynamiclib -Wl,-adhoc_codesign -fobjc-arc \
+  -framework AppKit -framework Metal -install_name @rpath/libAvailabilityProbe.dylib \
+  docs/examples/AvailabilityProbe.m -o "$PROOF_DIR/libAvailabilityProbe.dylib"
+```
+
+Pass `-adhoc_codesign` on every x86_64 link. `ld64.lld` signs arm64 output by
+default but leaves x86_64 output unsigned. Without the x64 overlay the link
+fails on `___isPlatformVersionAtLeast`.
 
 ## Sources and licensing
 

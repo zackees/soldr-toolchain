@@ -150,6 +150,7 @@ TOOL_RECIPE_NAME["nodelib"] = {
 }
 TOOL_RECIPE_NAME["compiler-rt"] = {
     "darwin-arm64": "compiler-rt-darwin-arm64",
+    "darwin-x64": "compiler-rt-darwin-x64",
     "windows-x64": "compiler-rt-windows-x64",
 }
 TOOL_RECIPE_NAME["swift"] = {"linux-x64-gnu": "swift-linux-x64-gnu"}
