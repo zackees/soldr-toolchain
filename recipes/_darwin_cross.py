@@ -12,8 +12,8 @@ import sys
 import struct
 import tarfile
 import urllib.request
-from dataclasses import dataclass
 from pathlib import Path
+from typing import NamedTuple
 
 LLVM_VERSION = "21.1.5"
 LLVM_SHA256 = "1794be4bf974e99a3fe1da4b2b9b1456c02ae9479c942f365441d8d207bd650c"
@@ -30,8 +30,7 @@ LLVM_URL = (
 )
 
 
-@dataclass(frozen=True)
-class DarwinArch:
+class DarwinArch(NamedTuple):
     """One Darwin target CPU, in each spelling the tools use."""
 
     name: str  # Apple/clang spelling, also CMAKE_OSX_ARCHITECTURES
