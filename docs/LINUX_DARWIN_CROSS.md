@@ -88,6 +88,14 @@ remain separate steps; preserve immutable bytes and the v2 publication policy
 in [ASSET_CATALOG.md](ASSET_CATALOG.md). Planning alone is safe:
 `uv run --group dev python -m scripts.plan_forge_dispatch --tool compiler-rt --version 21.1.5 --shape darwin-arm64 --dry-run`
 
+## Disk images without hdiutil
+
+`libdmg-hfsplus/<version>/linux-x64-gnu` has `mkfs.hfsplus`, `hfsplus` and `dmg`, which
+turn a staged directory into a compressed HFS+ DMG without root (#253). The commands,
+the options that are required for app bundles, and the limits are in
+[the recipe's README](../recipes/libdmg-hfsplus-linux-x64-gnu/README.md). Linux checks
+prove content, file modes and symlinks; only a Mac can prove that macOS mounts an image.
+
 ## Required proof before downstream activation
 
 On Linux x64, import AppKit and Metal in Swift 6, emit an arm64 Mach-O dylib

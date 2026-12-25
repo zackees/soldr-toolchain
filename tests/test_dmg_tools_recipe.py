@@ -18,8 +18,8 @@ from scripts.plan_forge_dispatch import build_matrix
 ROOT = Path(__file__).resolve().parents[1]
 TOOL, SHAPE = "libdmg-hfsplus", "linux-x64-gnu"
 unit_only = pytest.mark.skipif(
-    "DMG_UNIT" not in os.environ or not shutil.which("7z"),
-    reason="set DMG_UNIT to an extracted unit; 7-Zip reads the image as the second tool")
+    "DMG_UNIT" not in os.environ or not shutil.which("7zz"),
+    reason="set DMG_UNIT to an extracted unit, with 7-Zip 26 (7zz) on PATH as the second reader")
 
 
 def helper():
@@ -123,9 +123,10 @@ def test_image_reads_back_with_the_unit_and_with_7zip(tmp_path, compression):
     subprocess.run([bin_dir / "hfsplus", raw, "extractall", "/", tmp_path / "unit"], check=True, stdout=subprocess.DEVNULL)
     assert tree(tmp_path / "unit") == tree(stage)
 
-    # 7-Zip shares no code with the unit. Version 17 cannot unpack LZFSE; the raw volume is the same.
-    source = raw if compression == "lzfse" else image
-    subprocess.run(["7z", "x", "-snl", f"-o{tmp_path / '7z'}", source], check=True, stdout=subprocess.DEVNULL)
-    root = next(path.parent for path in (tmp_path / "7z").rglob("OBS.app"))
-    second = {name: entry for name, entry in tree(root).items() if not name.startswith("[HFS+")}
-    assert second == tree(stage)
+    # 7-Zip shares no code with the unit. Older versions than 26 lose modes and symlinks or cannot read LZFSE.
+    # It checks the CRC-32 of every partition, and turns absolute link targets into targets below its output.
+    out = tmp_path / "7z"
+    subprocess.run(["7zz", "x", "-snl", f"-o{out}", image], check=True, stdout=subprocess.DEVNULL)
+    second = tree(out / "OBS Studio")
+    assert second.pop("Applications") == ("link", str(out / "Applications"))
+    assert second == {name: entry for name, entry in tree(stage).items() if name != "Applications"}

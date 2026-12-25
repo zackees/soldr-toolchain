@@ -216,6 +216,9 @@ TOOL_RECIPE_NAME["mingw-w64-cross"] = {
 # soldr-toolchain#268 — midl.exe's job for Windows builds on Linux.
 TOOL_RECIPE_NAME["widl"] = {"linux-x64-gnu": "widl-linux-x64-gnu"}
 
+# soldr-toolchain#253 — hdiutil's job for macOS builds on Linux.
+TOOL_RECIPE_NAME["libdmg-hfsplus"] = {"linux-x64-gnu": "libdmg-hfsplus-linux-x64-gnu"}
+
 # Rust CLI support binaries. Keep all eight native leaves, including Intel
 # macOS, even when an upstream universal archive backs both Darwin rows.
 RUST_CLI_SHAPES = (
@@ -401,6 +404,7 @@ DEFAULT_ASSET_NAME = {
     "mingw-w64-cross": "bundle.tar.zst",
     "musl-linux-toolchain": "bundle.tar.zst",
     "widl": "bundle.tar.zst",
+    "libdmg-hfsplus": "bundle.tar.zst",
     # Rust CLI support bundles.
     "cargo-chef": "bundle.tar.zst",
     "crgx": "bundle.tar.zst",

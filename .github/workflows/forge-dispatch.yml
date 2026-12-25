@@ -37,6 +37,7 @@ on:
           - gnu-linux-toolchain
           - musl-linux-toolchain
           - widl
+          - libdmg-hfsplus
           - cargo-chef
           - crgx
       version:

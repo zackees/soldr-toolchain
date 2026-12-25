@@ -16,7 +16,8 @@ SHAPE_FLAGS = {
     'linux-x64-musl':'linux_x64_musl', 'linux-arm64-musl':'linux_arm64_musl',
 }
 LINUX_REPACKAGERS = {'compiler-rt', 'swift', 'llvm-tools', 'cmake', 'ninja', 'uv',
-                    'mingw-w64-gcc', 'gnu-linux-toolchain', 'musl-linux-toolchain', 'widl'}
+                    'mingw-w64-gcc', 'gnu-linux-toolchain', 'musl-linux-toolchain', 'widl',
+                    'libdmg-hfsplus'}
 
 
 def build_matrix(tool: str, version: str, shape: str) -> dict:
