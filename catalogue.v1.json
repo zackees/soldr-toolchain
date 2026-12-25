@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T08:15:19Z",
+  "generated_at": "2026-12-25T08:31:15Z",
   "origin": "https://zackees.github.io/soldr-toolchain/catalogue.v1.json",
   "entries": [
     {
@@ -34,6 +34,14 @@
       "asset": "bundle.tar.zst",
       "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/widl/13.0.0/linux-x64-gnu/bundle.tar.zst",
       "sha256": "42d6add4ff16670b460e26521d1d828bbdbbfff5cfe6d8088870a13df7f20b34"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "bundle.tar.zst",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/libdmg-hfsplus/20261207-fa1f1561/linux-x64-gnu/bundle.tar.zst",
+      "sha256": "14c89502c87a2f9b426a07ad9dd3ff23d373f26e0932a394030506c965736f21"
     }
   ]
 }
