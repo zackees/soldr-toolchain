@@ -758,6 +758,14 @@
       "repo": "soldr-toolchain",
       "tag": "assets",
       "asset": "bundle.tar.zst",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/libdmg-hfsplus/20261207-fa1f1561/linux-x64-gnu/bundle.tar.zst",
+      "sha256": "14c89502c87a2f9b426a07ad9dd3ff23d373f26e0932a394030506c965736f21"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "bundle.tar.zst",
       "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/libuuid/2.41.6/linux-arm64-gnu/bundle.tar.zst",
       "sha256": "e25b33fee03ff8770e3368c064d42a36dc5ea03b661406eb26da20f8d6b066bb"
     },
