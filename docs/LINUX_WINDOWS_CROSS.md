@@ -62,6 +62,17 @@ installed 14.44.35220 headers. The pinned 14.52 release matches the currently
 supported v14 redistributable and exceeds that requirement. Windows 10+/Server
 2016+ supply [UCRT as an OS component](https://learn.microsoft.com/en-us/cpp/windows/universal-crt-deployment?view=msvc-170).
 
+## IDL files without midl.exe
+
+The [`widl` unit](../recipes/widl-linux-x64-gnu/README.md) compiles IDL files to the
+header, the GUID source and the type library that `midl.exe` makes (#268). It brings
+the system IDL files it needs, because widl cannot parse the Windows SDK's headers.
+The unit was checked with Blackmagic's DeckLink IDL, which obs-studio uses:
+
+- All 17 GUIDs in the PDB of a `decklink.dll` built with `midl.exe` have the same value.
+- All 23 interfaces found in the PDBs of both builds have the same methods, in the same
+  vtable slots, with the same argument types.
+
 ## Qualification and publication
 
 Run `uv run --group dev pytest`. Tests cover the exact Linux Forge selection,
