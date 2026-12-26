@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "default_channel": "latest",
+  "channels": {
+    "latest": {
+      "rust": {
+        "channel": "1.101.0",
+        "msrv_train": "1.101",
+        "manifest_date": "2026-12-24",
+        "manifest_sha256": "b750ac42a1da37e4f7cb272b27926dccfd7832a5c502ec5706a4bb9c6e1f441f"
+      },
+      "dylint_bundle": "6.6.0-nightly-2026-11-13",
+      "tools": {
+        "cargo_nextest": "0.9.140",
+        "cargo_chef": "0.1.73"
+      },
+      "status": "active",
+      "description": "Default floating channel targeting Rust 1.101.x with Dylint 6.6.0 (nightly-2026-11-13)."
+    },
+    "floating": {
+      "rust": {
+        "channel": "1.100.1",
+        "msrv_train": "1.100",
+        "manifest_date": "2026-11-27",
+        "manifest_sha256": "5b7037aed7436905b9c8ebc5af92554df9e045408a294a8f08f216ff7687d273"
+      },
+      "dylint_bundle": "6.6.0-nightly-2026-11-13",
+      "tools": {
+        "cargo_nextest": "0.9.140",
+        "cargo_chef": "0.1.73"
+      },
+      "status": "active",
+      "description": "Stable fleet floating channel seeded at Rust 1.100.1 with Dylint 6.6.0 (nightly-2026-11-13)."
+    },
+    "canary": {
+      "rust": {
+        "channel": "1.101.0",
+        "msrv_train": "1.101",
+        "manifest_date": "2026-12-24",
+        "manifest_sha256": "b750ac42a1da37e4f7cb272b27926dccfd7832a5c502ec5706a4bb9c6e1f441f"
+      },
+      "dylint_bundle": "6.6.0-nightly-2026-11-13",
+      "tools": {
+        "cargo_nextest": "0.9.140",
+        "cargo_chef": "0.1.73"
+      },
+      "status": "canary",
+      "description": "Canary channel validating Rust 1.101.0 with Dylint 6.6.0 (nightly-2026-11-13) ahead of floating promotion."
+    },
+    "1.101": {
+      "rust": {
+        "channel": "1.101.0",
+        "msrv_train": "1.101",
+        "manifest_date": "2026-12-24",
+        "manifest_sha256": "b750ac42a1da37e4f7cb272b27926dccfd7832a5c502ec5706a4bb9c6e1f441f"
+      },
+      "dylint_bundle": "6.6.0-nightly-2026-11-13",
+      "tools": {
+        "cargo_nextest": "0.9.140",
+        "cargo_chef": "0.1.73"
+      },
+      "status": "active",
+      "description": "Rust 1.101.x train channel backed by Dylint 6.6.0 (nightly-2026-11-13)."
+    },
+    "1.98": {
+      "rust": {
+        "channel": "1.98.1",
+        "msrv_train": "1.98",
+        "manifest_date": "2026-09-03",
+        "manifest_sha256": "a7c8774a5fd8441c997d94c029776cbc5eb111e9d72ab5d256fa69866644347e"
+      },
+      "dylint_bundle": "6.0.3-nightly-2026-05-28",
+      "tools": {
+        "cargo_nextest": "0.9.140",
+        "cargo_chef": "0.1.73"
+      },
+      "status": "compatibility",
+      "description": "Legacy compatibility channel for repos still pinned to Rust 1.98.x and Dylint 6.0.3."
+    }
+  },
+  "dylint_bundles": {
+    "6.6.0-nightly-2026-11-13": {
+      "cargo_dylint_version": "6.6.0",
+      "dylint_link_version": "6.6.0",
+      "dylint_linting_version": "6.6.0",
+      "dylint_testing_version": "6.6.0",
+      "nightly": "nightly-2026-11-13",
+      "rustc_release": "1.102.0-nightly",
+      "rustc_commit_hash": "8eb778d04094d3af4b26580cab327e0413eb1e02",
+      "min_supported_rust_train": "1.98",
+      "max_supported_rust_train": "1.102",
+      "status": "active"
+    },
+    "6.2.0-nightly-2026-08-15": {
+      "cargo_dylint_version": "6.2.0",
+      "dylint_link_version": "6.2.0",
+      "dylint_linting_version": "6.2.0",
+      "dylint_testing_version": "6.2.0",
+      "nightly": "nightly-2026-08-15",
+      "rustc_release": "1.99.0-nightly",
+      "rustc_commit_hash": "d453bdd8f092d099bc336f0bda4163f809ad18e0",
+      "min_supported_rust_train": "1.98",
+      "max_supported_rust_train": "1.99",
+      "status": "supported"
+    },
+    "6.0.3-nightly-2026-05-28": {
+      "cargo_dylint_version": "6.0.3",
+      "dylint_link_version": "6.0.3",
+      "dylint_linting_version": "6.0.3",
+      "dylint_testing_version": "6.0.3",
+      "nightly": "nightly-2026-05-28",
+      "rustc_release": "1.98.0-nightly",
+      "rustc_commit_hash": "57d06900fd7d9ee06d3a7f323bb77f17ab3cfaf8",
+      "min_supported_rust_train": "1.98",
+      "max_supported_rust_train": "1.98",
+      "status": "legacy"
+    }
+  }
+}

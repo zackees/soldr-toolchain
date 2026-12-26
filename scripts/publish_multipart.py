@@ -90,6 +90,9 @@ _EXTERNAL_POLICY = _external_policy(
     json.loads((Path(__file__).resolve().parents[1] / _EXTERNAL_INVENTORY).read_text(encoding="utf-8"))
 )
 _PAGES_ORIGIN = "https://zackees.github.io/soldr-toolchain"
+_CONTENT_ADDRESSED_METADATA = frozenset(
+    {"rust-nightly-versions.v1.json", "toolchain-channels.v1.json"}
+)
 _LFS_SIGNATURE = b"version https://git-lfs.github.com/spec/v1\n"
 _PUBLIC_DATA_REF = re.compile(r"^public-[ab]$")
 
@@ -720,12 +723,13 @@ def build_publication(
             _EXTERNAL_INVENTORY,
         }:
             continue
-        # An unlisted map is staged one deployment before its catalogue
-        # promotion. Reserializing it would invalidate the URL digest.
-        if rel.parts[:1] == ("sha256",) and rel.name == "rust-nightly-versions.v1.json":
+        # Unlisted content-addressed metadata is staged one deployment before
+        # its catalogue promotion. Reserializing it would invalidate the URL
+        # digest.
+        if rel.parts[:1] == ("sha256",) and rel.name in _CONTENT_ADDRESSED_METADATA:
             payload = source.read_bytes()
             if len(rel.parts) != 3 or hashlib.sha256(payload).hexdigest() != rel.parts[1]:
-                raise ValueError(f"nightly map digest mismatch: {relative}")
+                raise ValueError(f"content-addressed metadata digest mismatch: {relative}")
             target = generation_root / rel
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(payload)
@@ -824,11 +828,13 @@ def build_publication(
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(payload)
 
-    schema_source = Path(__file__).resolve().parent.parent / "schemas" / "catalogue.v2.schema.json"
-    if schema_source.is_file():
-        schema_target = generation_root / "schemas" / "catalogue.v2.schema.json"
-        schema_target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(schema_source, schema_target)
+    schemas_dir = Path(__file__).resolve().parent.parent / "schemas"
+    for schema_name in ("catalogue.v2.schema.json", "toolchain-channels.v1.schema.json"):
+        schema_source = schemas_dir / schema_name
+        if schema_source.is_file():
+            schema_target = generation_root / "schemas" / schema_name
+            schema_target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(schema_source, schema_target)
 
     # Stable aliases are copied only after every immutable generation file is complete.
     for source in generation_root.rglob("*"):
