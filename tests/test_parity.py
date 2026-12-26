@@ -41,6 +41,7 @@ from pathlib import Path
 
 from scripts import build_asset_index as bai
 from scripts import build_manifest as bm
+from scripts import build_toolchain_channels as btc
 from scripts.generation_reader import load_verified_generation
 from manifest_json import (
     ChannelNotFoundError,
@@ -362,6 +363,49 @@ class V5ProducerStillWorksTest(unittest.TestCase):
             msg="build_manifest.py is supposed to emit v5; "
                 "convert_v5_to_v1.py is the v5 -> v1 projection step",
         )
+
+
+@unittest.skipIf(ASSETS_DIR is None, _SKIP_REASON)
+class ToolchainChannelsParityTest(unittest.TestCase):
+    """When assets/toolchain-channels.v1.json is present, it must validate
+    against the v1 schema, source-inventory.v1.json, and rust-nightly-versions.v1.json."""
+
+    def test_live_toolchain_channels_matches_schema_and_inventory(self) -> None:
+        channels_path = ASSETS_DIR / "toolchain-channels.v1.json"
+        if not channels_path.is_file():
+            self.skipTest("assets branch has no toolchain-channels.v1.json yet")
+        doc = json.loads(channels_path.read_text(encoding="utf-8"))
+        errors = btc.validate_document(doc, require_jsonschema=True)
+        self.assertEqual(errors, [], msg=f"schema/semantic errors: {errors}")
+
+        inventory = json.loads(
+            (ASSETS_DIR / "source-inventory.v1.json").read_text(encoding="utf-8")
+        )
+        inv_errors = btc.verify_document_against_inventory(doc, inventory)
+        self.assertEqual(inv_errors, [], msg=f"inventory errors: {inv_errors}")
+
+    def test_source_manifest_builds_cleanly_against_assets_inventory(self) -> None:
+        repo_root = Path(__file__).resolve().parents[1]
+        source = json.loads(
+            (repo_root / "toolchain-channels.source.json").read_text(encoding="utf-8")
+        )
+        inventory = json.loads(
+            (ASSETS_DIR / "source-inventory.v1.json").read_text(encoding="utf-8")
+        )
+        nightly_path = ASSETS_DIR / "rust-nightly-versions.v1.json"
+        nightlies = (
+            json.loads(nightly_path.read_text(encoding="utf-8"))
+            if nightly_path.is_file()
+            else None
+        )
+        doc = btc.build_channels_document(
+            source,
+            inventory=inventory,
+            nightly_versions=nightlies,
+            assets_dir=ASSETS_DIR,
+            verify_rust_manifests=False,
+        )
+        self.assertEqual(btc.validate_document(doc, require_jsonschema=True), [])
 
 
 @unittest.skipIf(PUBLIC_DIR is None, _PUBLIC_SKIP_REASON)

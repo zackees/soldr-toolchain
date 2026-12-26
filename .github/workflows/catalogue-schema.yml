@@ -45,8 +45,10 @@ jobs:
         # Curated entries (soldr-toolchain#msvc) use the same top-level
         # shape as catalogue.v1.json, so the same validator + schema apply.
         run: uv run --group dev python -m scripts.validate_catalogue external-entries.v1.json
+      - name: Validate examples/toolchain-channels.v1.json
+        run: uv run --group dev python -m scripts.build_toolchain_channels --validate examples/toolchain-channels.v1.json --require-jsonschema
       - name: Schema is itself parseable JSON
-        run: python -c "import json,sys; json.load(open('schemas/catalogue.v1.schema.json'))"
+        run: python -c "import json; json.load(open('schemas/catalogue.v1.schema.json')); json.load(open('schemas/toolchain-channels.v1.schema.json'))"
       # Re-validate the live catalogue document on the `assets`
       # branch on every PR. Catches the case where a producer change
       # on `main` would have emitted an invalid document, even when
@@ -64,4 +66,11 @@ jobs:
             uv run --group dev python -m scripts.validate_catalogue assets-checkout/catalogue.v1.json
           else
             echo "assets branch has no catalogue.v1.json yet — skipping"
+          fi
+      - name: Validate assets/toolchain-channels.v1.json (if present)
+        run: |
+          if [ -f assets-checkout/toolchain-channels.v1.json ]; then
+            uv run --group dev python -m scripts.build_toolchain_channels --validate assets-checkout/toolchain-channels.v1.json --require-jsonschema
+          else
+            echo "assets branch has no toolchain-channels.v1.json yet — skipping"
           fi

@@ -166,6 +166,21 @@ jobs:
               --backfill-start 2025-12-06 \
               --max-backfill-checks 8
 
+      - name: Refresh toolchain channels manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 main/scripts/build_toolchain_channels.py \
+              --source main/toolchain-channels.source.json \
+              --source-inventory assets/source-inventory.v1.json \
+              --nightly-versions assets/rust-nightly-versions.v1.json \
+              --assets-dir assets \
+              --output assets/toolchain-channels.v1.json \
+              --catalogue assets/catalogue.v1.json \
+              --previous-catalogue "$RUNNER_TEMP/previous-catalogue.v1.json" \
+              --verify-rust-manifests \
+              --allow-bootstrap
+
       - name: Build index.html landing page
         shell: bash
         run: |
