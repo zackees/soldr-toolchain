@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T08:31:15Z",
+  "generated_at": "2026-12-26T06:39:00Z",
   "origin": "https://zackees.github.io/soldr-toolchain/catalogue.v1.json",
   "entries": [
     {
@@ -8,8 +8,8 @@
       "repo": "soldr-toolchain",
       "tag": "assets",
       "asset": "rust-nightly-versions.v1.json",
-      "url": "https://zackees.github.io/soldr-toolchain/sha256/dbf5f227430e32b2263f63b7dd1dfe89fd6b5f3107d8ebf8ef462c0e8642a4da/rust-nightly-versions.v1.json",
-      "sha256": "dbf5f227430e32b2263f63b7dd1dfe89fd6b5f3107d8ebf8ef462c0e8642a4da"
+      "url": "https://zackees.github.io/soldr-toolchain/sha256/c40df432ed4c67d43aaa450d0afcf4929fcdfdfd70069acee4f69afa3ef3f41b/rust-nightly-versions.v1.json",
+      "sha256": "c40df432ed4c67d43aaa450d0afcf4929fcdfdfd70069acee4f69afa3ef3f41b"
     },
     {
       "owner": "zackees",
@@ -18,30 +18,6 @@
       "asset": "bundle.tar.zst",
       "url": "https://api.github.com/repos/zackees/soldr-toolchain-private/releases/assets/505002676",
       "sha256": "932d9e36cbad6243b6ca9e50332b258f7efeb086d2f21c80447738064418c714"
-    },
-    {
-      "owner": "zackees",
-      "repo": "soldr-toolchain",
-      "tag": "assets",
-      "asset": "bundle.tar.zst",
-      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/compiler-rt/21.1.5/darwin-x64/bundle.tar.zst",
-      "sha256": "ce1534eeebbd9e710d675235e9917745ef672f19d1ace052d7abbaee5982b8fa"
-    },
-    {
-      "owner": "zackees",
-      "repo": "soldr-toolchain",
-      "tag": "assets",
-      "asset": "bundle.tar.zst",
-      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/widl/13.0.0/linux-x64-gnu/bundle.tar.zst",
-      "sha256": "42d6add4ff16670b460e26521d1d828bbdbbfff5cfe6d8088870a13df7f20b34"
-    },
-    {
-      "owner": "zackees",
-      "repo": "soldr-toolchain",
-      "tag": "assets",
-      "asset": "bundle.tar.zst",
-      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/libdmg-hfsplus/20261207-fa1f1561/linux-x64-gnu/bundle.tar.zst",
-      "sha256": "14c89502c87a2f9b426a07ad9dd3ff23d373f26e0932a394030506c965736f21"
     }
   ]
 }
