@@ -64,6 +64,5 @@ class AlsaLinuxX64(ConanFile):
             "*",
             src=Path(self.build_folder, "package").as_posix(),
             dst=self.package_folder,
-            symlinks=True,
         )
         copy(self, "meta.json", src=self.build_folder, dst=self.package_folder)
