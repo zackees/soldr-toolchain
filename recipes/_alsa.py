@@ -80,24 +80,35 @@ _RPATH_RE = re.compile(r"\((?:RPATH|RUNPATH)\)\s+Library (?:rpath|runpath): \[([
 _GLIBC_RE = re.compile(r"GLIBC_(\d+)\.(\d+)")
 
 
-def docker_command(shape: str, build_root: Path, *, uid_gid: str) -> list[str]:
-    image = MANYLINUX2014_IMAGES.get(shape)
-    if image is None:
-        raise ValueError(f"alsa does not support {shape}")
-    script = " && ".join(
+def in_manylinux2014(env: dict[str, str] | None = None) -> bool:
+    """True when already executing inside Forge's manylinux2014 glibc-2.17 container."""
+    environ = os.environ if env is None else env
+    return environ.get("FORGE_IN_CONTAINER", "").lower() == "true" or environ.get(
+        "AUDITWHEEL_PLAT", ""
+    ).startswith("manylinux2014")
+
+
+def build_script(work_dir: str) -> str:
+    return " && ".join(
         [
-            f"cd /work/src/alsa-lib-{ALSA_LIB_VERSION}",
+            f"cd {work_dir}/src/alsa-lib-{ALSA_LIB_VERSION}",
             "./configure --prefix=/usr --libdir=/usr/lib"
             " --enable-shared --disable-static --disable-python"
             " --with-configdir=/usr/share/alsa --with-plugindir=/usr/lib/alsa-lib"
             " CFLAGS='-O2 -fPIC'",
             'make -j"$(nproc)"',
-            "make -C include install DESTDIR=/work/stage",
-            "make -C src install-libLTLIBRARIES DESTDIR=/work/stage",
-            f"patchelf --remove-rpath /work/stage/usr/lib/{LIB_FILE}",
-            f"strip --strip-unneeded /work/stage/usr/lib/{LIB_FILE}",
+            f"make -C include install DESTDIR={work_dir}/stage",
+            f"make -C src install-libLTLIBRARIES DESTDIR={work_dir}/stage",
+            f"patchelf --remove-rpath {work_dir}/stage/usr/lib/{LIB_FILE}",
+            f"strip --strip-unneeded {work_dir}/stage/usr/lib/{LIB_FILE}",
         ]
     )
+
+
+def docker_command(shape: str, build_root: Path, *, uid_gid: str) -> list[str]:
+    image = MANYLINUX2014_IMAGES.get(shape)
+    if image is None:
+        raise ValueError(f"alsa does not support {shape}")
     return [
         "docker",
         "run",
@@ -109,7 +120,7 @@ def docker_command(shape: str, build_root: Path, *, uid_gid: str) -> list[str]:
         image,
         "bash",
         "-ec",
-        script,
+        build_script("/work"),
     ]
 
 
@@ -233,8 +244,6 @@ def build_bundle(*, version: str, shape: str, build_folder: Path, output) -> dic
         raise ValueError(f"unsupported version {version}; supported: {PINNED_VERSIONS}")
     if shape not in MANYLINUX2014_IMAGES:
         raise ValueError(f"unsupported shape {shape}")
-    if not shutil.which("docker"):
-        raise RuntimeError("Docker is required to build against glibc 2.17")
 
     work = Path(build_folder).resolve()
     src = work / "src"
@@ -251,11 +260,17 @@ def build_bundle(*, version: str, shape: str, build_folder: Path, output) -> dic
     with tarfile.open(archive, "r:bz2") as tf:
         tf.extractall(src)
 
-    output.info(f"building alsa-lib {ALSA_LIB_VERSION} for {shape} inside manylinux2014")
-    subprocess.run(
-        docker_command(shape, work, uid_gid=f"{os.getuid()}:{os.getgid()}"),
-        check=True,
-    )
+    if in_manylinux2014():
+        output.info(f"building alsa-lib {ALSA_LIB_VERSION} for {shape} directly inside manylinux2014")
+        subprocess.run(["bash", "-ec", build_script(str(work))], check=True)
+    else:
+        if not shutil.which("docker"):
+            raise RuntimeError("Docker is required to build against glibc 2.17 outside manylinux2014")
+        output.info(f"building alsa-lib {ALSA_LIB_VERSION} for {shape} inside manylinux2014")
+        subprocess.run(
+            docker_command(shape, work, uid_gid=f"{os.getuid()}:{os.getgid()}"),
+            check=True,
+        )
 
     shutil.copytree(stage / "usr" / "include", package / "include")
     lib_dst = package / "lib"

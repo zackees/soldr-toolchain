@@ -135,40 +135,52 @@ _RPATH_RE = re.compile(r"\((?:RPATH|RUNPATH)\)\s+Library (?:rpath|runpath): \[([
 _GLIBC_RE = re.compile(r"GLIBC_(\d+)\.(\d+)")
 
 
-def docker_command(shape: str, build_root: Path, *, uid_gid: str) -> list[str]:
-    image = MANYLINUX2014_IMAGES.get(shape)
-    if image is None:
-        raise ValueError(f"xcb does not support {shape}")
-    script = " && ".join(
+def in_manylinux2014(env: dict[str, str] | None = None) -> bool:
+    """True when already executing inside Forge's manylinux2014 glibc-2.17 container."""
+    environ = os.environ if env is None else env
+    return environ.get("FORGE_IN_CONTAINER", "").lower() == "true" or environ.get(
+        "AUDITWHEEL_PLAT", ""
+    ).startswith("manylinux2014")
+
+
+def build_script(work_dir: str) -> str:
+    stage = f"{work_dir}/stage"
+    return " && ".join(
         [
-            "export PKG_CONFIG_PATH=/work/stage/lib/pkgconfig:/work/stage/share/pkgconfig",
-            "export CPPFLAGS='-I/work/stage/include'",
-            "export LDFLAGS='-L/work/stage/lib -Wl,-rpath-link,/work/stage/lib'",
+            f"export PKG_CONFIG_PATH={stage}/lib/pkgconfig:{stage}/share/pkgconfig",
+            f"export CPPFLAGS='-I{stage}/include'",
+            f"export LDFLAGS='-L{stage}/lib -Wl,-rpath-link,{stage}/lib'",
             "export CFLAGS='-O2 -fPIC'",
             "export PYTHON=/opt/python/cp312-cp312/bin/python3",
-            f"cd /work/src/xorgproto-{XORGPROTO_VERSION}",
-            "./configure --prefix=/work/stage --datadir=/work/stage/lib",
+            f"cd {work_dir}/src/xorgproto-{XORGPROTO_VERSION}",
+            f"./configure --prefix={stage} --datadir={stage}/lib",
             'make -j"$(nproc)" && make install',
-            f"cd /work/src/libXau-{LIBXAU_VERSION}",
-            "./configure --prefix=/work/stage --libdir=/work/stage/lib"
+            f"cd {work_dir}/src/libXau-{LIBXAU_VERSION}",
+            f"./configure --prefix={stage} --libdir={stage}/lib"
             " --enable-shared --disable-static",
             'make -j"$(nproc)" && make install',
-            f"cd /work/src/libXdmcp-{LIBXDMCP_VERSION}",
-            "./configure --prefix=/work/stage --libdir=/work/stage/lib"
+            f"cd {work_dir}/src/libXdmcp-{LIBXDMCP_VERSION}",
+            f"./configure --prefix={stage} --libdir={stage}/lib"
             " --enable-shared --disable-static --disable-docs",
             'make -j"$(nproc)" && make install',
-            f"cd /work/src/xcb-proto-{XCB_PROTO_VERSION}",
-            "./configure --prefix=/work/stage --datadir=/work/stage/lib",
+            f"cd {work_dir}/src/xcb-proto-{XCB_PROTO_VERSION}",
+            f"./configure --prefix={stage} --datadir={stage}/lib",
             'make -j"$(nproc)" && make install',
-            f"cd /work/src/libxcb-{LIBXCB_VERSION}",
-            "./configure --prefix=/work/stage --libdir=/work/stage/lib"
+            f"cd {work_dir}/src/libxcb-{LIBXCB_VERSION}",
+            f"./configure --prefix={stage} --libdir={stage}/lib"
             " --enable-shared --disable-static --disable-devel-docs --without-doxygen",
             'make -j"$(nproc)" && make install',
-            "for f in /work/stage/lib/*.so.*; do"
+            f"for f in {stage}/lib/*.so.*; do"
             ' [ -f "$f" ] && [ ! -L "$f" ] && patchelf --remove-rpath "$f" && strip --strip-unneeded "$f";'
             " done",
         ]
     )
+
+
+def docker_command(shape: str, build_root: Path, *, uid_gid: str) -> list[str]:
+    image = MANYLINUX2014_IMAGES.get(shape)
+    if image is None:
+        raise ValueError(f"xcb does not support {shape}")
     return [
         "docker",
         "run",
@@ -180,7 +192,7 @@ def docker_command(shape: str, build_root: Path, *, uid_gid: str) -> list[str]:
         image,
         "bash",
         "-ec",
-        script,
+        build_script("/work"),
     ]
 
 
@@ -335,7 +347,7 @@ def _copy_shared_libs(stage_lib: Path, dest_lib: Path) -> None:
             shutil.copy2(entry, target)
 
 
-def _copy_pkg_config(stage: Path, dest_lib: Path) -> None:
+def _copy_pkg_config(stage: Path, dest_lib: Path, *, stage_prefix: str) -> None:
     pc_dst = dest_lib / "pkgconfig"
     pc_dst.mkdir(parents=True, exist_ok=True)
     for src_dir in (stage / "lib" / "pkgconfig", stage / "share" / "pkgconfig"):
@@ -347,7 +359,7 @@ def _copy_pkg_config(stage: Path, dest_lib: Path) -> None:
                 continue
             text = pc_file.read_text(encoding="utf-8")
             (pc_dst / pc_file.name).write_text(
-                relocate_pkg_config_text(text), encoding="utf-8"
+                relocate_pkg_config_text(text, abs_prefix=stage_prefix), encoding="utf-8"
             )
 
 
@@ -356,8 +368,6 @@ def build_bundle(*, version: str, shape: str, build_folder: Path, output) -> dic
         raise ValueError(f"unsupported version {version}; supported: {PINNED_VERSIONS}")
     if shape not in MANYLINUX2014_IMAGES:
         raise ValueError(f"unsupported shape {shape}")
-    if not shutil.which("docker"):
-        raise RuntimeError("Docker is required to build against glibc 2.17")
 
     work = Path(build_folder).resolve()
     src = work / "src"
@@ -375,15 +385,23 @@ def build_bundle(*, version: str, shape: str, build_folder: Path, output) -> dic
         with tarfile.open(archive) as tf:
             tf.extractall(src)
 
-    output.info(f"building libxcb {LIBXCB_VERSION} stack for {shape} inside manylinux2014")
-    subprocess.run(
-        docker_command(shape, work, uid_gid=f"{os.getuid()}:{os.getgid()}"),
-        check=True,
-    )
+    if in_manylinux2014():
+        output.info(f"building libxcb {LIBXCB_VERSION} stack for {shape} directly inside manylinux2014")
+        subprocess.run(["bash", "-ec", build_script(str(work))], check=True)
+        stage_prefix = str(stage)
+    else:
+        if not shutil.which("docker"):
+            raise RuntimeError("Docker is required to build against glibc 2.17 outside manylinux2014")
+        output.info(f"building libxcb {LIBXCB_VERSION} stack for {shape} inside manylinux2014")
+        subprocess.run(
+            docker_command(shape, work, uid_gid=f"{os.getuid()}:{os.getgid()}"),
+            check=True,
+        )
+        stage_prefix = "/work/stage"
 
     shutil.copytree(stage / "include", package / "include")
     _copy_shared_libs(stage / "lib", package / "lib")
-    _copy_pkg_config(stage, package / "lib")
+    _copy_pkg_config(stage, package / "lib", stage_prefix=stage_prefix)
 
     for src_dir_name, license_name in (
         (f"libxcb-{LIBXCB_VERSION}", "LICENSE.libxcb"),
