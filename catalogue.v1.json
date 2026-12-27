@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T22:38:33Z",
+  "generated_at": "2026-12-27T22:39:46Z",
   "origin": "https://zackees.github.io/soldr-toolchain/catalogue.v1.json",
   "entries": [
     {
@@ -34,6 +34,14 @@
       "asset": "bundle.tar.zst",
       "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/alsa/1.2.13/linux-arm64-gnu/bundle.tar.zst",
       "sha256": "1481072f31a29f315d2826a4ba3bda1f2560bee3bbed0a1421128d88acae0958"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "bundle.tar.zst",
+      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/xcb/1.17.0/linux-x64-gnu/bundle.tar.zst",
+      "sha256": "269b5796fd347f39d705981985331bc351916c645daf3c4ce13554d18c875f7f"
     }
   ]
 }
