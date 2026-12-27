@@ -113,6 +113,15 @@ TOOL_RECIPE_NAME["libuuid"] = {
     shape: f"libuuid-{shape}" for shape in ("linux-x64-gnu", "linux-arm64-gnu")
 }
 
+# glibc 2.17 ALSA (libasound) and XCB (libxcb + xorgproto + libXau + libXdmcp)
+# sysroot overlays for the managed GNU/Linux toolchain.
+TOOL_RECIPE_NAME["alsa"] = {
+    shape: f"alsa-{shape}" for shape in ("linux-x64-gnu", "linux-arm64-gnu")
+}
+TOOL_RECIPE_NAME["xcb"] = {
+    shape: f"xcb-{shape}" for shape in ("linux-x64-gnu", "linux-arm64-gnu")
+}
+
 # zackees/soldr#3774: libxml2.so.2 + libz.so.1 for the managed LLVM lld.
 TOOL_RECIPE_NAME["llvm-host-libs"] = {
     shape: f"llvm-host-libs-{shape}" for shape in ("linux-x64-gnu", "linux-arm64-gnu")
@@ -386,6 +395,8 @@ DEFAULT_ASSET_NAME = {
     "bzip2": "bundle.tar.zst",
     "openssl": "bundle.tar.zst",
     "libuuid": "bundle.tar.zst",
+    "alsa": "bundle.tar.zst",
+    "xcb": "bundle.tar.zst",
     "llvm-host-libs": "bundle.tar.zst",
     # soldr#1010 phase 2 — new tools all ship a single bundle.tar.zst
     # per (tool, version, shape) tuple, same shape as the syslibs.
