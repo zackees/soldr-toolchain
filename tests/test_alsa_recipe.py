@@ -60,6 +60,14 @@ def test_docker_command_builds_shared_alsa_without_rpath():
         helper.docker_command("linux-x64-musl", Path("/b"), uid_gid="0:0")
 
 
+def test_detects_in_container_execution():
+    helper = _load_helper()
+    assert helper.in_manylinux2014({"FORGE_IN_CONTAINER": "true"}) is True
+    assert helper.in_manylinux2014({"AUDITWHEEL_PLAT": "manylinux2014_x86_64"}) is True
+    assert helper.in_manylinux2014({}) is False
+    assert "DESTDIR=/tmp/build/stage" in helper.build_script("/tmp/build")
+
+
 def test_pkg_config_is_relocatable():
     helper = _load_helper()
     pc = helper.render_pkg_config("1.2.13")
