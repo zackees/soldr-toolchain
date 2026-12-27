@@ -26,6 +26,8 @@ on:
           - bzip2
           - openssl
           - libuuid
+          - alsa
+          - xcb
           - llvm-host-libs
           - swift
           - compiler-rt

@@ -164,6 +164,8 @@ def main() -> int:
             "bzip2",
             "openssl",
             "libuuid",
+            "alsa",
+            "xcb",
             "llvm-host-libs",
             # blessed-build tool families (soldr#1010 phase 2-3)
             "python",
