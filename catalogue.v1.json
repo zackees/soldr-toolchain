@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T22:43:19Z",
+  "generated_at": "2026-12-28T06:49:03Z",
   "origin": "https://zackees.github.io/soldr-toolchain/catalogue.v1.json",
   "entries": [
     {
@@ -8,8 +8,16 @@
       "repo": "soldr-toolchain",
       "tag": "assets",
       "asset": "rust-nightly-versions.v1.json",
-      "url": "https://zackees.github.io/soldr-toolchain/sha256/e292c4426d6cff403cc011cdef0fcd4e8a77ba52b9db2117b702cf35bb50bfe4/rust-nightly-versions.v1.json",
-      "sha256": "e292c4426d6cff403cc011cdef0fcd4e8a77ba52b9db2117b702cf35bb50bfe4"
+      "url": "https://zackees.github.io/soldr-toolchain/sha256/461d4993ba5604d6054103e8e9541ed6088604d2b02e838fb1d0afc4886fe1af/rust-nightly-versions.v1.json",
+      "sha256": "461d4993ba5604d6054103e8e9541ed6088604d2b02e838fb1d0afc4886fe1af"
+    },
+    {
+      "owner": "zackees",
+      "repo": "soldr-toolchain",
+      "tag": "assets",
+      "asset": "toolchain-channels.v1.json",
+      "url": "https://zackees.github.io/soldr-toolchain/sha256/927cc20df729b386fc7563265f387287f72c2695563c0dd611f1e57f7632d59e/toolchain-channels.v1.json",
+      "sha256": "927cc20df729b386fc7563265f387287f72c2695563c0dd611f1e57f7632d59e"
     },
     {
       "owner": "zackees",
@@ -18,38 +26,6 @@
       "asset": "bundle.tar.zst",
       "url": "https://api.github.com/repos/zackees/soldr-toolchain-private/releases/assets/505002676",
       "sha256": "932d9e36cbad6243b6ca9e50332b258f7efeb086d2f21c80447738064418c714"
-    },
-    {
-      "owner": "zackees",
-      "repo": "soldr-toolchain",
-      "tag": "assets",
-      "asset": "bundle.tar.zst",
-      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/alsa/1.2.13/linux-x64-gnu/bundle.tar.zst",
-      "sha256": "4c9fec638d21ffe9b181de57dc0ff591cb732fa579393a8ae628b4cd004bba81"
-    },
-    {
-      "owner": "zackees",
-      "repo": "soldr-toolchain",
-      "tag": "assets",
-      "asset": "bundle.tar.zst",
-      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/alsa/1.2.13/linux-arm64-gnu/bundle.tar.zst",
-      "sha256": "1481072f31a29f315d2826a4ba3bda1f2560bee3bbed0a1421128d88acae0958"
-    },
-    {
-      "owner": "zackees",
-      "repo": "soldr-toolchain",
-      "tag": "assets",
-      "asset": "bundle.tar.zst",
-      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/xcb/1.17.0/linux-x64-gnu/bundle.tar.zst",
-      "sha256": "269b5796fd347f39d705981985331bc351916c645daf3c4ce13554d18c875f7f"
-    },
-    {
-      "owner": "zackees",
-      "repo": "soldr-toolchain",
-      "tag": "assets",
-      "asset": "bundle.tar.zst",
-      "url": "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/xcb/1.17.0/linux-arm64-gnu/bundle.tar.zst",
-      "sha256": "8b8c95ce46dfb6031c4e5cbe5bf54214045b3f5d9c86ad06838d8cf0090cb828"
     }
   ]
 }
