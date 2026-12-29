@@ -1,0 +1,269 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zackees.github.io/soldr-toolchain/schemas/toolchain-channels.v1.schema.json",
+  "title": "soldr-toolchain floating toolchain channels v1",
+  "description": "Authoritative mapping of floating and train-pinned Rust toolchain channels to verified Rust release manifests, catalogued Dylint bundles, and companion tool versions. Published as a content-addressed SHA-256-pinned asset (sha256/<digest>/toolchain-channels.v1.json) on the assets branch and indexed in catalogue.v1.json and catalogue.v2.json.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "default_channel",
+    "channels",
+    "dylint_bundles"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "description": "Hard-pinned to 1. Bump for breaking changes; consumers MUST refuse unknown versions."
+    },
+    "default_channel": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+      "description": "Default channel key in `channels` selected when a consumer does not specify a channel name."
+    },
+    "origin": {
+      "$ref": "#/$defs/https_url",
+      "description": "Optional canonical Pages URL of this document (e.g. https://zackees.github.io/soldr-toolchain/toolchain-channels.v1.json)."
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional source manifest identifier on main (e.g. toolchain-channels.source.json)."
+    },
+    "channels": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/ChannelSpec"
+      },
+      "description": "Named toolchain channels (e.g. latest, floating, canary, 1.101, 1.98)."
+    },
+    "dylint_bundles": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/bundle_id"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/DylintBundle"
+      },
+      "description": "Catalogued Dylint driver + CLI bundles keyed by `<dylint_version>-<nightly>`."
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "git_commit": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "iso_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "semver": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "rust_train": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+$"
+    },
+    "nightly_channel": {
+      "type": "string",
+      "pattern": "^nightly-\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "nightly_release": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+-nightly$"
+    },
+    "bundle_id": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+-nightly-\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "https_url": {
+      "type": "string",
+      "maxLength": 8192,
+      "pattern": "^https://[^\\s]+$"
+    },
+    "RustSpec": {
+      "type": "object",
+      "required": [
+        "channel",
+        "msrv_train",
+        "manifest_date",
+        "manifest_sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "channel": {
+          "$ref": "#/$defs/semver",
+          "description": "Exact stable Rust release version (e.g. 1.101.0)."
+        },
+        "msrv_train": {
+          "$ref": "#/$defs/rust_train",
+          "description": "Major.minor Rust release train matching `channel` (e.g. 1.101)."
+        },
+        "manifest_date": {
+          "$ref": "#/$defs/iso_date",
+          "description": "Top-level `date` declared in static.rust-lang.org's channel-rust-<channel>.toml."
+        },
+        "manifest_sha256": {
+          "$ref": "#/$defs/sha256",
+          "description": "Lowercase hex SHA-256 of static.rust-lang.org/dist/channel-rust-<channel>.toml."
+        },
+        "manifest_url": {
+          "$ref": "#/$defs/https_url",
+          "description": "Optional canonical Rust dist manifest URL."
+        }
+      }
+    },
+    "ToolsSpec": {
+      "type": "object",
+      "required": [
+        "cargo_nextest",
+        "cargo_chef"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "cargo_nextest": {
+          "$ref": "#/$defs/semver",
+          "description": "Catalogued cargo-nextest version."
+        },
+        "cargo_chef": {
+          "$ref": "#/$defs/semver",
+          "description": "Catalogued cargo-chef version."
+        }
+      }
+    },
+    "ChannelSpec": {
+      "type": "object",
+      "required": [
+        "rust",
+        "dylint_bundle",
+        "tools"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "rust": {
+          "$ref": "#/$defs/RustSpec"
+        },
+        "dylint_bundle": {
+          "$ref": "#/$defs/bundle_id",
+          "description": "Key in top-level `dylint_bundles`."
+        },
+        "tools": {
+          "$ref": "#/$defs/ToolsSpec"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "canary",
+            "compatibility",
+            "deprecated"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "DriverAsset": {
+      "type": "object",
+      "required": [
+        "target",
+        "asset",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Rust host target triple (e.g. x86_64-unknown-linux-gnu)."
+        },
+        "asset": {
+          "type": "string",
+          "pattern": "^dylint-driver-[0-9]+\\.[0-9]+\\.[0-9]+-nightly-\\d{4}-\\d{2}-\\d{2}-[A-Za-z0-9._-]+\\.tar\\.gz$",
+          "description": "Catalogued archive filename matching the entry in catalogue.v1.json / catalogue.v2.json."
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256",
+          "description": "Lowercase hex SHA-256 of the catalogued dylint-driver archive."
+        }
+      }
+    },
+    "DriverAssetsMap": {
+      "type": "object",
+      "required": [
+        "linux-x64-gnu",
+        "linux-arm64-gnu",
+        "linux-x64-musl",
+        "linux-arm64-musl",
+        "darwin-x64",
+        "darwin-arm64",
+        "windows-x64-msvc",
+        "windows-arm64-msvc"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "linux-x64-gnu": { "$ref": "#/$defs/DriverAsset" },
+        "linux-arm64-gnu": { "$ref": "#/$defs/DriverAsset" },
+        "linux-x64-musl": { "$ref": "#/$defs/DriverAsset" },
+        "linux-arm64-musl": { "$ref": "#/$defs/DriverAsset" },
+        "darwin-x64": { "$ref": "#/$defs/DriverAsset" },
+        "darwin-arm64": { "$ref": "#/$defs/DriverAsset" },
+        "windows-x64-msvc": { "$ref": "#/$defs/DriverAsset" },
+        "windows-arm64-msvc": { "$ref": "#/$defs/DriverAsset" }
+      }
+    },
+    "DylintBundle": {
+      "type": "object",
+      "required": [
+        "cargo_dylint_version",
+        "dylint_link_version",
+        "dylint_linting_version",
+        "dylint_testing_version",
+        "nightly",
+        "rustc_release",
+        "rustc_commit_hash",
+        "min_supported_rust_train",
+        "max_supported_rust_train",
+        "status",
+        "driver_assets"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "cargo_dylint_version": { "$ref": "#/$defs/semver" },
+        "dylint_link_version": { "$ref": "#/$defs/semver" },
+        "dylint_linting_version": { "$ref": "#/$defs/semver" },
+        "dylint_testing_version": { "$ref": "#/$defs/semver" },
+        "nightly": { "$ref": "#/$defs/nightly_channel" },
+        "rustc_release": { "$ref": "#/$defs/nightly_release" },
+        "rustc_commit_hash": { "$ref": "#/$defs/git_commit" },
+        "min_supported_rust_train": { "$ref": "#/$defs/rust_train" },
+        "max_supported_rust_train": { "$ref": "#/$defs/rust_train" },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "supported",
+            "legacy",
+            "deprecated"
+          ]
+        },
+        "driver_assets": {
+          "$ref": "#/$defs/DriverAssetsMap"
+        }
+      }
+    }
+  }
+}
