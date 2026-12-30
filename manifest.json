@@ -46,9 +46,9 @@
     "cargo-nextest": {
       "descriptor": {
         "url": "cargo-nextest/manifest.json",
-        "size_bytes": 198877,
+        "size_bytes": 199366,
         "media_type": "application/vnd.manifest.v1+json",
-        "sha256": "45f70b23c039b1ae50c40d56956d01e4415664141599b47a1e8b653f7069d441"
+        "sha256": "4d283fb47009dc0e8cc60811cae6156bd26360c8f86d191511715e2ffe27155e"
       },
       "summary": "nextest-rs/nextest",
       "kind_hint": "tool"
