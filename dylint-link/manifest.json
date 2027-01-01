@@ -421,6 +421,145 @@
         "repo_url": "https://github.com/trailofbits/dylint",
         "ref": "181d810680137a1831802e78f7c89adde408de36"
       }
+    },
+    {
+      "schema_version": 1,
+      "version": "v6.8.0",
+      "published_at": "",
+      "min_client_version": 2,
+      "platforms": [
+        {
+          "platform": {
+            "os": "darwin",
+            "arch": "aarch64"
+          },
+          "asset": {
+            "filename": "dylint-link-6.8.0-aarch64-apple-darwin.tar.gz",
+            "size_bytes": 1027018,
+            "sha256": "23d798cdf7435f13066dd30c7fd42de0b1fc9a864227d839340b84a5615702fc",
+            "urls": [
+              "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/dylint-link/v6.8.0/darwin-aarch64/dylint-link-6.8.0-aarch64-apple-darwin.tar.gz",
+              "https://raw.githubusercontent.com/zackees/soldr-toolchain/assets/dylint-link/v6.8.0/darwin-aarch64/dylint-link-6.8.0-aarch64-apple-darwin.tar.gz"
+            ]
+          }
+        },
+        {
+          "platform": {
+            "os": "darwin",
+            "arch": "x86_64"
+          },
+          "asset": {
+            "filename": "dylint-link-6.8.0-x86_64-apple-darwin.tar.gz",
+            "size_bytes": 1077966,
+            "sha256": "c1f686b3de7da3d77ac15044d3318d1b40aaca1cfb0bbfa57d1c14e33bae711f",
+            "urls": [
+              "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/dylint-link/v6.8.0/darwin-x86_64/dylint-link-6.8.0-x86_64-apple-darwin.tar.gz",
+              "https://raw.githubusercontent.com/zackees/soldr-toolchain/assets/dylint-link/v6.8.0/darwin-x86_64/dylint-link-6.8.0-x86_64-apple-darwin.tar.gz"
+            ]
+          }
+        },
+        {
+          "platform": {
+            "os": "linux",
+            "arch": "aarch64",
+            "libc": "glibc"
+          },
+          "asset": {
+            "filename": "dylint-link-6.8.0-aarch64-unknown-linux-gnu.tar.gz",
+            "size_bytes": 1150340,
+            "sha256": "340a976b1465659b58102df60ba3d2ed6eeae441ba214b0a324f6c9946627971",
+            "urls": [
+              "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/dylint-link/v6.8.0/linux-aarch64-glibc/dylint-link-6.8.0-aarch64-unknown-linux-gnu.tar.gz",
+              "https://raw.githubusercontent.com/zackees/soldr-toolchain/assets/dylint-link/v6.8.0/linux-aarch64-glibc/dylint-link-6.8.0-aarch64-unknown-linux-gnu.tar.gz"
+            ]
+          }
+        },
+        {
+          "platform": {
+            "os": "linux",
+            "arch": "aarch64",
+            "libc": "musl"
+          },
+          "asset": {
+            "filename": "dylint-link-6.8.0-aarch64-unknown-linux-musl.tar.gz",
+            "size_bytes": 1172445,
+            "sha256": "dcadc5fa30e978393b8a0145f7d73ce1d86d5e99a4254aa223f93319b4723051",
+            "urls": [
+              "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/dylint-link/v6.8.0/linux-aarch64-musl/dylint-link-6.8.0-aarch64-unknown-linux-musl.tar.gz",
+              "https://raw.githubusercontent.com/zackees/soldr-toolchain/assets/dylint-link/v6.8.0/linux-aarch64-musl/dylint-link-6.8.0-aarch64-unknown-linux-musl.tar.gz"
+            ]
+          }
+        },
+        {
+          "platform": {
+            "os": "linux",
+            "arch": "x86_64",
+            "libc": "glibc"
+          },
+          "asset": {
+            "filename": "dylint-link-6.8.0-x86_64-unknown-linux-gnu.tar.gz",
+            "size_bytes": 1206821,
+            "sha256": "e3e6c0f6d6d30309fe2be9c9357da1f0b302eebeab71e09dde16ff33dcac6f29",
+            "urls": [
+              "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/dylint-link/v6.8.0/linux-x86_64-glibc/dylint-link-6.8.0-x86_64-unknown-linux-gnu.tar.gz",
+              "https://raw.githubusercontent.com/zackees/soldr-toolchain/assets/dylint-link/v6.8.0/linux-x86_64-glibc/dylint-link-6.8.0-x86_64-unknown-linux-gnu.tar.gz"
+            ]
+          }
+        },
+        {
+          "platform": {
+            "os": "linux",
+            "arch": "x86_64",
+            "libc": "musl"
+          },
+          "asset": {
+            "filename": "dylint-link-6.8.0-x86_64-unknown-linux-musl.tar.gz",
+            "size_bytes": 1263646,
+            "sha256": "7af2f49de7d1d52c946160cc41b33a614b35d1f55bfd77e24a9391b7e9cad5e2",
+            "urls": [
+              "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/dylint-link/v6.8.0/linux-x86_64-musl/dylint-link-6.8.0-x86_64-unknown-linux-musl.tar.gz",
+              "https://raw.githubusercontent.com/zackees/soldr-toolchain/assets/dylint-link/v6.8.0/linux-x86_64-musl/dylint-link-6.8.0-x86_64-unknown-linux-musl.tar.gz"
+            ]
+          }
+        },
+        {
+          "platform": {
+            "os": "windows",
+            "arch": "aarch64",
+            "abi": "msvc"
+          },
+          "asset": {
+            "filename": "dylint-link-6.8.0-aarch64-pc-windows-msvc.tar.gz",
+            "size_bytes": 1432307,
+            "sha256": "b6a13c2a0c2f0316d114df345ee4bae848148de0c404a4c5b33138c7285eaace",
+            "urls": [
+              "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/dylint-link/v6.8.0/windows-aarch64-msvc/dylint-link-6.8.0-aarch64-pc-windows-msvc.tar.gz",
+              "https://raw.githubusercontent.com/zackees/soldr-toolchain/assets/dylint-link/v6.8.0/windows-aarch64-msvc/dylint-link-6.8.0-aarch64-pc-windows-msvc.tar.gz"
+            ]
+          }
+        },
+        {
+          "platform": {
+            "os": "windows",
+            "arch": "x86_64",
+            "abi": "msvc"
+          },
+          "asset": {
+            "filename": "dylint-link-6.8.0-x86_64-pc-windows-msvc.tar.gz",
+            "size_bytes": 1522394,
+            "sha256": "3c7b4d5790bf75363f29b360cfa43aa1e629014e7672cd8aadaeb347f6dfdd1c",
+            "urls": [
+              "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/dylint-link/v6.8.0/windows-x86_64-msvc/dylint-link-6.8.0-x86_64-pc-windows-msvc.tar.gz",
+              "https://raw.githubusercontent.com/zackees/soldr-toolchain/assets/dylint-link/v6.8.0/windows-x86_64-msvc/dylint-link-6.8.0-x86_64-pc-windows-msvc.tar.gz"
+            ]
+          }
+        }
+      ],
+      "source": {
+        "vcs": "git",
+        "repo_url": "https://github.com/trailofbits/dylint",
+        "ref": "d267fbd95187ee87e9e66794fa6c1ce58428b373"
+      }
     }
   ]
 }
