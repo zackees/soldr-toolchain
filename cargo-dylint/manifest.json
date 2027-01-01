@@ -421,6 +421,145 @@
         "repo_url": "https://github.com/trailofbits/dylint",
         "ref": "181d810680137a1831802e78f7c89adde408de36"
       }
+    },
+    {
+      "schema_version": 1,
+      "version": "v6.8.0",
+      "published_at": "",
+      "min_client_version": 2,
+      "platforms": [
+        {
+          "platform": {
+            "os": "darwin",
+            "arch": "aarch64"
+          },
+          "asset": {
+            "filename": "cargo-dylint-6.8.0-aarch64-apple-darwin.tar.gz",
+            "size_bytes": 3207187,
+            "sha256": "7cf501c35f700f2fae8ac4ff3f9ce7bb378975e7875162e719942fb5aecfad30",
+            "urls": [
+              "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/cargo-dylint/v6.8.0/darwin-aarch64/cargo-dylint-6.8.0-aarch64-apple-darwin.tar.gz",
+              "https://raw.githubusercontent.com/zackees/soldr-toolchain/assets/cargo-dylint/v6.8.0/darwin-aarch64/cargo-dylint-6.8.0-aarch64-apple-darwin.tar.gz"
+            ]
+          }
+        },
+        {
+          "platform": {
+            "os": "darwin",
+            "arch": "x86_64"
+          },
+          "asset": {
+            "filename": "cargo-dylint-6.8.0-x86_64-apple-darwin.tar.gz",
+            "size_bytes": 3340409,
+            "sha256": "9b64ce856e4ea814e1b8431af0ff8ecfbdc28dbfdf9fa3b35a048e474883a540",
+            "urls": [
+              "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/cargo-dylint/v6.8.0/darwin-x86_64/cargo-dylint-6.8.0-x86_64-apple-darwin.tar.gz",
+              "https://raw.githubusercontent.com/zackees/soldr-toolchain/assets/cargo-dylint/v6.8.0/darwin-x86_64/cargo-dylint-6.8.0-x86_64-apple-darwin.tar.gz"
+            ]
+          }
+        },
+        {
+          "platform": {
+            "os": "linux",
+            "arch": "aarch64",
+            "libc": "glibc"
+          },
+          "asset": {
+            "filename": "cargo-dylint-6.8.0-aarch64-unknown-linux-gnu.tar.gz",
+            "size_bytes": 3566125,
+            "sha256": "59571c94e4ef322260cb6ef0a37133da5dc31335badc10d98899beb781d2894d",
+            "urls": [
+              "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/cargo-dylint/v6.8.0/linux-aarch64-glibc/cargo-dylint-6.8.0-aarch64-unknown-linux-gnu.tar.gz",
+              "https://raw.githubusercontent.com/zackees/soldr-toolchain/assets/cargo-dylint/v6.8.0/linux-aarch64-glibc/cargo-dylint-6.8.0-aarch64-unknown-linux-gnu.tar.gz"
+            ]
+          }
+        },
+        {
+          "platform": {
+            "os": "linux",
+            "arch": "aarch64",
+            "libc": "musl"
+          },
+          "asset": {
+            "filename": "cargo-dylint-6.8.0-aarch64-unknown-linux-musl.tar.gz",
+            "size_bytes": 3696117,
+            "sha256": "7816f86d9dc102a1c48737f83cf12c35b4e185b3e895a3573b517e4e17f9e179",
+            "urls": [
+              "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/cargo-dylint/v6.8.0/linux-aarch64-musl/cargo-dylint-6.8.0-aarch64-unknown-linux-musl.tar.gz",
+              "https://raw.githubusercontent.com/zackees/soldr-toolchain/assets/cargo-dylint/v6.8.0/linux-aarch64-musl/cargo-dylint-6.8.0-aarch64-unknown-linux-musl.tar.gz"
+            ]
+          }
+        },
+        {
+          "platform": {
+            "os": "linux",
+            "arch": "x86_64",
+            "libc": "glibc"
+          },
+          "asset": {
+            "filename": "cargo-dylint-6.8.0-x86_64-unknown-linux-gnu.tar.gz",
+            "size_bytes": 3627756,
+            "sha256": "57802e39eec138922f41e4cdff8dac7ac2e9ef69c85b7dbbae716557895c2624",
+            "urls": [
+              "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/cargo-dylint/v6.8.0/linux-x86_64-glibc/cargo-dylint-6.8.0-x86_64-unknown-linux-gnu.tar.gz",
+              "https://raw.githubusercontent.com/zackees/soldr-toolchain/assets/cargo-dylint/v6.8.0/linux-x86_64-glibc/cargo-dylint-6.8.0-x86_64-unknown-linux-gnu.tar.gz"
+            ]
+          }
+        },
+        {
+          "platform": {
+            "os": "linux",
+            "arch": "x86_64",
+            "libc": "musl"
+          },
+          "asset": {
+            "filename": "cargo-dylint-6.8.0-x86_64-unknown-linux-musl.tar.gz",
+            "size_bytes": 3851599,
+            "sha256": "1f1f294068c1c7054a09b9afe3aafd978c632ecee32dca8a0c046569408b7388",
+            "urls": [
+              "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/cargo-dylint/v6.8.0/linux-x86_64-musl/cargo-dylint-6.8.0-x86_64-unknown-linux-musl.tar.gz",
+              "https://raw.githubusercontent.com/zackees/soldr-toolchain/assets/cargo-dylint/v6.8.0/linux-x86_64-musl/cargo-dylint-6.8.0-x86_64-unknown-linux-musl.tar.gz"
+            ]
+          }
+        },
+        {
+          "platform": {
+            "os": "windows",
+            "arch": "aarch64",
+            "abi": "msvc"
+          },
+          "asset": {
+            "filename": "cargo-dylint-6.8.0-aarch64-pc-windows-msvc.tar.gz",
+            "size_bytes": 2955247,
+            "sha256": "831dfc33b7da055aca33104733fab6bab7e7cdab3919f7dbdb89b579f6fa4908",
+            "urls": [
+              "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/cargo-dylint/v6.8.0/windows-aarch64-msvc/cargo-dylint-6.8.0-aarch64-pc-windows-msvc.tar.gz",
+              "https://raw.githubusercontent.com/zackees/soldr-toolchain/assets/cargo-dylint/v6.8.0/windows-aarch64-msvc/cargo-dylint-6.8.0-aarch64-pc-windows-msvc.tar.gz"
+            ]
+          }
+        },
+        {
+          "platform": {
+            "os": "windows",
+            "arch": "x86_64",
+            "abi": "msvc"
+          },
+          "asset": {
+            "filename": "cargo-dylint-6.8.0-x86_64-pc-windows-msvc.tar.gz",
+            "size_bytes": 3125798,
+            "sha256": "4e74c5e3b6cc2ffa0848e161cbe18a9674f8e9922c7fa78d1539646a173d5a7f",
+            "urls": [
+              "https://media.githubusercontent.com/media/zackees/soldr-toolchain/assets/cargo-dylint/v6.8.0/windows-x86_64-msvc/cargo-dylint-6.8.0-x86_64-pc-windows-msvc.tar.gz",
+              "https://raw.githubusercontent.com/zackees/soldr-toolchain/assets/cargo-dylint/v6.8.0/windows-x86_64-msvc/cargo-dylint-6.8.0-x86_64-pc-windows-msvc.tar.gz"
+            ]
+          }
+        }
+      ],
+      "source": {
+        "vcs": "git",
+        "repo_url": "https://github.com/trailofbits/dylint",
+        "ref": "d267fbd95187ee87e9e66794fa6c1ce58428b373"
+      }
     }
   ]
 }
