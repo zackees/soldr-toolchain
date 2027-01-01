@@ -151,7 +151,7 @@ fn clippy_args(encoded: &str) -> Vec<String> {
 ///
 /// Excluded crates do not load them at all. Loading one sets
 /// `cfg(dylint_lib)`, and source gated on it would then name unknown lints.
-fn libraries_apply(args: &[String], only: &str, is_named_bin: bool) -> bool {
+fn libraries_apply(args: &[String], only: &str, is_example: bool) -> bool {
     if only.is_empty() {
         return true;
     }
@@ -173,10 +173,28 @@ fn libraries_apply(args: &[String], only: &str, is_named_bin: bool) -> bool {
         return wants("tests") || wants("benches");
     }
     match value_of("--crate-type") {
-        Some("bin") if is_named_bin => wants("bins"),
-        Some("bin") => wants("examples") || wants("benches"),
-        _ => wants("lib"),
+        Some("bin") if is_example => wants("examples"),
+        Some("bin") => wants("bins"),
+        Some(_) => wants("lib"),
+        // `harness = false`: Cargo passes neither `--test` nor a crate type.
+        None => wants("tests") || wants("benches"),
     }
+}
+
+/// Whether the compiled source lives in its package's `examples` directory.
+///
+/// Cargo tells the compiler nothing else: it sets `CARGO_BIN_NAME` for
+/// examples too. An example kept elsewhere counts as a binary, so it is
+/// linted rather than skipped.
+fn is_example(args: &[String], working_dir: &Path, package: &Path) -> bool {
+    args.iter()
+        .find(|arg| arg.ends_with(".rs") && !arg.starts_with('-'))
+        .map(|source| working_dir.join(source))
+        .and_then(|source| {
+            let inside = source.strip_prefix(package).ok()?;
+            inside.components().next().map(|first| first.as_os_str() == "examples")
+        })
+        .unwrap_or(false)
 }
 
 struct LoadedLibrary {
@@ -253,8 +271,11 @@ pub(crate) fn run(args: &[String]) -> Result<()> {
     let args = &args[1..];
     let clippy = std::env::var(CLIPPY_VAR).is_ok_and(|value| value == "1");
     let only = std::env::var(LIBRARY_TARGETS_VAR).unwrap_or_default();
-    let is_named_bin = std::env::var_os("CARGO_BIN_NAME").is_some();
-    let paths = if libraries_apply(args, &only, is_named_bin) {
+    let example = match (std::env::current_dir(), std::env::var_os("CARGO_MANIFEST_DIR")) {
+        (Ok(working_dir), Some(package)) => is_example(args, &working_dir, Path::new(&package)),
+        _ => false,
+    };
+    let paths = if libraries_apply(args, &only, example) {
         library_paths()
     } else {
         Vec::new()
@@ -314,9 +335,12 @@ fn rustc_args(args: &[String], paths: &[PathBuf], clippy: bool) -> Result<Vec<St
 mod tests {
     use super::*;
 
-    fn applies(args: &[&str], only: &str, is_named_bin: bool) -> bool {
-        let args: Vec<String> = args.iter().map(|arg| (*arg).to_owned()).collect();
-        libraries_apply(&args, only, is_named_bin)
+    fn owned(args: &[&str]) -> Vec<String> {
+        args.iter().map(|arg| (*arg).to_owned()).collect()
+    }
+
+    fn applies(args: &[&str], only: &str, is_example: bool) -> bool {
+        libraries_apply(&owned(args), only, is_example)
     }
 
     #[test]
@@ -325,13 +349,31 @@ mod tests {
         let bin = ["--crate-name", "a", "--crate-type", "bin"];
         let harness = ["--crate-name", "a", "--test"];
         let script = ["--crate-name", "build_script_build", "--crate-type", "bin"];
+        let no_harness = ["--crate-name", "a", "--cfg", "test"];
         assert!(applies(&lib, "lib,bins", false));
-        assert!(applies(&bin, "lib,bins", true));
+        assert!(applies(&bin, "lib,bins", false));
         assert!(applies(&script, "lib,bins", false));
-        assert!(!applies(&bin, "lib,bins", false), "an example");
-        assert!(!applies(&harness, "lib,bins", true), "a binary's unit tests");
+        assert!(!applies(&bin, "lib,bins", true), "an example");
+        assert!(applies(&bin, "examples", true));
+        assert!(!applies(&harness, "lib,bins", false), "a binary's unit tests");
+        assert!(!applies(&no_harness, "lib,bins", false), "a custom harness");
+        assert!(applies(&no_harness, "benches", false));
         assert!(applies(&harness, "lib,tests", false));
-        assert!(!applies(&bin, "lib", true));
+        assert!(!applies(&bin, "lib", false));
+    }
+
+    #[test]
+    fn only_the_packages_own_examples_directory_holds_examples() {
+        let root = Path::new("work");
+        let package = root.join("app");
+        let example = |source: &str| {
+            is_example(&owned(&["--crate-name", "a", source, "--crate-type", "bin"]), root, &package)
+        };
+        assert!(example("app/examples/demo.rs"));
+        assert!(example("app/examples/demo/main.rs"));
+        assert!(!example("app/src/bin/examples.rs"));
+        assert!(!example("app/src/examples/tool.rs"));
+        assert!(!example("other/examples/demo.rs"));
     }
 
     #[test]
