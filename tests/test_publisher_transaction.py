@@ -8,6 +8,7 @@ import subprocess
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 
+from types import SimpleNamespace
 import pytest
 
 from scripts import publisher_transaction as pt
@@ -25,6 +26,7 @@ from scripts.publisher_transaction import (
     publish_www_snapshot,
     publish_snapshot_pair,
     fetch_verified_public_ledger,
+    prove_public_ledger,
     fetch_retained_direct_payloads,
     recover_verified_public_state,
     retention_plan,
@@ -835,6 +837,32 @@ def test_pages_recovery_ignores_newer_www_ref_and_binds_generation_tree(monkeypa
     ]
     with pytest.raises(PublishError, match="reused part is absent from active tree"):
         fetch_verified_public_ledger(Api(), pages_base="https://pages.test")
+
+
+def test_proof_is_only_recorded_for_the_generation_just_deployed(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A stale CDN copy of the previous generation must not pass as the new one."""
+    refs: dict[str, str] = {}
+
+    class Api:
+        def optional_ref(self, name):
+            return refs.get(name)
+
+        def create_ref(self, name, commit):
+            refs[name] = commit
+
+    def live(api, *, pages_base, verify_direct_payloads):
+        assert verify_direct_payloads, "proof requires the full check"
+        return SimpleNamespace(binding=SimpleNamespace(generation="old")), "c" * 40, "d" * 40
+
+    monkeypatch.setattr("scripts.publisher_transaction.fetch_verified_public_ledger", live)
+    with pytest.raises(PublishError, match="still serves old, not new"):
+        prove_public_ledger(Api(), pages_base="https://pages.test", expected_generation="new")
+    assert refs == {}
+
+    # The next run proves a live generation whose own run never did.
+    prove_public_ledger(Api(), pages_base="https://pages.test")
+    prove_public_ledger(Api(), pages_base="https://pages.test", expected_generation="old")
+    assert refs == {"refs/heads/generations/old-public": "c" * 40}
 
 
 def test_large_tree_is_layered_in_bounded_chunks_on_base_tree():
