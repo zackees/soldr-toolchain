@@ -28,8 +28,9 @@ def _fake_sha(seed: str) -> str:
 
 def _build_full_inventory(
     *,
-    dylint_versions: tuple[str, ...] = ("6.6.0", "6.2.0", "6.0.3"),
+    dylint_versions: tuple[str, ...] = ("6.8.0", "6.6.0", "6.2.0", "6.0.3"),
     driver_bundles: tuple[str, ...] = (
+        "6.8.0-nightly-2026-11-13",
         "6.6.0-nightly-2026-11-13",
         "6.2.0-nightly-2026-08-15",
         "6.0.3-nightly-2026-05-28",
@@ -198,12 +199,20 @@ def test_schema_and_example_validate_with_jsonschema() -> None:
     assert example["default_channel"] == "latest"
     assert {"latest", "floating", "canary", "1.101", "1.98"} <= set(example["channels"])
     assert {
+        "6.8.0-nightly-2026-11-13",
         "6.6.0-nightly-2026-11-13",
         "6.2.0-nightly-2026-08-15",
         "6.0.3-nightly-2026-05-28",
     } <= set(example["dylint_bundles"])
     for bundle in example["dylint_bundles"].values():
         assert set(bundle["driver_assets"]) == set(btc.CANONICAL_PLATFORM_KEYS)
+
+
+def test_bundles_sharing_a_nightly_have_one_active_version() -> None:
+    """Released Soldr takes the newest active Dylint, not the one it pins."""
+    source = json.loads((REPO_ROOT / "toolchain-channels.source.json").read_text("utf-8"))
+    active = [b["nightly"] for b in source["dylint_bundles"].values() if b["status"] == "active"]
+    assert len(active) == len(set(active))
 
 
 def test_source_manifest_builds_against_full_inventory_and_disk(tmp_path: Path) -> None:

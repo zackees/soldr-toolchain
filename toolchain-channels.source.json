@@ -91,6 +91,18 @@
       "max_supported_rust_train": "1.102",
       "status": "active"
     },
+    "6.8.0-nightly-2026-11-13": {
+      "cargo_dylint_version": "6.8.0",
+      "dylint_link_version": "6.8.0",
+      "dylint_linting_version": "6.8.0",
+      "dylint_testing_version": "6.8.0",
+      "nightly": "nightly-2026-11-13",
+      "rustc_release": "1.102.0-nightly",
+      "rustc_commit_hash": "8eb778d04094d3af4b26580cab327e0413eb1e02",
+      "min_supported_rust_train": "1.98",
+      "max_supported_rust_train": "1.102",
+      "status": "supported"
+    },
     "6.2.0-nightly-2026-08-15": {
       "cargo_dylint_version": "6.2.0",
       "dylint_link_version": "6.2.0",
