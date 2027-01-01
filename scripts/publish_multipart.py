@@ -44,7 +44,7 @@ from scripts.publisher_transaction import (
     fetch_staging_ledger,
     fetch_retained_direct_payloads,
     fetch_retained_public_ledgers,
-    fetch_verified_public_ledger,
+    prove_public_ledger,
     git_force_with_lease,
     github_transport,
     materialize_exact,
@@ -52,7 +52,6 @@ from scripts.publisher_transaction import (
     publish_www_snapshot,
     raw_files_verifier,
     raw_asset_verifier,
-    record_public_proof,
     recover_retained_public_ledger,
     retention_plan,
     verified_retained_entries,
@@ -894,12 +893,11 @@ def main() -> int:
     if args.verify_public:
         token = os.environ.get(args.token_env, "")
         verified_api = GitDataApi(args.owner, args.repo, github_transport(token))
-        verified, www_commit, www_tree = fetch_verified_public_ledger(
+        verified, www_commit, www_tree = prove_public_ledger(
             verified_api,
             pages_base=f"https://{args.owner}.github.io/{args.repo}",
-            verify_direct_payloads=True,
+            expected_generation=args.generation,
         )
-        record_public_proof(verified_api, generation=verified.binding.generation, www_commit=www_commit)
         print(json.dumps({"public_verified": True, "generation": verified.binding.generation, "generation_www_commit": www_commit, "generation_www_tree": www_tree}, sort_keys=True))
         return 0
     api = None
@@ -927,7 +925,9 @@ def main() -> int:
             lease_mover=git_force_with_lease(args.assets_dir, args.owner, args.repo, token),
         )
         try:
-            ledger, _, _ = fetch_verified_public_ledger(api, pages_base=f"https://{args.owner}.github.io/{args.repo}", require_public_proof=True)
+            # An earlier run may have deployed this generation and then failed
+            # to prove it, so prove what is live instead of only looking it up.
+            ledger, _, _ = prove_public_ledger(api, pages_base=f"https://{args.owner}.github.io/{args.repo}")
         except PublicStateAbsent:
             try:
                 ledger = recover_retained_public_ledger(api)

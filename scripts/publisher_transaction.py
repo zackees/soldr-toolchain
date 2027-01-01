@@ -683,7 +683,6 @@ def fetch_verified_public_ledger(
     *,
     pages_base: str,
     generation: str | None = None,
-    require_public_proof: bool = False,
     verify_direct_payloads: bool = False,
 ) -> tuple[VerifiedPublicLedger, str, str]:
     """Bind canonical Pages bytes to their immutable generation-www tree.
@@ -733,8 +732,6 @@ def fetch_verified_public_ledger(
         if generation_state != state or generation_catalogue != catalogue:
             raise ValueError("stable and generation Pages metadata disagree")
         www_commit = api.ref("refs/heads/generations/" + binding.generation + "-www")
-        if require_public_proof and api.ref("refs/heads/generations/" + binding.generation + "-public") != www_commit:
-            raise ValueError("generation has no matching post-deploy public proof")
         www_tree = api.commit_tree(www_commit)
         entries = {str(item.get("path")): str(item.get("sha")) for item in api.tree_entries(www_tree) if item.get("type") == "blob"}
         for path, expected in {
@@ -765,6 +762,27 @@ def fetch_verified_public_ledger(
 def record_public_proof(api: GitDataApi, *, generation: str, www_commit: str) -> None:
     """Create one immutable evidence ref, only after Pages verification succeeds."""
     _create_immutable_ref(api, "refs/heads/generations/" + generation + "-public", www_commit)
+
+
+def prove_public_ledger(
+    api: GitDataApi,
+    *,
+    pages_base: str,
+    expected_generation: str | None = None,
+) -> tuple[VerifiedPublicLedger, str, str]:
+    """Verify everything the live site serves, then record that proof.
+
+    ``expected_generation`` is the generation just deployed. The Pages CDN
+    serves the previous one for up to ten minutes; proving that instead would
+    leave the new generation without proof, and the next run would recover to
+    one the site no longer carries.
+    """
+    ledger, www_commit, www_tree = fetch_verified_public_ledger(api, pages_base=pages_base, verify_direct_payloads=True)
+    live = ledger.binding.generation
+    if expected_generation is not None and live != expected_generation:
+        raise PublishError(f"Pages still serves {live}, not {expected_generation}")
+    record_public_proof(api, generation=live, www_commit=www_commit)
+    return ledger, www_commit, www_tree
 
 
 def recover_retained_public_ledger(api: GitDataApi) -> VerifiedPublicLedger:
