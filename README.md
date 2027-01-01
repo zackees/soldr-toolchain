@@ -380,6 +380,12 @@ run `scripts.lint_assets`, and publish it as one PR against `assets`; never merg
 a partial target set. Unsupported nightlies are remediated by adding and proving
 a new exact driver identity in this producer before a Soldr consumer pin changes.
 
+Two bundles may share a nightly. Released Soldr versions then take the newest
+Dylint among those with the best status, whatever version their own
+`cargo-dylint` has. Publish the newer bundle as `supported` in
+`toolchain-channels.source.json`, and make it `active` only when no Soldr in use
+pins the older version. `6.8.0` is in that state now.
+
 ### Dylint toolchain buckets
 
 Soldr's `select_from_map` picks `versions.<X.Y>.selected` for a repository whose
