@@ -25,7 +25,7 @@ def test_pinned_vertical_slice_has_dylint_triplet_and_eight_platforms():
         assert doc["tools"][tool]["catalogue_from_release"] is False
     assert len(doc["platforms"]) == 8
     assert doc["tools"]["dylint-driver"]["driver_identity"] == {
-        "dylint_version": "6.6.0",
+        "dylint_version": "6.8.0",
         "toolchain": "nightly-2026-11-13",
         "rustc_release": "1.102.0-nightly",
         "rustc_commit": "8eb778d04094d3af4b26580cab327e0413eb1e02",

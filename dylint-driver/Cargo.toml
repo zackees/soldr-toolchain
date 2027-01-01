@@ -1,18 +1,30 @@
 [package]
 name = "soldr-dylint-driver"
-version = "0.1.0"
+# The Dylint release this driver speaks for: cargo-dylint compares `-V` to its
+# own version and refuses any other.
+version = "6.8.0"
 edition = "2021"
 publish = false
+license = "MIT OR Apache-2.0"
 
 [dependencies]
-anyhow = "=1.0.102"
-env_logger = "=0.11.9"
-dylint_driver = "=6.6.0"
+anyhow = "1.0"
+env_logger = "0.11"
+libloading = "0.9"
+log = "0.4"
+serde_json = "1.0"
+dylint_internal = { version = "=6.8.0", features = ["rustup"] }
 
-[build-dependencies]
-# Dylint's build-time curl/git2 stack otherwise binds to the producer image's
-# OpenSSL. Vendoring keeps the driver recipe identical on manylinux, musl,
-# Windows, and macOS and avoids raising the GNU runtime floor.
-openssl-sys = { version = "=0.9.117", features = ["vendored"] }
+# Clippy's own source at DRIVER_IDENTITY["rustc_commit"], fetched by
+# scripts/produce_dylint_release.py. Its symbol table must match the compiler
+# and the lints exactly, so no published copy will do.
+clippy_config = { path = "clippy/src/tools/clippy/clippy_config" }
+clippy_lints = { path = "clippy/src/tools/clippy/clippy_lints" }
+clippy_utils = { path = "clippy/src/tools/clippy/clippy_utils" }
+declare_clippy_lint = { path = "clippy/src/tools/clippy/declare_clippy_lint" }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
 
 [workspace]
+exclude = ["clippy"]

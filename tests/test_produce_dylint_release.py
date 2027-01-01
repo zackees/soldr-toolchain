@@ -31,18 +31,18 @@ def test_plan_is_complete_native_and_exactly_identified() -> None:
     assert {lane.shape: (lane.runner, lane.target) for lane in plan} == EXPECTED
     assert all(lane.evidence_level == "fixture-validated-native" for lane in plan)
     assert release.DRIVER_IDENTITY == {
-        "dylint_version": "6.6.0",
+        "dylint_version": "6.8.0",
         "toolchain": "nightly-2026-11-13",
         "rustc_release": "1.102.0-nightly",
         "rustc_commit": "8eb778d04094d3af4b26580cab327e0413eb1e02",
     }
-    assert release.DRIVER_ASSET_VERSION == "6.6.0-nightly-2026-11-13"
+    assert release.DRIVER_ASSET_VERSION == "6.8.0-nightly-2026-11-13"
     matrix = release.catalogue_artifact_matrix()
     assert len(matrix) == 24
     assert {(tool, version) for tool, version, _ in matrix} == {
-        ("cargo-dylint", "6.6.0"),
-        ("dylint-link", "6.6.0"),
-        ("dylint-driver", "6.6.0-nightly-2026-11-13"),
+        ("cargo-dylint", "6.8.0"),
+        ("dylint-link", "6.8.0"),
+        ("dylint-driver", "6.8.0-nightly-2026-11-13"),
     }
     assert {shape for _, _, shape in matrix} == set(EXPECTED)
 
@@ -457,3 +457,31 @@ def test_ingest_keeps_local_payloads_in_multipart_inventory(tmp_path, monkeypatc
     entries = json.loads((assets / "source-inventory.v1.json").read_text())["entries"]
     assert [entry["asset"] for entry in entries] == ["fixture.tar.gz"]
     assert catalogue.read_text() == '{"entries": []}'
+
+
+def test_clippy_source_is_the_compilers_own_commit(tmp_path, monkeypatch) -> None:
+    commands: list[list[str]] = []
+    monkeypatch.setattr(
+        release, "_run", lambda command, **_: commands.append(list(command))
+    )
+    source = release.fetch_clippy_source(tmp_path)
+    commit = release.DRIVER_IDENTITY["rustc_commit"]
+    assert source == tmp_path / "dylint-driver/clippy/src/tools/clippy"
+    assert any("fetch" in command and command[-1] == commit for command in commands)
+    assert commands[-1][-1] == commit
+
+
+def test_driver_version_is_the_dylint_release() -> None:
+    # cargo-dylint rebuilds a driver whose `-V` differs from its own version.
+    manifest = (Path(__file__).parents[1] / "dylint-driver/Cargo.toml").read_text(
+        encoding="utf-8"
+    )
+    assert f'version = "{release.DYLINT_VERSION}"' in manifest.split("[dependencies]")[0]
+
+
+def test_driver_tests_use_the_release_flags() -> None:
+    manifest = Path("driver/Cargo.toml")
+    build = release.driver_build_command(manifest)
+    assert release.driver_test_command(manifest) == [
+        "test" if part == "build" else part for part in build
+    ]
