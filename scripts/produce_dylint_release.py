@@ -26,10 +26,10 @@ from scripts import forge_to_catalogue
 from scripts.build_asset_index import build_asset_index, direct_compatible_entries
 
 DYLINT_REPOSITORY = "trailofbits/dylint"
-DYLINT_TAG = "v6.6.0"
-DYLINT_COMMIT = "181d810680137a1831802e78f7c89adde408de36"
-DYLINT_VERSION = "6.6.0"
-DRIVER_ASSET_VERSION = "6.6.0-nightly-2026-11-13"
+DYLINT_TAG = "v6.8.0"
+DYLINT_COMMIT = "d267fbd95187ee87e9e66794fa6c1ce58428b373"
+DYLINT_VERSION = "6.8.0"
+DRIVER_ASSET_VERSION = "6.8.0-nightly-2026-11-13"
 DRIVER_IDENTITY = {
     "dylint_version": DYLINT_VERSION,
     "toolchain": "nightly-2026-11-13",
@@ -43,6 +43,10 @@ PAIR_TOOLCHAIN = "1.100.1"
 DRIVER_TOOLCHAIN = str(DRIVER_IDENTITY["toolchain"])
 DYLINT_TOOLS = ("cargo-dylint", "dylint-link")
 GLIBC_CEILING = "2.17"
+# The driver links Clippy from the compiler's own tree: the lints, the symbol
+# table and rustc's private API only agree at one commit.
+RUST_REPOSITORY = "https://github.com/rust-lang/rust"
+CLIPPY_SUBTREE = "src/tools/clippy"
 
 
 @dataclass(frozen=True)
@@ -361,6 +365,26 @@ def _verify_dylint_checkout(checkout: Path) -> None:
         raise RuntimeError(f"Dylint source checkout is dirty: {dirty}")
 
 
+def fetch_clippy_source(repo_root: Path) -> Path:
+    """Check out only Clippy's subtree of rust-lang/rust at the driver's commit."""
+    checkout = repo_root / "dylint-driver" / "clippy"
+    commit = DRIVER_IDENTITY["rustc_commit"]
+    checkout.mkdir(parents=True, exist_ok=True)
+    git = ["git", "-c", f"safe.directory={checkout}"]
+    _run([*git, "init", "--quiet"], cwd=checkout)
+    _run([*git, "sparse-checkout", "set", CLIPPY_SUBTREE], cwd=checkout)
+    _run(
+        [*git, "fetch", "--quiet", "--depth=1", "--filter=blob:none", RUST_REPOSITORY, commit],
+        cwd=checkout,
+    )
+    # The blobs come from the promisor remote, which an anonymous fetch lacks.
+    _run([*git, "config", "remote.origin.url", RUST_REPOSITORY], cwd=checkout)
+    _run([*git, "config", "remote.origin.promisor", "true"], cwd=checkout)
+    _run([*git, "config", "remote.origin.partialclonefilter", "blob:none"], cwd=checkout)
+    _run([*git, "checkout", "--quiet", "--force", commit], cwd=checkout)
+    return checkout / CLIPPY_SUBTREE
+
+
 def _install_toolchains(repo_root: Path) -> None:
     _run(
         [
@@ -438,6 +462,14 @@ def driver_build_command(manifest: Path) -> list[str]:
         "--release",
         "--manifest-path",
         str(manifest),
+    ]
+
+
+def driver_test_command(manifest: Path) -> list[str]:
+    """Run the driver's unit tests with the flags of the release build."""
+    return [
+        "test" if argument == "build" else argument
+        for argument in driver_build_command(manifest)
     ]
 
 
@@ -521,6 +553,31 @@ def _run_fixture(
     if first.returncode == 0 or lint_name not in first.stdout:
         raise RuntimeError(f"known Dylint violation did not fire for {lane.target}")
 
+    # One compile must report both families, each able to fail on its own.
+    clippy_env = {**env, "DYLINT_SOLDR_CLIPPY": "1", "DYLINT_RUSTFLAGS": "-D warnings"}
+    clippy_lint = "clippy::len-zero"
+    for name, extra, expected, absent in (
+        ("both families", {}, (lint_name, clippy_lint), ()),
+        (
+            "Clippy alone",
+            {"DYLINT_SOLDR_LIBRARY_TARGETS": "lib,bins"},
+            (clippy_lint,),
+            (lint_name,),
+        ),
+    ):
+        both = _run(
+            violating + ["--keep-going"], cwd=fixture, env={**clippy_env, **extra}, check=False
+        )
+        print(both.stdout, end="")
+        if (
+            both.returncode == 0
+            or any(lint not in both.stdout for lint in expected)
+            or any(lint in both.stdout for lint in absent)
+        ):
+            raise RuntimeError(f"combined pass ({name}) is wrong for {lane.target}")
+    if clippy_lint in first.stdout:
+        raise RuntimeError(f"Clippy ran without being asked to for {lane.target}")
+
     warm_env = dict(env)
     warm_env["CARGO_NET_OFFLINE"] = "true"
     warm = _run(violating, cwd=fixture, env=warm_env, check=False)
@@ -554,6 +611,7 @@ def build_lane(*, repo_root: Path, dylint_checkout: Path, output_dir: Path, work
     lane = lane_for_shape(shape)
     _verify_dylint_checkout(dylint_checkout)
     _install_toolchains(repo_root)
+    fetch_clippy_source(repo_root)
 
     pair_command = pair_build_command(lane)
     pair_target_dir = work_dir / "dylint-target"
@@ -565,6 +623,15 @@ def build_lane(*, repo_root: Path, dylint_checkout: Path, output_dir: Path, work
     driver_manifest = repo_root / "dylint-driver" / "Cargo.toml"
     driver_command = driver_build_command(driver_manifest)
     driver_env, driver_target_dir = driver_build_environment(work_dir, lane)
+    library_var = {"darwin": "DYLD_LIBRARY_PATH", "win32": "PATH"}.get(
+        sys.platform, "LD_LIBRARY_PATH"
+    )
+    library_dir = _toolchain_root(repo_root) / ("bin" if os.name == "nt" else "lib")
+    test_env = {
+        **driver_env,
+        library_var: os.pathsep.join([str(library_dir), driver_env.get(library_var, "")]),
+    }
+    _run(driver_test_command(driver_manifest), cwd=repo_root, env=test_env)
     driver_result = _run(driver_command, cwd=repo_root, env=driver_env)
     print(driver_result.stdout, end="")
 

@@ -323,7 +323,7 @@ both and delete its `rust-dist/<date>/` in the same assets PR; the producer
 and the parity test refuse a mirror no pin names. Regenerate
 `source-inventory.v1.json` and update both policy copies as for Forge.
 
-### Producing the Dylint 6.6.0 triplet
+### Producing the Dylint 6.8.0 triplet
 
 The `build and validate native Dylint release` workflow produces
 `cargo-dylint`, `dylint-link`, and the exact-nightly `dylint-driver` together on
@@ -332,12 +332,25 @@ hosted runners; GNU binaries use digest-pinned manylinux2014 containers; musl
 binaries and drivers use digest-pinned Alpine containers on matching CPU
 architectures.
 
-The driver identity is immutable and includes Dylint `6.6.0`,
+The driver identity is immutable and includes Dylint `6.8.0`,
 `nightly-2026-11-13`, rustc release `1.102.0-nightly`, full rustc commit
 `8eb778d04094d3af4b26580cab327e0413eb1e02`, and the host triple. Every lane
 relocates all three binaries, runs a clean custom-lint case, observes the known
 `release_fixture_forbidden_io` violation, and repeats the violation with Cargo
 offline. The warm run must leave the driver hash and timestamp unchanged.
+
+The driver also contains Clippy, linked from `src/tools/clippy` of
+rust-lang/rust at the same commit as the compiler. It is off by default. Two
+variables control it, and `cargo dylint` without them behaves as upstream:
+
+| Variable | Effect |
+| --- | --- |
+| `DYLINT_SOLDR_CLIPPY=1` | Run every Clippy lint in the same compile as the lint libraries. `CLIPPY_ARGS`, `clippy.toml`, `#[allow]`, `[lints]` and `cfg(clippy)` work as under `cargo clippy`. |
+| `DYLINT_SOLDR_LIBRARY_TARGETS=lib,bins` | Load the lint libraries only for these target kinds. Clippy checks everything Cargo compiles. |
+
+Every lane checks that one compile reports both families and that Clippy stays
+silent without the switch. To move to another nightly, change
+`DRIVER_IDENTITY`; the producer fetches the matching Clippy source.
 
 The driver bundle intentionally contains only `dylint-driver`; rustc-private
 libraries remain owned by the exact installed nightly. Consumers must place the
@@ -385,11 +398,11 @@ cannot fall back to a nightly from another bucket. Instead it:
   `nightlies` identity rows are unchanged, so explicit pins still resolve.
 
 Keep existing driver identities available for older clients when publishing
-the 6.6.0 triplet. The driver version and nightly must both match the consumer.
+the 6.8.0 triplet. The driver version and nightly must both match the consumer.
 
 **Supported workaround for any `dylint_unavailable` version:** pin the Dylint
 toolchain explicitly to a published driver's nightly that matches soldr's
-pinned Dylint version (`nightly-2026-11-13` for Dylint 6.6.0). With
+pinned Dylint version (`nightly-2026-11-13` for Dylint 6.8.0). With
 `zackees/setup-soldr`:
 
 ```yaml

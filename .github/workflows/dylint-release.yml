@@ -6,7 +6,7 @@ on:
       dylint_ref:
         description: Immutable Dylint commit
         required: true
-        default: 181d810680137a1831802e78f7c89adde408de36
+        default: d267fbd95187ee87e9e66794fa6c1ce58428b373
         type: string
 
 # Never cancelled and never coalesced: every publish runs to completion.
