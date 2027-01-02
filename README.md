@@ -265,14 +265,14 @@ the parity tests skip — the pure-function tests still run.
 
 ### Forge codegen plugins
 
-Download the [v0.2.3 release](https://github.com/0xtlt/forge/releases/tag/v0.2.3)
+Download the [v0.3.0 release](https://github.com/0xtlt/forge/releases/tag/v0.3.0)
 for each compiler host it ships: `x86_64-unknown-linux-gnu`,
 `aarch64-unknown-linux-gnu`, `aarch64-apple-darwin` and `x86_64-pc-windows-msvc`.
 Run the producer for each host against a clean assets checkout.
 
 ```sh
 host=x86_64-unknown-linux-gnu
-uv run --frozen python -m scripts.forge_codegen "forge-v0.2.3-$host.tar.gz" \
+uv run --frozen python -m scripts.forge_codegen "forge-v0.3.0-$host.tar.gz" \
     --host "$host" --assets-root ../soldr-toolchain-assets
 ```
 
@@ -284,8 +284,8 @@ one immutable bundle per compiler commit and host. Each contains the library
 (`librustc_codegen_forge.so`, `librustc_codegen_forge.dylib` or
 `rustc_codegen_forge.dll`, as the host's loader names it), both licenses and
 a provenance manifest with the plugin digest.
-The root backend in the upstream archive belongs to 1.100.1. The other two
-plugins match 1.99.1 and nightly-2026-11-13. Use the host running rustc for
+The root backend in the upstream archive belongs to 1.101.0. The other three
+plugins match 1.100.1, 1.99.1 and nightly-2026-11-13. Use the host running rustc for
 selection even when the compilation target differs.
 
 Regenerate `source-inventory.v1.json` with `scripts.build_asset_index`
