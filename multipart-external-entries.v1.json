@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "policy_revision": 17,
-  "expected_source_entries": 330,
+  "policy_revision": 18,
+  "expected_source_entries": 346,
   "expected_external_entries": 6,
   "entries": [
     {
