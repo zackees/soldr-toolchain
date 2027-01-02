@@ -17,11 +17,12 @@ import subprocess
 import tarfile
 import tempfile
 
-TAG = "v0.2.3"
-SOURCE = "1a743bd24ca2e8a974fd0e7007f985ef19d27873"
+TAG = "v0.3.0"
+SOURCE = "8c138bdd015732478a8384ad46eb0735d962d50d"
 LIB = "librustc_codegen_forge.so"  # GNU Linux; see lib() for other hosts
 # Full commit hashes from the channel-rust-*.toml distribution manifests.
 COMPILERS = {
+    "1.101.0": "4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25",
     "1.100.1": "20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
     "1.99.1": "58cf8f9c35b355199727627d07ae34a4e2846d67",
     "nightly-2026-11-13": "8eb778d04094d3af4b26580cab327e0413eb1e02",
@@ -37,11 +38,14 @@ SIGNING_KEY = (
 )
 NAMESPACE = "file"
 ARCHIVES = {
-    "x86_64-unknown-linux-gnu": "6939a0acb84feeb51ce298de09a2f07b8b926da27bd9021d62ca0ac027f6b432",
-    "aarch64-unknown-linux-gnu": "4d71e975668f456607d8bfdfdc415598e4633df59abc3fd3dbc0e37a62ea125a",
-    "aarch64-apple-darwin": "9fd8a1cf9aa30a39a19396dcbc19ee9ab36ffb41aff7a52450598f945d1fffb6",
-    "x86_64-pc-windows-msvc": "de69e94701b5cf0fde3437d897d19e08cc676c703d3a9f62cef120362ea42b91",
+    "x86_64-unknown-linux-gnu": "e2f921c2a88765954240a2792266e385a6cbb1c0570dd123e7ba763e0b007ceb",
+    "aarch64-unknown-linux-gnu": "76e9ace42aec461f8e4ea5b189078f10dde161746b4520e2f121835abbeb47d5",
+    "aarch64-apple-darwin": "f0a09017ce229f696278d63c19e6d25d1ed1023b75352d53e3baacda987d0e09",
+    "x86_64-pc-windows-msvc": "3bb2cedaa376d4e7dc5ddaf18bcce19fee4857116dd26e8ece3187c8da981367",
 }
+
+# The compiler whose plugin sits at the archive's `backend/` root.
+DEFAULT_COMPILER = "1.101.0"
 
 
 def lib(host: str) -> str:
@@ -57,7 +61,7 @@ def lib(host: str) -> str:
 
 def member(channel: str, host: str) -> str:
     name = lib(host)
-    return f"backend/{name}" if channel == "1.100.1" else f"backend/{channel}/{name}"
+    return f"backend/{name}" if channel == DEFAULT_COMPILER else f"backend/{channel}/{name}"
 
 
 def read_file(archive: tarfile.TarFile, path: str) -> bytes:
@@ -136,7 +140,7 @@ def publish(path: Path, host: str, assets: Path, signature: Path | None = None) 
         meta = json.loads(read_file(archive, "manifest.json"))
         expected = {
             "name": "forge", "version": TAG, "git_sha": SOURCE, "target": host,
-            "rustc_toolchain": "1.100.1", "rustc_toolchains": list(COMPILERS),
+            "rustc_toolchain": DEFAULT_COMPILER, "rustc_toolchains": list(COMPILERS),
         }
         for key, value in expected.items():
             if meta.get(key) != value:

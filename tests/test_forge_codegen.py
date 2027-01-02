@@ -36,7 +36,7 @@ def archive(tmp_path, monkeypatch, *, missing=False, target=None,
         "version": forge.TAG,
         "target": target or host,
         "git_sha": forge.SOURCE,
-        "rustc_toolchain": "1.100.1",
+        "rustc_toolchain": "1.101.0",
         "rustc_toolchains": list(forge.COMPILERS),
     }
     path = tmp_path / "release.tar.gz"
@@ -91,7 +91,7 @@ def test_exact_plugins(tmp_path, monkeypatch, host):
     out = tmp_path / "assets"
     forge.publish(path, host, out)
     bundles = list(out.rglob("*.tar.gz"))
-    assert len(bundles) == 3
+    assert len(bundles) == 4
     for bundle in bundles:
         with tarfile.open(bundle) as tar:
             assert set(tar.getnames()) == {"manifest.json", "LICENSE-MIT", "LICENSE-APACHE",
@@ -135,6 +135,12 @@ def test_published_plugin_identity(tmp_path, monkeypatch):
     contents[forge.lib(host)] = b"changed"
     with pytest.raises(ValueError, match="digest"):
         forge.verify(forge.bundle(contents), channel, host)
+
+
+def test_the_root_plugin_belongs_to_the_release_default_compiler():
+    host = "x86_64-unknown-linux-gnu"
+    assert forge.member("1.101.0", host) == "backend/librustc_codegen_forge.so"
+    assert forge.member("1.100.1", host) == "backend/1.100.1/librustc_codegen_forge.so"
 
 
 def test_plugin_names_follow_the_host_loader():
