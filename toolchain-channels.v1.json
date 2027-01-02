@@ -140,6 +140,60 @@
         }
       }
     },
+    "6.8.0-nightly-2026-11-13": {
+      "cargo_dylint_version": "6.8.0",
+      "dylint_link_version": "6.8.0",
+      "dylint_linting_version": "6.8.0",
+      "dylint_testing_version": "6.8.0",
+      "nightly": "nightly-2026-11-13",
+      "rustc_release": "1.102.0-nightly",
+      "rustc_commit_hash": "8eb778d04094d3af4b26580cab327e0413eb1e02",
+      "min_supported_rust_train": "1.98",
+      "max_supported_rust_train": "1.102",
+      "status": "supported",
+      "driver_assets": {
+        "linux-x64-gnu": {
+          "target": "x86_64-unknown-linux-gnu",
+          "asset": "dylint-driver-6.8.0-nightly-2026-11-13-x86_64-unknown-linux-gnu.tar.gz",
+          "sha256": "7f8df7bf1cca2791414de8b0510116d171c25e8a34ced6e9c0d9d3919a75c14a"
+        },
+        "linux-arm64-gnu": {
+          "target": "aarch64-unknown-linux-gnu",
+          "asset": "dylint-driver-6.8.0-nightly-2026-11-13-aarch64-unknown-linux-gnu.tar.gz",
+          "sha256": "5f6bf182dd25a006646e4b19fc2bbd0436609aaba67344330d11cb1f8a111934"
+        },
+        "linux-x64-musl": {
+          "target": "x86_64-unknown-linux-musl",
+          "asset": "dylint-driver-6.8.0-nightly-2026-11-13-x86_64-unknown-linux-musl.tar.gz",
+          "sha256": "39ab7fac8734bc392ec8c476ad72e26b96c85210649e00e6a82340bd7d7fddfc"
+        },
+        "linux-arm64-musl": {
+          "target": "aarch64-unknown-linux-musl",
+          "asset": "dylint-driver-6.8.0-nightly-2026-11-13-aarch64-unknown-linux-musl.tar.gz",
+          "sha256": "3b4a9ff6a8e642f525ea50c0025bcf084fcafb6e923a8f3a44f5eb919ffe90cc"
+        },
+        "darwin-x64": {
+          "target": "x86_64-apple-darwin",
+          "asset": "dylint-driver-6.8.0-nightly-2026-11-13-x86_64-apple-darwin.tar.gz",
+          "sha256": "6441e0561439567bb65d62593fbd960aea87fc6b1f85d80043a54a8b6dcbc232"
+        },
+        "darwin-arm64": {
+          "target": "aarch64-apple-darwin",
+          "asset": "dylint-driver-6.8.0-nightly-2026-11-13-aarch64-apple-darwin.tar.gz",
+          "sha256": "6d94817b8e73ba7e166f4aa5ba4cb7b38af023fc894f92d790853ab19745f384"
+        },
+        "windows-x64-msvc": {
+          "target": "x86_64-pc-windows-msvc",
+          "asset": "dylint-driver-6.8.0-nightly-2026-11-13-x86_64-pc-windows-msvc.tar.gz",
+          "sha256": "cfd8325a931dc22240d6a4f93a5be621297dd6dff4d28471a603a8100e066dac"
+        },
+        "windows-arm64-msvc": {
+          "target": "aarch64-pc-windows-msvc",
+          "asset": "dylint-driver-6.8.0-nightly-2026-11-13-aarch64-pc-windows-msvc.tar.gz",
+          "sha256": "5917377902c326f2cf989a46ad8cd233b1296e6b4ad7614c080d797c3eb46d16"
+        }
+      }
+    },
     "6.2.0-nightly-2026-08-15": {
       "cargo_dylint_version": "6.2.0",
       "dylint_link_version": "6.2.0",
